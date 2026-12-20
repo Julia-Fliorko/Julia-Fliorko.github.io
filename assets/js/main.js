@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-    visible.forEach((p) => {
+    visible.forEach((p, i) => {
       const a = document.createElement("a");
       a.className = "project-card";
       a.href = `projects/${p.slug}.html`;
@@ -97,24 +97,21 @@ document.addEventListener("DOMContentLoaded", async () => {
       a.dataset.primaryFocus = p.primary_focus;
       a.dataset.projectType = p.project_type;
 
-      const toolChips = (p.tools || [])
-        .map((t) => `<span class="mini-chip">${t}</span>`)
-        .join("");
-
-      const skillChips = (p.skills || [])
-        .map((s) => `<span class="mini-chip">${s}</span>`)
-        .join("");
+      const num = String(i + 1).padStart(2, "0");
+      const kind = p.category === "ml" ? "Machine learning" : "Data analysis";
+      const tools = (p.tools || []).join(" · ");
 
       a.innerHTML = `
-        <div class="project-image">
-          <img src="${p.card_image}" alt="${p.project_name}" loading="lazy" />
+        <span class="pc-num">${num}</span>
+        <div>
+          <h3>${p.project_name}</h3>
+          <span class="pc-meta">${kind}</span>
         </div>
-
-        <h3>${p.project_name}</h3>
-        <p>${p.short_problem}</p>
-
-        <div class="mini-chip-row">${toolChips}</div>
-        <div class="mini-chip-row">${skillChips}</div>
+        <div>
+          <p>${p.short_problem}</p>
+          <span class="pc-tools">${tools}</span>
+        </div>
+        <span class="pc-arrow" aria-hidden="true">→</span>
       `;
 
       a.addEventListener("click", () => {

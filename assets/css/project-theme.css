@@ -1,0 +1,205 @@
+/* =========================================================
+   project-theme.css: dark theme layer for every project page.
+   Loaded AFTER the per-project stylesheet, so it wins.
+   ========================================================= */
+
+:root {
+  --cc-ink: var(--ink); --cc-ink-2: var(--ink-2); --cc-ink-3: var(--muted);
+  --cc-card: var(--surface); --cc-card-2: var(--surface-2);
+  --cc-border: var(--line); --cc-border-2: var(--line);
+  --cc-shadow: none; --cc-shadow-2: none;
+  --cc-radius-lg: 14px; --cc-radius-md: 10px; --cc-blur: 0px;
+  --cc-accent: var(--line-strong); --cc-accent-2: var(--line-strong);
+  --gs-ink: var(--ink); --gs-ink-2: var(--ink-2); --gs-ink-3: var(--muted);
+  --gs-card: var(--surface); --gs-card-2: var(--surface-2);
+  --gs-border: var(--line); --gs-border-2: var(--line);
+  --gs-shadow: none; --gs-shadow-2: none;
+  --gs-radius-lg: 14px; --gs-radius-md: 10px; --gs-blur: 0px;
+  --gs-accent: var(--line-strong); --gs-accent-2: var(--line-strong);
+  --flu-ink: var(--ink); --flu-ink-2: var(--ink-2); --flu-ink-3: var(--muted);
+  --flu-card: var(--surface); --flu-card-2: var(--surface-2);
+  --flu-border: var(--line); --flu-border-2: var(--line);
+  --flu-shadow: none; --flu-shadow-2: none;
+  --flu-radius-lg: 14px; --flu-radius-md: 10px; --flu-blur: 0px;
+  --flu-accent: var(--line-strong); --flu-accent-2: var(--line-strong);
+  --rb-ink: var(--ink); --rb-ink-2: var(--ink-2); --rb-ink-3: var(--muted);
+  --rb-card: var(--surface); --rb-card-2: var(--surface-2);
+  --rb-border: var(--line); --rb-border-2: var(--line);
+  --rb-shadow: none; --rb-shadow-2: none;
+  --rb-radius-lg: 14px; --rb-radius-md: 10px; --rb-blur: 0px;
+  --rb-accent: var(--line-strong); --rb-accent-2: var(--line-strong);
+  --pw-ink: var(--ink); --pw-ink-2: var(--ink-2); --pw-ink-3: var(--muted);
+  --pw-card: var(--surface); --pw-card-2: var(--surface-2);
+  --pw-border: var(--line); --pw-border-2: var(--line);
+  --pw-shadow: none; --pw-shadow-2: none;
+  --pw-radius-lg: 14px; --pw-radius-md: 10px; --pw-blur: 0px;
+  --pw-accent: var(--line-strong); --pw-accent-2: var(--line-strong);
+  --uh-ink: var(--ink); --uh-ink-2: var(--ink-2); --uh-ink-3: var(--muted);
+  --uh-card: var(--surface); --uh-card-2: var(--surface-2);
+  --uh-border: var(--line); --uh-border-2: var(--line);
+  --uh-shadow: none; --uh-shadow-2: none;
+  --uh-radius-lg: 14px; --uh-radius-md: 10px; --uh-blur: 0px;
+  --uh-accent: var(--line-strong); --uh-accent-2: var(--line-strong);
+}
+
+body { background: var(--bg); }
+
+.project-page {
+  background: var(--bg) !important;
+  color: var(--ink);
+}
+
+/* No decorative illustrations or emoji: let the work speak */
+.project-page .project-hero-media,
+.project-page .overview-emoji { display: none !important; }
+
+.project-page .project-hero { padding: 48px 0 16px; }
+.project-page .project-breadcrumbs { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.project-page .project-breadcrumbs a:hover { color: var(--ink); text-decoration: none; }
+
+.project-page .project-title {
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  color: var(--ink);
+}
+.project-page .project-hero-content { padding: 32px; }
+
+/* Surfaces */
+.project-page .project-hero-card,
+.project-page .project-overview,
+.project-page .section-card,
+.project-page .viz-card,
+.project-page .viz-panel,
+.project-page .tableau-block,
+.project-page .project-tabs {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.project-page .two-col .col,
+.project-page .step,
+.project-page .tool,
+.project-page .viz-slide,
+.project-page .viz-matrix > * {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+
+.project-page .project-hero-card::before,
+.project-page .project-hero-card::after,
+.project-page .section-card::before,
+.project-page .section-card::after,
+.project-page .project-overview::before,
+.project-page .project-overview::after { display: none !important; }
+
+/* Text */
+.project-page h2, .project-page h3, .project-page h4,
+.project-page .section-title, .project-page .step-title,
+.project-page .tool-title, .project-page .viz-title,
+.project-page .overview-title, .project-page .overview-h3,
+.project-page .viz-panel-title { color: var(--ink) !important; font-weight: 600 !important; }
+
+.project-page .section-title { letter-spacing: -0.02em; }
+.project-page .overview-h3 {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted) !important;
+  font-weight: 400 !important;
+}
+
+.project-page p,
+.project-page li,
+.project-page .project-subtitle,
+.project-page .section-lead,
+.project-page .bullets,
+.project-page .overview-list,
+.project-page .viz-note,
+.project-page .viz-caption,
+.project-page .viz-panel-desc,
+.project-page .viz-panel-sub,
+.project-page .viz-item-desc { color: var(--ink-2) !important; }
+
+.project-page strong, .project-page b { color: var(--ink) !important; }
+
+.project-page .overview-head,
+.project-page .overview-divider { border-color: var(--line) !important; }
+.project-page .overview-divider { background: var(--line) !important; }
+
+.project-page a.overview-link,
+.project-page .section-card a:not(.btn) { color: var(--accent); }
+
+/* Chips */
+.project-page .project-chips .chip.pill,
+.project-page .chip.pill {
+  background: transparent !important;
+  border: 1px solid var(--line-strong) !important;
+  box-shadow: none !important;
+  color: var(--ink-2) !important;
+  font-family: var(--mono);
+  font-weight: 400 !important;
+  font-size: 12px;
+  cursor: default;
+}
+.project-page .chip.pill::before { display: none !important; }
+
+/* Buttons */
+.project-page .btn { box-shadow: none !important; font-weight: 500 !important; }
+.project-page .btn-primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-ink) !important;
+}
+.project-page .btn-ghost {
+  background: transparent !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+.project-page .btn-ghost:hover { border-color: var(--ink-2) !important; }
+
+/* Tabs */
+.project-page .project-tabs { border-radius: 999px !important; }
+.project-page .project-tabs .tab { color: var(--ink-2) !important; font-weight: 500 !important; }
+.project-page .project-tabs .tab:hover { background: var(--surface-2) !important; border-color: transparent !important; }
+.project-page .project-tabs .tab.is-active {
+  background: var(--ink) !important;
+  color: var(--bg) !important;
+  border-color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+/* Carousels / viz nav */
+.project-page .viz-nav,
+.project-page .viz-prev,
+.project-page .viz-next {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Charts keep a light mat so they stay readable */
+.project-page .viz-card img,
+.project-page .viz-slide img,
+.project-page .viz-panel img {
+  background: #f4f3ef !important;
+  border: 1px solid var(--line) !important;
+}
+
+/* Footer links */
+.project-page .project-footer .mini-link {
+  background: transparent !important;
+  border: 1px solid var(--line-strong) !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+.project-page .project-hero-grid { align-items: start; }
