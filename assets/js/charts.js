@@ -1,11 +1,10 @@
-/* Small glowing charts, one per project. Used on the project cards and,
-   as textures, for the charts floating in the hero.
+/* Small glowing charts, one per project, floating in the hero.
 
-   Weather and churn use the real numbers from those projects.
-   The other four are sketches of the kind of chart in the project. */
+   Weather, churn and movie rentals use the real numbers from those projects.
+   The other three are sketches of the kind of chart in the project. */
 (function () {
-  const HOT = "#ff7d5c", WARM = "#ffc46b", COOL = "#63f0c4", LINE = "rgba(190,225,225,.22)";
-  const STOPS = [[0, [38, 112, 122]], [0.45, [99, 240, 196]], [0.75, [255, 196, 107]], [1, [255, 125, 92]]];
+  const HOT = "#ff5fb8", WARM = "#ffdb74", COOL = "#4fe3ff", LINE = "rgba(215,210,255,.3)";
+  const STOPS = [[0, [70, 80, 255]], [0.4, [79, 227, 255]], [0.7, [255, 219, 116]], [1, [255, 95, 184]]];
 
   function ramp(t) {
     t = Math.min(1, Math.max(0, t));
@@ -48,7 +47,7 @@
         c.fillStyle = col;
         c.fillRect(x0 + j * s + 2 * u, i * s + 2 * u, s - 4 * u, s - 4 * u);
         c.shadowBlur = 0; c.globalAlpha = 1;
-        c.fillStyle = t > 0.4 ? "#08151a" : "#cfe3e1";
+        c.fillStyle = t > 0.4 ? "#0d0a1f" : "#dcd8ff";
         c.fillText(v, x0 + (j + 0.5) * s, (i + 0.52) * s);
       }));
     },
@@ -81,9 +80,9 @@
       });
     },
 
-    // Ranked revenue bars
+    // Customers by country: India, China, United States, Japan, Mexico, Brazil, Russia
     movie_rentals_sql(c, w, h, u) {
-      const v = [1, 0.86, 0.64, 0.55, 0.41, 0.34, 0.24], s = h / v.length;
+      const v = [60, 53, 36, 31, 30, 28, 28].map((n) => n / 60), s = h / v.length;
       v.forEach((t, i) => {
         c.fillStyle = ramp(t); glow(c, c.fillStyle, 10 * u);
         c.beginPath(); c.roundRect(0, i * s + s * 0.2, w * t, s * 0.56, s * 0.12); c.fill();
@@ -97,7 +96,7 @@
       const pts = (a, b) => Array.from({ length: 90 }, (_, i) => { const x = a + (b - a) * i / 89; return [x * w, h - f(x) * h]; });
       const past = pts(0, 0.72), next = pts(0.72, 1);
       const fill = c.createLinearGradient(0, 0, 0, h);
-      fill.addColorStop(0, "rgba(99,240,196,.32)"); fill.addColorStop(1, "rgba(99,240,196,0)");
+      fill.addColorStop(0, "rgba(79,227,255,.35)"); fill.addColorStop(1, "rgba(79,227,255,0)");
       curve(c, past); c.lineTo(0.72 * w, h); c.lineTo(0, h); c.fillStyle = fill; c.shadowBlur = 0; c.fill();
       c.lineWidth = 3 * u; c.lineJoin = "round";
       glow(c, COOL, 12 * u); c.strokeStyle = COOL; curve(c, past); c.stroke();
@@ -111,7 +110,7 @@
       const layers = [[1, WARM], [0.52, HOT], [0.2, COOL]];
       layers.forEach(([share, col]) => {
         const pts = Array.from({ length: n }, (_, i) => { const x = i / (n - 1); return [x * w, h - up(x) * h * share]; });
-        c.shadowBlur = 0; c.fillStyle = "#0b1b21";
+        c.shadowBlur = 0; c.fillStyle = "#12102a";
         curve(c, pts); c.lineTo(w, h); c.lineTo(0, h); c.closePath(); c.fill();
         c.globalAlpha = 0.3; c.fillStyle = col; c.fill(); c.globalAlpha = 1;
         glow(c, col, 9 * u); c.strokeStyle = col; c.lineWidth = 2.4 * u; curve(c, pts); c.stroke();

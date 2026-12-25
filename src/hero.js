@@ -1,10 +1,11 @@
 /* Hero: gradient descent on a 3D loss surface, with one floating chart per project.
    After editing, rebuild assets/js/hero.js (see README). */
 import {
-  AdditiveBlending, BufferAttribute, CanvasTexture, CatmullRomCurve3, Color, DoubleSide, Group,
-  LinearFilter, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Raycaster, Scene,
-  ShaderMaterial, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TubeGeometry,
-  Vector2, Vector3, WebGLRenderer,
+  AdditiveBlending, BackSide, BufferAttribute, CanvasTexture, CatmullRomCurve3, Color, DoubleSide,
+  Group, LinearFilter, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  PerspectiveCamera, PlaneGeometry, PMREMGenerator, Raycaster, Scene, ShaderMaterial,
+  SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TubeGeometry, Vector2, Vector3,
+  WebGLRenderer,
 } from "three";
 
 const stage = document.getElementById("heroStage");
@@ -53,7 +54,7 @@ const MIN = rawLoss(minX, minZ);
 const loss = (x, z) => rawLoss(x, z) - MIN;
 
 // Starting points that reach the lowest point by an interesting route
-const STARTS = [[3.6, -3.0], [3.2, 4.4], [1.4, -4.6], [4.2, -4.2], [5.4, -2.4]];
+const STARTS = [[-3.4, 1.2], [3.6, -3.0], [-3, 5.4], [4.2, -4.2], [3.2, 4.4]];
 
 /* ---------- Scene ---------- */
 let renderer;
@@ -72,7 +73,7 @@ function start() {
   scene.add(world);
 
   /* Surface */
-  const SIZE = 17, SEG = SMALL ? 110 : 190;
+  const SIZE = 12, SEG = SMALL ? 100 : 170, FLOOR = -2.1;
   const geo = new PlaneGeometry(SIZE, SIZE, SEG, SEG).rotateX(-Math.PI / 2);
   const pos = geo.attributes.position;
   const heights = new Float32Array(pos.count);
@@ -81,68 +82,108 @@ function start() {
     pos.setY(i, heights[i]);
   }
   geo.setAttribute("aLoss", new BufferAttribute(heights, 1));
+  geo.computeVertexNormals();
 
-  const uniforms = {
-    uBall: { value: new Vector3() },
-    uPulse: { value: -1 },
-    uCool: { value: new Color("#4fe0b6") },
-    uWarm: { value: new Color("#ffc46b") },
-    uHot: { value: new Color("#ff6f4d") },
-    uBase: { value: new Color("#0a1b22") },
-  };
+  // Low loss is blue, high loss is pink-red, by way of cyan, mint and yellow
+  const RAMP = `
+    vec3 ramp(float t) {
+      vec3 c = mix(vec3(0.10, 0.09, 0.95), vec3(0.04, 0.52, 1.0), smoothstep(0.0, 0.16, t));
+      c = mix(c, vec3(0.07, 0.93, 0.62), smoothstep(0.14, 0.36, t));
+      c = mix(c, vec3(1.0, 0.74, 0.06), smoothstep(0.34, 0.58, t));
+      c = mix(c, vec3(1.0, 0.27, 0.05), smoothstep(0.56, 0.78, t));
+      c = mix(c, vec3(0.95, 0.04, 0.30), smoothstep(0.76, 1.0, t));
+      return pow(c, vec3(1.9));
+    }
+    float lines(float v, float width) {
+      float d = abs(fract(v - 0.5) - 0.5) / fwidth(v);
+      return 1.0 - smoothstep(width - 0.6, width + 0.6, d);
+    }`;
+  const uniforms = { uBall: { value: new Vector3() }, uPulse: { value: -1 } };
+  const vertexShader = `
+    attribute float aLoss;
+    varying float vLoss;
+    varying vec3 vPos, vNormal2, vEye;
+    void main() {
+      vLoss = aLoss;
+      vPos = position;
+      vNormal2 = normalize(normalMatrix * normal);
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      vEye = -mv.xyz;
+      gl_Position = projectionMatrix * mv;
+    }`;
   const surface = new Mesh(geo, new ShaderMaterial({
-    uniforms,
-    transparent: true,
-    side: DoubleSide,
-    vertexShader: `
-      attribute float aLoss;
-      varying float vLoss;
-      varying vec3 vPos;
-      void main() {
-        vLoss = aLoss;
-        vPos = position;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }`,
+    uniforms, vertexShader, side: DoubleSide,
     fragmentShader: `
-      uniform vec3 uBall, uCool, uWarm, uHot, uBase;
+      uniform vec3 uBall;
       uniform float uPulse;
       varying float vLoss;
-      varying vec3 vPos;
-
-      float lines(float v, float width) {
-        float d = abs(fract(v - 0.5) - 0.5) / fwidth(v);
-        return 1.0 - smoothstep(width - 0.6, width + 0.6, d);
-      }
+      varying vec3 vPos, vNormal2, vEye;
+      ${RAMP}
       void main() {
-        float r = length(vPos.xz);
-        float edge = 1.0 - smoothstep(5.4, 8.3, r);
-        if (edge < 0.01) discard;
+        vec3 n = normalize(vNormal2), e = normalize(vEye);
+        if (dot(n, e) < 0.0) n = -n;
+        vec3 col = ramp(clamp(vLoss / 4.3, 0.0, 1.0));
 
-        float t = clamp(vLoss / 4.4, 0.0, 1.0);
-        vec3 tone = mix(uCool, uWarm, smoothstep(0.12, 0.5, t));
-        tone = mix(tone, uHot, smoothstep(0.45, 0.85, t));
+        float light = 0.5 + 0.6 * max(0.0, dot(n, normalize(vec3(-0.45, 0.8, 0.5))));
+        col *= light;
+        // Holographic sheen that shifts with the viewing angle
+        float rim = pow(1.0 - max(0.0, dot(n, e)), 2.4);
+        col += rim * 0.28 * (0.5 + 0.5 * cos(6.283 * (rim * 1.3 + vec3(0.0, 0.33, 0.67) + vPos.x * 0.06)));
+        float spec = pow(max(0.0, dot(reflect(-e, n), normalize(vec3(-0.35, 0.85, 0.4)))), 26.0);
+        col += spec * 0.22;
 
-        float contour = lines(vLoss * 5.0, 0.8) * step(0.05, vLoss);
-        float major = lines(vLoss, 1.3) * step(0.05, vLoss);
-        float grid = max(lines(vPos.x * 1.5, 0.5), lines(vPos.z * 1.5, 0.5));
-
-        vec3 col = uBase + tone * (0.05 + 0.1 * t);
-        col += tone * (contour * 0.42 + major * 0.55 + grid * 0.07);
+        float grid = max(lines(vPos.x * 2.5, 0.55), lines(vPos.z * 2.5, 0.55));
+        col = mix(col, col * 0.16, grid * 0.8);
 
         float d = distance(vPos, uBall);
-        col += uCool * (0.45 * exp(-d * d * 2.0) + 0.13 * exp(-d * 0.8));
-        if (uPulse >= 0.0) {
-          float ring = exp(-pow((d - uPulse * 5.0) * 3.2, 2.0));
-          col += uCool * ring * 0.7 * (1.0 - uPulse);
-        }
-        gl_FragColor = vec4(col, edge);
+        col += vec3(0.8, 0.85, 1.0) * 0.4 * exp(-d * d * 3.0);
+        if (uPulse >= 0.0)
+          col += vec3(1.0) * exp(-pow((d - uPulse * 5.0) * 3.4, 2.0)) * 0.55 * (1.0 - uPulse);
+        gl_FragColor = vec4(col, 1.0);
         #include <colorspace_fragment>
       }`,
   }));
   world.add(surface);
 
+  /* Contour map of the same surface, projected on the floor */
+  const flat = geo.clone();
+  for (let i = 0; i < pos.count; i++) flat.attributes.position.setY(i, FLOOR);
+  world.add(new Mesh(flat, new ShaderMaterial({
+    uniforms, vertexShader, transparent: true, depthWrite: false, side: DoubleSide,
+    fragmentShader: `
+      varying float vLoss;
+      varying vec3 vPos, vNormal2, vEye;
+      ${RAMP}
+      void main() {
+        float line = lines(vLoss * 3.5, 0.7);
+        float frame = step(5.96, max(abs(vPos.x), abs(vPos.z)));
+        gl_FragColor = vec4(ramp(clamp(vLoss / 4.3, 0.0, 1.0)) * 1.15, max(line * 0.75, frame * 0.5) + 0.05);
+        #include <colorspace_fragment>
+      }`,
+  })));
+
+  /* Chrome needs something to reflect: a dark room with a few colored lights */
+  const room = new Scene();
+  room.add(new Mesh(new SphereGeometry(10, 32, 16), new ShaderMaterial({
+    side: BackSide,
+    vertexShader: "varying vec3 v; void main() { v = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: `
+      varying vec3 v;
+      void main() {
+        vec3 c = mix(vec3(0.02, 0.02, 0.07), vec3(0.62, 0.62, 0.95), smoothstep(-0.25, 0.75, v.y));
+        c += vec3(3.2) * smoothstep(0.1, 0.0, abs(v.y - 0.62 + v.x * 0.15));
+        c += vec3(0.7, 0.35, 2.4) * smoothstep(0.3, 0.0, distance(v, normalize(vec3(1.0, 0.0, 0.5))));
+        c += vec3(0.2, 1.6, 2.4) * smoothstep(0.35, 0.0, distance(v, normalize(vec3(-1.0, -0.2, 0.6))));
+        c += vec3(2.4, 0.5, 1.3) * smoothstep(0.3, 0.0, distance(v, normalize(vec3(0.2, -0.7, 0.8))));
+        gl_FragColor = vec4(c, 1.0);
+      }`,
+  })));
+  const pmrem = new PMREMGenerator(renderer);
+  const chrome = new MeshStandardMaterial({ color: "#ffffff", metalness: 1, roughness: 0.08, envMap: pmrem.fromScene(room).texture, envMapIntensity: 1.25 });
+  pmrem.dispose();
+
   /* The point */
-  const ball = new Mesh(new SphereGeometry(0.15, 24, 16), new MeshBasicMaterial({ color: "#f3fffb" }));
+  const ball = new Mesh(new SphereGeometry(0.2, 32, 20), chrome);
   ball.add(glowSprite());
   world.add(ball);
 
@@ -155,26 +196,26 @@ function start() {
     if (run) run.fade = 1;
     const steps = descend(x, z);
     const curve = new CatmullRomCurve3(
-      steps.map(([px, pz]) => new Vector3(px, loss(px, pz) + 0.07, pz)), false, "centripetal");
+      steps.map(([px, pz]) => new Vector3(px, loss(px, pz) + 0.06, pz)), false, "centripetal");
     const segs = Math.min(260, steps.length * 5);
-    const tube = (radius, opacity) => {
+    const tube = (radius, opacity, color) => {
       const m = new Mesh(new TubeGeometry(curve, segs, radius, 6), new MeshBasicMaterial({
-        color: "#7dffd8", transparent: true, opacity, blending: AdditiveBlending, depthWrite: false,
+        color, transparent: true, opacity, depthWrite: false,
       }));
       m.userData.opacity = opacity;
       world.add(m);
       return m;
     };
-    const dotGeo = new SphereGeometry(0.04, 8, 6);
+    const dotGeo = new SphereGeometry(0.062, 10, 8);
     const dots = steps.map(([px, pz]) => {
-      const m = new Mesh(dotGeo, new MeshBasicMaterial({ color: "#d8fff2", transparent: true }));
-      m.position.set(px, loss(px, pz) + 0.07, pz);
+      const m = new Mesh(dotGeo, new MeshBasicMaterial({ color: "#ffffff", transparent: true }));
+      m.position.set(px, loss(px, pz) + 0.06, pz);
       m.userData.opacity = 0.95;
       m.visible = false;
       world.add(m);
       return m;
     });
-    run = { steps, segs, parts: [tube(0.028, 0.95), tube(0.1, 0.16)], dots, dotGeo, at: 0, rest: 0, fade: 0 };
+    run = { steps, segs, parts: [tube(0.055, 1, "#0b0818")], dots, dotGeo, at: 0, rest: 0, fade: 0 };
     runs.push(run);
     while (runs.length > 3) dispose(runs.shift());
     placeBall(0);
@@ -194,7 +235,7 @@ function start() {
     const x = run.steps[i][0] + (run.steps[j][0] - run.steps[i][0]) * e;
     const z = run.steps[i][1] + (run.steps[j][1] - run.steps[i][1]) * e;
     const y = loss(x, z);
-    ball.position.set(x, y + 0.13, z);
+    ball.position.set(x, y + 0.2, z);
     uniforms.uBall.value.set(x, y, z);
     const shown = Math.min(1, (i + e) / last);
     for (const t of run.parts) t.geometry.setDrawRange(0, Math.floor(shown * run.segs) * 36);
@@ -203,13 +244,52 @@ function start() {
       : y < 0.02 ? `minimum found in ${last} steps` : "stuck in a local minimum";
   }
 
+  /* Chrome stars and bubbles, as [screen x, screen y, depth, size] */
+  const extras = [];
+  // A sphere pulled into four long points
+  const starGeo = new SphereGeometry(1, 128, 48);
+  const sp = starGeo.attributes.position;
+  for (let i = 0; i < sp.count; i++) {
+    const x = sp.getX(i), y = sp.getY(i), z = sp.getZ(i);
+    const ring = Math.hypot(x, y) || 1e-6;
+    const reach = (Math.abs(x / ring) ** 0.52 + Math.abs(y / ring) ** 0.52) ** (-1 / 0.52);
+    sp.setXYZ(i, x * reach, y * reach, z * 0.24);
+  }
+  starGeo.computeVertexNormals();
+  const bubble = new ShaderMaterial({
+    transparent: true, depthWrite: false,
+    vertexShader: `
+      varying vec3 vN, vE;
+      void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vE = normalize(-p.xyz); gl_Position = projectionMatrix * p; }`,
+    fragmentShader: `
+      varying vec3 vN, vE;
+      void main() {
+        float f = 1.0 - max(0.0, dot(normalize(vN), normalize(vE)));
+        vec3 c = 0.55 + 0.45 * cos(6.283 * (f * 1.6 + vN.y * 0.35 + vec3(0.55, 0.28, 0.0)));
+        float spot = smoothstep(0.93, 0.99, dot(normalize(vN), normalize(vec3(-0.45, 0.6, 0.66))));
+        gl_FragColor = vec4(c + spot, min(1.0, pow(f, 2.6) * 1.1 + 0.05 + spot * 0.9));
+      }`,
+  });
+  const EXTRAS = SMALL
+    ? [["star", 0.74, -0.5, 0.8, 1.35], ["bubble", -0.78, -0.3, 0.8, 0.5], ["bubble", 0.2, 0.9, 1, 0.28]]
+    : [["star", -0.12, 0.72, 0.85, 1.6], ["star", 0.72, -0.82, 0.75, 0.75], ["bubble", 0.9, 0.0, 0.7, 0.42], ["bubble", 0.24, -0.84, 0.8, 0.42], ["bubble", 0.33, -0.9, 0.8, 0.16], ["bubble", 0.02, 0.46, 0.9, 0.2]];
+  const ball32 = new SphereGeometry(1, 40, 28);
+  EXTRAS.forEach(([kind, , , depth, size], i) => {
+    const m = kind === "star" ? new Mesh(starGeo, chrome) : new Mesh(ball32, bubble);
+    m.scale.setScalar(size);
+    m.renderOrder = kind === "star" ? 3 : 6;
+    m.userData = { star: kind === "star", home: new Vector3(), phase: i * 2.1, depth };
+    world.add(m);
+    extras.push(m);
+  });
+
   /* Floating charts */
   // Where each chart sits on screen (x, y from -1 to 1) and how far away (1 = middle of the surface)
   const SPOTS = SMALL
-    ? [[-0.6, 0.62, 0.95], [0.6, 0.56, 0.88], [0.04, 0.74, 1.1]]
-    : [[0.1, 0.66, 1.0], [0.8, 0.5, 0.9], [0.45, 0.76, 1.12], [0.8, -0.56, 0.78], [0.42, 0.3, 0.94], [0.12, -0.6, 0.8]];
+    ? [[-0.62, 0.62, 0.95], [0.6, 0.6, 0.9]]
+    : [[0.2, 0.74, 1.0], [0.86, 0.62, 0.92], [0.52, 0.84, 1.1], [0.84, -0.42, 0.78], [0.08, -0.5, 0.84], [0.46, -0.68, 0.8]];
   const charts = window.PROJECTS.slice(0, SPOTS.length).map((p, i) => {
-    const m = new Mesh(new PlaneGeometry(SMALL ? 4 : 3, SMALL ? 3.15 : 2.37), new MeshBasicMaterial({
+    const m = new Mesh(new PlaneGeometry(SMALL ? 2.9 : 2.1, SMALL ? 2.29 : 1.655), new MeshBasicMaterial({
       map: chartTexture(p), transparent: true, depthWrite: false, depthTest: false, side: DoubleSide,
     }));
     m.renderOrder = 5;
@@ -223,8 +303,8 @@ function start() {
     eased.set(0, 0);
     aim(0);
     camera.updateMatrixWorld();
-    charts.forEach((m, i) => {
-      const [x, y, depth] = SPOTS[i];
+    [...charts, ...extras].forEach((m, i) => {
+      const [x, y, depth] = i < charts.length ? SPOTS[i] : EXTRAS[i - charts.length].slice(1);
       const p = new Vector3(x, y, 0.5).unproject(camera).sub(camera.position).normalize();
       m.userData.home.copy(camera.position).addScaledVector(p, depth * radius);
       m.position.copy(m.userData.home);
@@ -238,21 +318,26 @@ function start() {
     const paint = () => {
       const x = c.getContext("2d");
       x.clearRect(0, 0, c.width, c.height);
-      window.ProjectCharts.draw(x, p.id, 62, 46, 500, 330);
+      // Glass panel with a holographic edge
+      const glass = x.createLinearGradient(0, 0, c.width, c.height);
+      glass.addColorStop(0, "rgba(46,38,104,.82)"); glass.addColorStop(0.5, "rgba(16,12,40,.8)"); glass.addColorStop(1, "rgba(52,24,84,.82)");
+      const edge = x.createLinearGradient(0, 0, c.width, c.height);
+      ["#9fe8ff", "#8f7bff", "#ff7bd5", "#ffe08a", "#7dffd6"].forEach((col, i) => edge.addColorStop(i / 4, col));
+      x.beginPath(); x.roundRect(6, 6, c.width - 12, c.height - 12, 44);
+      x.fillStyle = glass; x.fill(); x.strokeStyle = edge; x.lineWidth = 4; x.stroke();
+      window.ProjectCharts.draw(x, p.id, 72, SMALL ? 80 : 58, 480, SMALL ? 332 : 300);
       if (SMALL) return; // too small to read on a phone
-      x.fillStyle = "#e6f3f1";
+      x.fillStyle = "#f3f1ff";
       x.textAlign = "center";
-      x.font = '500 31px "Funnel Sans", sans-serif';
-      x.lineWidth = 9; x.lineJoin = "round"; x.strokeStyle = "rgba(8,21,26,.75)";
-      x.strokeText(p.name.replace(/ for Instacart$/, ""), c.width / 2, 442);
-      x.fillText(p.name.replace(/ for Instacart$/, ""), c.width / 2, 442);
+      x.font = '500 33px "Funnel Sans", sans-serif';
+      x.fillText(p.name.replace(/ for Instacart$/, ""), c.width / 2, 428);
     };
     paint();
     const tex = new CanvasTexture(c);
     tex.colorSpace = SRGBColorSpace;
     tex.minFilter = LinearFilter;
     tex.generateMipmaps = false;
-    document.fonts?.load('500 31px "Funnel Sans"').then(() => { paint(); tex.needsUpdate = true; if (REDUCED) draw(0); });
+    document.fonts?.load('500 33px "Funnel Sans"').then(() => { paint(); tex.needsUpdate = true; if (REDUCED) draw(0); });
     return tex;
   }
 
@@ -261,13 +346,13 @@ function start() {
     c.width = c.height = 128;
     const x = c.getContext("2d");
     const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-    g.addColorStop(0, "rgba(190,255,235,1)");
-    g.addColorStop(0.18, "rgba(99,240,196,.55)");
-    g.addColorStop(0.5, "rgba(99,240,196,.12)");
-    g.addColorStop(1, "rgba(99,240,196,0)");
+    g.addColorStop(0, "rgba(240,238,255,.95)");
+    g.addColorStop(0.18, "rgba(170,150,255,.55)");
+    g.addColorStop(0.5, "rgba(170,150,255,.12)");
+    g.addColorStop(1, "rgba(170,150,255,0)");
     x.fillStyle = g; x.fillRect(0, 0, 128, 128);
     const s = new Sprite(new SpriteMaterial({ map: new CanvasTexture(c), blending: AdditiveBlending, depthWrite: false, transparent: true }));
-    s.scale.setScalar(2);
+    s.scale.setScalar(1.7);
     return s;
   }
 
@@ -289,10 +374,10 @@ function start() {
     camera.aspect = w / h;
     // Wide screens: surface sits on the right, next to the headline
     const wide = w > 860;
-    if (wide) camera.setViewOffset(w, h, -w * 0.19, 0, w, h);
+    if (wide) camera.setViewOffset(w, h, -w * 0.215, 0, w, h);
     else camera.clearViewOffset();
-    radius = wide ? Math.max(17.5, 27 / Math.max(camera.aspect, 1.1)) : 13 + 6 / camera.aspect;
-    look.set(0, wide ? 1.1 : 1.8, 0);
+    radius = wide ? Math.max(17.4, 27 / Math.max(camera.aspect, 1.1)) : 12 + 8 / camera.aspect;
+    look.set(0, wide ? 0.5 : 0.9, 0);
     camera.updateProjectionMatrix();
     placeCharts();
     draw(clock);
@@ -300,8 +385,8 @@ function start() {
 
   const mouse = new Vector2(), eased = new Vector2();
   function aim(time) {
-    const a = 0.35 + eased.x * 0.22 + Math.sin(time * 0.13) * 0.1;
-    const e = (SMALL ? 0.66 : 0.6) - eased.y * 0.12;
+    const a = 0.36 + eased.x * 0.22 + Math.sin(time * 0.13) * 0.1;
+    const e = (SMALL ? 0.6 : 0.52) - eased.y * 0.12;
     camera.position.set(
       look.x + Math.sin(a) * Math.cos(e) * radius,
       look.y + Math.sin(e) * radius,
@@ -337,12 +422,17 @@ function start() {
   stage.addEventListener("click", (e) => {
     toNdc(e);
     const chart = chartAt();
-    if (chart) { location.href = `projects/${chart.userData.project.slug}.html`; return; }
+    if (chart) {
+      window.trackEvent?.("project_open", { content_id: chart.userData.project.slug, content_type: "hero" });
+      location.href = `projects/${chart.userData.project.slug}.html`;
+      return;
+    }
     const hit = ray.intersectObject(surface)[0];
     if (!hit) return;
     const p = world.worldToLocal(hit.point);
-    if (Math.hypot(p.x, p.z) > 7) return;
+    if (Math.max(Math.abs(p.x), Math.abs(p.z)) > 5.9) return;
     beginRun(p.x, p.z);
+    window.trackEvent?.("hero_descent", { content_id: "surface click" });
     if (REDUCED || paused) { finishRun(); draw(0); }
   });
 
@@ -389,6 +479,12 @@ function start() {
       m.rotateY(Math.sin(time * 0.4 + u.phase) * 0.16);
       m.scale.setScalar(u.size);
       m.material.opacity = u.shown * Math.min(1, 1.55 - 0.65 * u.depth);
+    }
+    for (const m of extras) {
+      const u = m.userData;
+      m.position.set(
+        u.home.x + eased.x * (1 - u.depth) * 2, u.home.y + Math.sin(time * 0.5 + u.phase) * 0.18, u.home.z);
+      if (u.star) m.rotation.set(0.15 - eased.y * 0.4, 0.25 + Math.sin(time * 0.6 + u.phase) * 0.6 + eased.x * 0.5, 0.2 + Math.sin(time * 0.23 + u.phase) * 0.15);
     }
     renderer.render(scene, camera);
     label.copy(ball.position).project(camera);

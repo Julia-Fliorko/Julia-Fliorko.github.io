@@ -1,6 +1,7 @@
 /* Everything the homepage shows about projects lives here.
 
-   PROJECTS  one entry per card. "filters" decides which skill chips match it.
+   PROJECTS  one entry per project. The poster picture is assets/images/posters/<slug>.webp
+             and "poster" describes it for people who can't see it. "filters" decides which skill chips match it.
    ROLES     one entry per link you send out, e.g. ?role=data-analyst
              "filters" are the chips switched on, "order" puts the best projects first. */
 
@@ -10,7 +11,10 @@ window.PROJECTS = [
     slug: "pleasant-weather-prediction",
     name: "Pleasant Weather Prediction",
     kind: "Machine learning",
-    summary: "Predict ‘pleasant weather’ and compare supervised and unsupervised approaches with model tuning.",
+    question: "Will tomorrow feel pleasant, and how sure are we?",
+    did: "Cleaned years of daily readings from 15 European stations, built time-aware features, then compared nearest neighbors, decision trees, random forests and neural networks.",
+    found: "The random forest called 94% of held-out samples correctly. Temperature was the strongest signal.",
+    poster: "Poster: 94 of every 100 days called correctly. Average accuracy across 15 stations is 90% for nearest neighbors, 95% for a decision tree and 96% for a neural network.",
     filters: ["Python", "Machine learning", "Forecasting", "APIs", "Data pipelines"],
   },
   {
@@ -18,7 +22,10 @@ window.PROJECTS = [
     slug: "us-housing-market-analysis",
     name: "U.S. Housing Market Analysis",
     kind: "Analysis and modeling",
-    summary: "Find what drives home prices across 2.2M+ listings, joined with population data from an API.",
+    question: "What drives home prices across the U.S.?",
+    did: "Cleaned 2.2M+ listings, joined population data from the BEA API, then ran regression and clustering and told the story in Tableau.",
+    found: "House size alone explains about 40% of price variation, and the market splits into three price tiers.",
+    poster: "Poster: house size explains 40% of price variation. Three tiers: budget under $300K, mid-range $300K to $600K, premium over $700K.",
     filters: ["Python", "Machine learning", "Tableau", "APIs", "Data pipelines", "Geospatial"],
   },
   {
@@ -26,7 +33,10 @@ window.PROJECTS = [
     slug: "customer-churn-pipeline",
     name: "Customer Churn Pipeline for Instacart",
     kind: "Data preparation",
-    summary: "Build a reusable pipeline that cleans and prepares customer data for churn modeling.",
+    question: "Is this customer data ready for a churn model?",
+    did: "Removed personal data, fixed types and gaps, checked consistency and engineered tenure, frequency and spend features in pandas.",
+    found: "A clean, documented dataset. Orders peak at 10 am, and produce is the top department.",
+    poster: "Poster: Instacart orders by hour of day, peaking at 10 am. Produce leads with 9.5M product orders, then dairy and eggs with 5.4M and snacks with 2.9M.",
     filters: ["Python", "Data pipelines", "Excel"],
   },
   {
@@ -34,7 +44,10 @@ window.PROJECTS = [
     slug: "movie-rentals-sql-analysis",
     name: "Movie Rentals SQL Analysis",
     kind: "SQL and dashboards",
-    summary: "Identify revenue drivers and inventory utilization with SQL customer and rental analytics.",
+    question: "Where does the revenue come from, and is stock working hard enough?",
+    did: "Queried a relational rental database in PostgreSQL with joins and CTEs, then built a Tableau dashboard.",
+    found: "599 customers averaged 27 rentals each, yet only about 5% of stock was out at a time.",
+    poster: "Poster: only 5% of stock was rented out on average. 599 customers made 27 rentals each. India has the most customers with 60, then China 53 and the United States 36.",
     filters: ["SQL", "Tableau", "Excel"],
   },
   {
@@ -42,7 +55,10 @@ window.PROJECTS = [
     slug: "influenza-staffing-forecast",
     name: "Influenza Staffing Forecast",
     kind: "Forecasting and dashboards",
-    summary: "Plan seasonal medical staffing from historical flu mortality data.",
+    question: "When and where will hospitals need more staff for flu?",
+    did: "Profiled mortality trends by state and month in Excel, found peak months, ranked need and packaged it as a Tableau story.",
+    found: "Peak timing varies by state. Stable states can schedule ahead, volatile ones need staff in reserve.",
+    poster: "Poster: there is no single flu season. Schedule ahead where the peak is stable, keep staff in reserve where it moves.",
     filters: ["Forecasting", "Tableau", "Excel", "Geospatial"],
   },
   {
@@ -50,7 +66,10 @@ window.PROJECTS = [
     slug: "game-sales-analysis",
     name: "Game Sales Analysis",
     kind: "Market analysis",
-    summary: "Compare regional game sales over time and recommend where marketing budget should go.",
+    question: "Where do games sell, and what does that mean for budget?",
+    did: "Cleaned sales records in Excel and used pivot tables to compare regions, platforms, genres and publishers.",
+    found: "North America and Europe bring in most revenue. Japan is smaller and prefers different genres.",
+    poster: "Poster: North America and Europe bring in most game revenue, while Japan is smaller and picks different genres.",
     filters: ["Excel"],
   },
 ];
