@@ -1,219 +1,146 @@
-document.addEventListener("DOMContentLoaded", async () => {
+/* Homepage: skill filter, role links and project cards.
+   Projects, skills and roles are defined in data/projects.js.
+
+   Links that open with a filter already on:
+     ?role=data-scientist      a preset from ROLES
+     ?skills=python,sql        any mix of skills */
+(function () {
+  const { PROJECTS, SKILLS, ROLES } = window;
   const grid = document.getElementById("projectGrid");
-  const toolFiltersEl = document.getElementById("toolFilters");
-  const skillFiltersEl = document.getElementById("skillFilters");
+  const chipRow = document.getElementById("skillFilters");
+  const statusEl = document.getElementById("filterStatus");
+  const resetBtn = document.getElementById("filterReset");
 
-  // Fail loud if HTML ids don't match what we agreed
-  if (!grid || !toolFiltersEl || !skillFiltersEl) {
-    console.error("Missing required DOM elements:", {
-      projectGrid: grid,
-      toolFilters: toolFiltersEl,
-      skillFilters: skillFiltersEl,
-    });
-    return;
-  }
+  const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const track = (name, params) => window.trackEvent?.(name, params);
 
-  let projects = [];
+  const selected = new Set();
+  let role = null;
 
-  // Multi-select state (empty set === "All")
-  const selectedTools = new Set();
-  const selectedSkills = new Set();
-
-  const uniqSorted = (arr) =>
-    Array.from(new Set(arr)).sort((a, b) => a.localeCompare(b));
-
-  const chip = ({ label, type }) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "chip";
-    btn.textContent = label;
-    btn.dataset.filterType = type; // "tool" | "skill"
-    btn.dataset.filterValue = label;
-    btn.setAttribute("aria-pressed", "false");
-    return btn;
-  };
-
-  const setActiveChipUI = () => {
-    document.querySelectorAll("#toolFilters .chip").forEach((b) => {
-      const value = b.dataset.filterValue;
-      const isAll = value === "All";
-      const isActive = (selectedTools.size === 0 && isAll) || selectedTools.has(value);
-      b.classList.toggle("is-active", isActive);
-      b.setAttribute("aria-pressed", String(isActive));
-    });
-
-    document.querySelectorAll("#skillFilters .chip").forEach((b) => {
-      const value = b.dataset.filterValue;
-      const isAll = value === "All";
-      const isActive = (selectedSkills.size === 0 && isAll) || selectedSkills.has(value);
-      b.classList.toggle("is-active", isActive);
-      b.setAttribute("aria-pressed", String(isActive));
-    });
-  };
-
-  const matchesFilters = (p) => {
-    const pTools = p.filter_tools || [];
-    const pSkills = p.filter_skills || [];
-
-    const toolsOk =
-      selectedTools.size === 0 ||
-      [...selectedTools].some((t) => pTools.includes(t));
-
-    const skillsOk =
-      selectedSkills.size === 0 ||
-      [...selectedSkills].some((s) => pSkills.includes(s));
-
-    return toolsOk && skillsOk;
-  };
-
-  const renderProjects = () => {
-    grid.innerHTML = "";
-
-    const visible = projects
-      .slice()
-      .sort((a, b) => a.order - b.order) // curated default order
-      .filter(matchesFilters);
-
-    if (visible.length === 0) {
-      grid.innerHTML = `<p>No projects match the selected filters.</p>`;
-      return;
-    }
-
-    visible.forEach((p, i) => {
-      const a = document.createElement("a");
-      a.className = "project-card";
-      a.href = `projects/${p.slug}.html`;
-
-      // Keep this for your existing CSS right-column summary
-      a.dataset.toolsSummary = (p.tools || []).join(", ");
-
-      // Optional: useful if you ever want CSS/JS hooks later
-      a.dataset.filterTools = (p.filter_tools || []).join(", ");
-      a.dataset.filterSkills = (p.filter_skills || []).join(", ");
-
-      // data attrs (later used for GA4 events)
-      a.dataset.projectId = p.project_id;
-      a.dataset.projectName = p.project_name;
-      a.dataset.primaryFocus = p.primary_focus;
-      a.dataset.projectType = p.project_type;
-
-      const num = String(i + 1).padStart(2, "0");
-      const kind = p.category === "ml" ? "Machine learning" : "Data analysis";
-      const tools = (p.tools || []).join(" · ");
-
-      a.innerHTML = `
-        <span class="pc-num">${num}</span>
-        <div>
-          <h3>${p.project_name}</h3>
-          <span class="pc-meta">${kind}</span>
-        </div>
-        <div>
-          <p>${p.short_problem}</p>
-          <span class="pc-tools">${tools}</span>
-        </div>
-        <span class="pc-arrow" aria-hidden="true">→</span>
-      `;
-
-      a.addEventListener("click", () => {
-        if (typeof window.trackEvent !== "function") return;
-
-        window.trackEvent("project_open", {
-          project_id: p.project_id,
-          project_name: p.project_name,
-          slug: p.slug,
-          primary_focus: p.primary_focus,
-          project_type: p.project_type,
-        });
-      });
-
-      grid.appendChild(a);
-    });
-  };
-
-  const renderFilters = () => {
-    const allFilterTools = uniqSorted(projects.flatMap((p) => p.filter_tools || []));
-    const allFilterSkills = uniqSorted(projects.flatMap((p) => p.filter_skills || []));
-
-    toolFiltersEl.innerHTML = "";
-    skillFiltersEl.innerHTML = "";
-
-    // "All" must exist for both
-    toolFiltersEl.appendChild(chip({ label: "All", type: "tool" }));
-    allFilterTools.forEach((t) => toolFiltersEl.appendChild(chip({ label: t, type: "tool" })));
-
-    skillFiltersEl.appendChild(chip({ label: "All", type: "skill" }));
-    allFilterSkills.forEach((s) => skillFiltersEl.appendChild(chip({ label: s, type: "skill" })));
-
-    setActiveChipUI();
-  };
-
-  const onFilterClick = (e) => {
-    const btn = e.target.closest("button.chip");
-    if (!btn) return;
-
-    const type = btn.dataset.filterType;
-    const value = btn.dataset.filterValue;
-
-    const set = type === "tool" ? selectedTools : selectedSkills;
-
-    if (value === "All") {
-      set.clear();
-    } else {
-      if (set.has(value)) set.delete(value);
-      else set.add(value);
-    }
-
-    setActiveChipUI();
-    renderProjects();
-
-    if (typeof window.trackEvent === "function") {
-      window.trackEvent("filter_click", {
-        filter_type: type,
-        filter_value: value,
-        active_tools: [...selectedTools],
-        active_skills: [...selectedSkills],
-      });
-    }
-  };
-
-  toolFiltersEl.addEventListener("click", onFilterClick);
-  skillFiltersEl.addEventListener("click", onFilterClick);
-
-  // Load projects.json (must be a JSON array)
-  try {
-    const res = await fetch("./data/projects.json");
-
-    if (!res.ok) {
-      console.error("projects.json fetch failed:", res.status, res.statusText);
-      grid.innerHTML = `<p>Could not load projects.json (${res.status}).</p>`;
-      return;
-    }
-
-    projects = await res.json();
-
-    if (!Array.isArray(projects)) {
-      console.error("projects.json must be an array. Got:", projects);
-      grid.innerHTML = `<p>projects.json must be a JSON array.</p>`;
-      return;
-    }
-
-    renderFilters();
-    renderProjects();
-  } catch (err) {
-    console.error("Failed to load projects:", err);
-    grid.innerHTML = `<p>Failed to load projects.json. Check console.</p>`;
-  }
-
-  // Contact link tracking
+  // Project pages load this file too, but only need the contact tracking
   document.addEventListener("click", (e) => {
     const link = e.target.closest("a[data-contact]");
-    if (!link) return;
-
-    if (typeof window.trackEvent === "function") {
-      window.trackEvent("contact_click", {
-        contact_type: link.dataset.contact,
-        page_type: document.body.dataset.pageType || "unknown",
-      });
-    }
+    if (link) track("contact_click", { contact_type: link.dataset.contact, page_type: document.body.dataset.pageType || "unknown", role: role || "none" });
   });
-});
+  if (!grid) return;
+
+  /* ---------- Reading and writing the address ---------- */
+  function readAddress() {
+    let query = location.search;
+    // Coming back from a project page: keep the filter the visitor had
+    const back = document.referrer.startsWith(location.origin) && document.referrer.includes("/projects/");
+    try {
+      if (!query && back) query = sessionStorage.getItem("filter") || "";
+    } catch { /* storage blocked */ }
+
+    const params = new URLSearchParams(query);
+    const wanted = slugify(params.get("role") || "");
+    if (Object.hasOwn(ROLES, wanted)) {
+      role = wanted;
+      ROLES[role].filters.forEach((s) => selected.add(s));
+      return;
+    }
+    const skills = (params.get("skills") || "").split(",").map(slugify);
+    SKILLS.filter((s) => skills.includes(slugify(s))).forEach((s) => selected.add(s));
+  }
+
+  function writeAddress() {
+    const params = new URLSearchParams(location.search);
+    params.delete("role");
+    params.delete("skills");
+    if (role) params.set("role", role);
+    else if (selected.size) params.set("skills", [...selected].map(slugify).join(","));
+    const query = params.size ? "?" + params.toString().replaceAll("%2C", ",") : "";
+    try {
+      history.replaceState(null, "", location.pathname + query + location.hash);
+      sessionStorage.setItem("filter", query);
+    } catch { /* opened as a local file */ }
+  }
+
+  /* ---------- Drawing ---------- */
+  function visibleProjects() {
+    const list = PROJECTS.filter((p) => !selected.size || p.filters.some((f) => selected.has(f)));
+    if (!role) return list;
+    const rank = (p) => { const i = ROLES[role].order.indexOf(p.id); return i < 0 ? 99 : i; };
+    return list.sort((a, b) => rank(a) - rank(b));
+  }
+
+  function card(p) {
+    const a = document.createElement("a");
+    a.className = "project-card";
+    a.href = `projects/${p.slug}.html`;
+    a.style.viewTransitionName = "card-" + p.slug;
+    a.innerHTML = `
+      <canvas class="pc-chart" width="720" height="300" aria-hidden="true"></canvas>
+      <span class="pc-body">
+        <h3>${p.name}</h3>
+        <span class="pc-kind">${p.kind}</span>
+        <p>${p.summary}</p>
+        <span class="pc-tags">${p.filters
+          .map((f) => `<span class="tag${selected.has(f) ? " is-match" : ""}">${f}</span>`).join("")}</span>
+      </span>`;
+    window.ProjectCharts.draw(a.querySelector("canvas").getContext("2d"), p.id, 60, 36, 600, 228);
+    a.addEventListener("click", () =>
+      track("project_open", { project_id: p.id, project_name: p.name, slug: p.slug, role: role || "none" }));
+    return a;
+  }
+
+  function render() {
+    const list = visibleProjects();
+    grid.replaceChildren(...list.map(card));
+
+    chipRow.querySelectorAll(".chip").forEach((b) => {
+      const on = selected.has(b.dataset.skill);
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+
+    const filtered = selected.size > 0;
+    resetBtn.hidden = !filtered;
+    statusEl.textContent = !filtered
+      ? `All ${PROJECTS.length} projects`
+      : `${list.length} of ${PROJECTS.length} projects` + (role ? `, picked for a ${ROLES[role].label} role` : "");
+
+    // The hero dims charts of projects that are filtered out
+    window.visibleProjects = filtered ? list.map((p) => p.id) : null;
+    window.dispatchEvent(new CustomEvent("projects:filtered", { detail: { ids: window.visibleProjects } }));
+  }
+
+  function update() {
+    writeAddress();
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !still) document.startViewTransition(render);
+    else render();
+  }
+
+  /* ---------- Events ---------- */
+  SKILLS.forEach((skill) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.dataset.skill = skill;
+    b.textContent = skill;
+    b.addEventListener("click", () => {
+      if (!selected.delete(skill)) selected.add(skill);
+      role = null; // the visitor is choosing for themselves now
+      update();
+      track("filter_click", { filter_value: skill, active_skills: [...selected].join(", ") });
+    });
+    chipRow.appendChild(b);
+  });
+
+  resetBtn.addEventListener("click", () => {
+    selected.clear();
+    role = null;
+    update();
+    chipRow.querySelector(".chip").focus({ preventScroll: true });
+    track("filter_click", { filter_value: "Show all" });
+  });
+
+  readAddress();
+  writeAddress();
+  render();
+  // Charts use the site font for their numbers, so redraw once it has loaded
+  document.fonts?.load('600 20px "Funnel Sans"').then((f) => { if (f.length) render(); });
+  if (role) track("role_link_open", { role });
+})();
