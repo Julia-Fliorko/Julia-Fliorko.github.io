@@ -2,6 +2,9 @@
 
    PROJECTS  one entry per project. The poster picture is assets/images/posters/<slug>.webp
              and "poster" describes it for people who can't see it. "filters" decides which skill chips match it.
+   VIDEOS    your recordings, by project slug. "intro" sits at the top of the project page and
+             "how" in the Approach row. Use a YouTube link, or a file such as assets/videos/flu.mp4.
+             Until "intro" has one, a slideshow made from the page takes its place.
    ROLES     one entry per link you send out, e.g. ?role=data-analyst
              "filters" are the chips switched on, "order" puts the best projects first. */
 
@@ -101,4 +104,13 @@ window.ROLES = {
     filters: ["Data pipelines", "SQL", "APIs"],
     order: ["customer_churn_pipeline", "us_housing_market", "movie_rentals_sql", "pleasant_weather_prediction"],
   },
+};
+
+window.VIDEOS = {
+  "pleasant-weather-prediction": { intro: "", how: "" },
+  "us-housing-market-analysis": { intro: "", how: "" },
+  "customer-churn-pipeline": { intro: "", how: "" },
+  "movie-rentals-sql-analysis": { intro: "", how: "" },
+  "influenza-staffing-forecast": { intro: "", how: "" },
+  "game-sales-analysis": { intro: "", how: "" },
 };

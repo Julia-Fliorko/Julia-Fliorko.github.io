@@ -1,605 +1,171 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
   <meta name="robots" content="noindex">
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Influenza Staffing Forecast | Julia Fliorko</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Influenza Staffing Forecast | Julia Fliorko</title>
+  <meta name="description" content="Hospitals should add flu staff from December to March. That window covers 90% of yearly state peaks. January alone covers 43%." />
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/project.css" />
+  <link rel="stylesheet" href="../assets/css/slides.css" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYCBC5MYN1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DYCBC5MYN1');
+  </script>
+</head>
+<body class="project" style="--c: #ff9a3d">
 
-    <!-- Global site CSS -->
-    <link rel="stylesheet" href="../assets/css/styles.css" />
+<header id="header">
+  <nav class="nav" aria-label="Main">
+    <a href="../index.html#hero" class="brand" aria-label="Go to the homepage">Julia Fliorko</a>
+    <div class="nav-center">
+      <a href="../index.html#portfolio" class="nav-link">Work</a>
+      <a href="../index.html#about" class="nav-link">About</a>
+      <a href="../index.html#contact" class="nav-link hide-sm">Contact</a>
+      <a href="mailto:jfliorko@gmail.com" class="nav-cta" data-contact="email-nav">Email me</a>
+    </div>
+  </nav>
+</header>
 
-    <!-- Project-specific CSS (create this later if you want custom styling) -->
-    <link
-      rel="stylesheet"
-      href="../assets/css/projects/influenza-staffing-forecast.css"
-    />
-    <link rel="stylesheet" href="../assets/css/project-theme.css" />
+<main>
 
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-DYCBC5MYN1"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-DYCBC5MYN1");
-    </script>
-
-    <!-- Prevent page-level horizontal scroll (Tableau + rounding issues) -->
-    <style>
-      html,
-      body {
-        overflow-x: hidden;
-      }
-
-      /* Hard safety net for embeds */
-      .tableau-block,
-      .tableau-embed,
-      .tableauPlaceholder,
-      .tableauViz,
-      .tableauViz iframe,
-      .tableauViz object {
-        max-width: 100%;
-      }
-
-      .tableau-block {
-        overflow: hidden;
-      }
-
-      .tableau-embed {
-        width: 100%;
-        max-width: 100%;
-        overflow: hidden;
-      }
-
-      .tableauPlaceholder {
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow: hidden !important;
-      }
-    </style>
-  </head>
-
-  <body>
-    <!-- HEADER -->
-    <header id="header">
-      <nav class="nav">
-        <a href="../index.html#hero" class="brand" aria-label="Go to Home"
-          >Julia Fliorko</a
-        >
-
-        <div class="nav-center">
-        <a href="../index.html#portfolio" class="nav-link">Work</a>
-        <a href="../index.html#about" class="nav-link">About</a>
-        <a href="../index.html#contact" class="nav-link hide-sm">Contact</a>
-        <a href="mailto:jfliorko@gmail.com" class="nav-cta" data-contact="email-nav">Email me</a>
+  <section id="top" class="top">
+    <div class="container">
+      <a class="back" href="../index.html#portfolio">← All projects</a>
+      <div class="top-grid">
+        <div>
+        <h1>Influenza Staffing Forecast</h1>
+        <p class="answer">Hospitals should add flu staff from December to March. That window covers 90% of yearly state peaks. January alone covers 43%.</p>
+          <div class="links">
+          <a class="btn btn-primary" href="https://public.tableau.com/views/2_2_93/Story" target="_blank" rel="noreferrer">Tableau story</a>
+          </div>
+        </div>
+        <figure class="video" data-video="intro" data-title="What this project does"></figure>
       </div>
-      </nav>
-    </header>
+    </div>
+  </section>
 
-    <main class="project-page" id="top">
-      <section class="project-hero">
-        <div class="container">
-          <!-- Breadcrumbs -->
-          <nav class="project-breadcrumbs" aria-label="Breadcrumb">
-            <a href="../index.html#portfolio">Portfolio</a>
-            <span class="crumb-sep">›</span>
-            <span aria-current="page">Influenza Staffing Forecast</span>
-          </nav>
+  <div class="container rows">
+    <section class="row" id="problem">
+      <div class="left"><h2>Problem</h2><p class="key">Hospitals plan for one &quot;flu season&quot;, but flu doesn&#x27;t follow one calendar.</p></div>
+      <div class="b">
+<p>The burden changes by state, by month and by how vulnerable people are. When everyone plans for the same season, staff arrive too late where the peak is early, and too many are sent where it is mild.</p><p>This project turns death records into numbers that planners can use: when the peak comes, how it differs by place and who needs help first.</p><h3>Questions I set out to answer</h3><ul><li>When do flu deaths peak, and is the timing the same every year?</li><li>Which states have stable peaks, and which are unpredictable?</li><li>Which groups face the highest burden, and how should that affect staffing?</li><li>How can limited staff be shared across places and months?</li></ul>
+      </div>
+    </section>
 
-          <div class="project-hero-grid">
-            <!-- Left: Hero card -->
-            <div class="project-hero-card">
-              <div class="project-hero-media" aria-hidden="true">
-                <!-- TODO: replace with your project hero image -->
-                <img src="../assets/images/influenza.webp" alt="" />
-              </div>
+    <section class="row" id="data">
+      <div class="left"><h2>Data</h2><p class="key">66,096 CDC records of flu deaths, from 2009 to 2017.</p></div>
+      <div class="b">
+<dl><div><dt>What it holds</dt><dd>Flu deaths and population by state, month and year, with age groups.</dd></div><div><dt>How it&#x27;s set up</dt><dd>Standardized state and time fields in reusable Excel tables that feed straight into Tableau.</dd></div><div><dt>What is missing</dt><dd>The CDC hides small counts to protect privacy. About 82% of the rows are hidden and counted as zero, so the real totals are higher.</dd></div></dl>
+      </div>
+    </section>
 
-              <div class="project-hero-content">
-                <h1 class="project-title">Influenza Staffing Forecast</h1>
+    <section class="row" id="approach">
+      <div class="left"><h2>Approach</h2><p class="key">Clean the records, find each state&#x27;s peak, rank the need, then share it.</p></div>
+      <div class="b">
+<figure class="video" data-video="how" data-title="How I built it"></figure>
+<ol class="steps"><li><b>Clean</b><span>Standardized states, months and years in Excel, and checked the totals.</span></li><li><b>Find the peaks</b><span>Found the worst month for each state and year, then the most common one and how stable it is.</span></li><li><b>Rank the need</b><span>Sorted states into low, medium and high need, so sharing limited staff is consistent and easy to defend.</span></li><li><b>Share</b><span>Built Tableau views of peak timing, trends and priorities, made for quick decisions.</span></li></ol>
+      </div>
+    </section>
 
-                <div class="project-subtitle">
-                  <p>
-                    This project turns influenza mortality trends into staffing
-                    intelligence for healthcare planning. The objective is to
-                    identify <strong>when and where demand spikes</strong>, so
-                    medical teams can be scheduled proactively instead of
-                    reacting mid-season.
-                  </p>
+    <section class="row" id="results">
+      <div class="left"><h2>Results</h2><p class="key">Staff up from December to March, and put older populations first.</p></div>
+      <div class="b">
+        <article class="finding">
+          <h3>January is the worst month</h3><p>Over nine years it had more than twice as many deaths as August.</p>
+          <figure><figcaption>U.S. flu deaths by month, 2009 to 2017</figcaption><div class="cols">
+          <span class="hot"><b>55,802</b><i style="--n:1.000"></i>J</span>
+          <span><i style="--n:0.784"></i>F</span>
+          <span><i style="--n:0.798"></i>M</span>
+          <span><i style="--n:0.636"></i>A</span>
+          <span><i style="--n:0.544"></i>M</span>
+          <span><i style="--n:0.482"></i>J</span>
+          <span><i style="--n:0.466"></i>J</span>
+          <span><b>24,782</b><i style="--n:0.444"></i>A</span>
+          <span><i style="--n:0.451"></i>S</span>
+          <span><i style="--n:0.534"></i>O</span>
+          <span><i style="--n:0.553"></i>N</span>
+          <span><i style="--n:0.751"></i>D</span>
+        </div></figure>
+        </article>
+        <article class="finding">
+          <h3>But the peak moves from year to year</h3><p>In a single state and year, January is the peak less than half the time. A fixed date would miss the rest.</p>
+          <figure><figcaption>Share of yearly state peaks</figcaption><div class="bars">
+          <div class="bar hot"><span>January</span><span class="track"><i style="--n:1.000"></i>43%</span></div>
+          <div class="bar hot"><span>March</span><span class="track"><i style="--n:0.488"></i>21%</span></div>
+          <div class="bar hot"><span>December</span><span class="track"><i style="--n:0.349"></i>15%</span></div>
+          <div class="bar hot"><span>February</span><span class="track"><i style="--n:0.233"></i>10%</span></div>
+          <div class="bar"><span>Other months</span><span class="track"><i style="--n:0.233"></i>10%</span></div>
+        </div></figure>
+        </article>
+        <article class="finding">
+          <h3>Half of the deaths are people 85 or older</h3><p>States with older populations should be first in line for extra staff.</p>
+          <figure><figcaption>Flu deaths by age</figcaption><div class="bars">
+          <div class="bar hot"><span>85 and over</span><span class="track"><i style="--n:0.510"></i>51%</span></div>
+          <div class="bar"><span>Everyone else</span><span class="track"><i style="--n:0.490"></i>49%</span></div>
+        </div></figure>
+        </article>
+        <ul><li><strong>States differ.</strong> One national timeline hides regional differences and leads to staff in the wrong place.</li><li><strong>Some states are predictable.</strong> Stable patterns can be scheduled. Volatile ones need a backup plan.</li><li><strong>Timing isn&#x27;t enough.</strong> Staffing should also follow how heavy the burden is and who is most vulnerable.</li></ul>
+      </div>
+    </section>
 
-                  <p>
-                    Using Excel-based analysis and Tableau delivery, the
-                    workflow translates raw time patterns into stakeholder-ready
-                    signals—peak timing, geographic variability, and
-                    vulnerability prioritization—to support policy and resource
-                    allocation.
-                  </p>
-                </div>
+    <section class="row" id="dashboard">
+      <div class="left"><h2>Dashboard</h2><p class="key">A Tableau story that planners can click through.</p></div>
+      <div class="b">
+<ul><li><strong>Peak month by state:</strong> a map of each state&#x27;s most common peak.</li><li><strong>Deaths over time:</strong> monthly and yearly patterns.</li><li><strong>Priority tiers:</strong> low, medium and high need.</li><li><strong>Who is affected:</strong> the groups that carry most of the risk.</li></ul>
+        <p><a class="btn" href="https://public.tableau.com/views/2_2_93/Story" target="_blank" rel="noreferrer">Open in Tableau</a></p>
+      </div>
+      <iframe class="dash" src="https://public.tableau.com/views/2_2_93/Story?:showVizHome=no&amp;:embed=true" title="Influenza Staffing Forecast, interactive Tableau dashboard" loading="lazy" allowfullscreen></iframe>
+    </section>
 
-                <div class="project-chips" aria-label="Project highlights">
-                  <span class="chip pill">Excel</span>
-                  <span class="chip pill">Pivot Tables</span>
-                  <span class="chip pill">Peak-Month Detection</span>
-                  <span class="chip pill">Ranking Logic</span>
-                  <span class="chip pill">Seasonality</span>
-                  <span class="chip pill">Tableau Story</span>
-                  <span class="chip pill">Policy & Resource Allocation</span>
+    <section class="row" id="tools">
+      <div class="left"><h2>Tools</h2><p class="key">Excel for the analysis, Tableau for the story.</p></div>
+      <div class="b">
+<dl><div><dt>Excel</dt><dd>Cleaning, pivot tables, calculated fields, ranking logic</dd></div><div><dt>Tableau</dt><dd>Interactive story</dd></div><div><dt>Methods</dt><dd>Seasonality, finding peak months, priority tiers</dd></div><div><dt>Made for</dt><dd>Staffing planners, operations, and policy and resource teams</dd></div></dl>
+      </div>
+    </section>
 
-                  <a
-                    class="btn btn-primary"
-                    href="https://public.tableau.com/views/2_2_93/Story"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span class="btn-ico" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          d="M11 2h2v5h-2V2Zm0 15h2v5h-2v-5ZM2 11h5v2H2v-2Zm15 0h5v2h-5v-2ZM6.2 6.2l1.4-1.4L11 8.2V11H8.2L6.2 6.2Zm10.4 10.4-1.4 1.4L13 15.8V13h2.8l.8 3.6ZM17.8 6.2l-2 4.8H13V8.2l3.4-3.4 1.4 1.4ZM6.2 17.8l4.8-2V13H8.2l-3.4 3.4 1.4 1.4Z"
-                        />
-                      </svg>
-                    </span>
-                    <span class="btn-text">Tableau Dashboard</span>
-                  </a>
-                </div>
-              </div>
-            </div>
+    <section class="row" id="takeaways">
+      <div class="left"><h2>Takeaways</h2><p class="key">Past deaths become a staffing plan.</p></div>
+      <div class="b">
+<p>Instead of a historical report, planners get timing, variation and priorities, so they can place staff earlier, use them better and explain why.</p>
+      </div>
+    </section>
+  </div>
 
-            <!-- Right: Overview card -->
-            <aside class="project-overview" aria-label="Project overview">
-              <div class="overview-head">
-                <span class="overview-emoji" aria-hidden="true">🦠</span>
-                <h2 class="overview-title">Project Overview</h2>
-              </div>
+  <div class="container next">
+    <p>Next project</p>
+    <a href="game-sales-analysis.html">Game Sales Analysis →</a>
+  </div>
 
-              <div class="overview-block">
-                <h3 class="overview-h3">Key Questions</h3>
-                <ul class="overview-list">
-                  <li>
-                    When do influenza deaths peak, and how consistent is peak
-                    timing across years?
-                  </li>
-                  <li>
-                    Which states show stable seasonal peaks vs. unpredictable
-                    fluctuations?
-                  </li>
-                  <li>
-                    Which population segments face the highest burden, and how
-                    should that affect staffing plans?
-                  </li>
-                  <li>
-                    How can limited staff be allocated efficiently across
-                    locations and time windows?
-                  </li>
-                </ul>
-              </div>
+  <section id="call">
+    <canvas id="callStars" aria-hidden="true"></canvas>
+    <div class="container">
+      <h2>Call me</h2>
+      <p>Hiring for a data role, or curious how this project was made? Send me a few times that work and I'll call you.</p>
+      <a class="btn btn-primary" href="mailto:jfliorko@gmail.com?subject=Let%27s%20talk" data-contact="call">Set up a call</a>
+      <a class="call-email" href="mailto:jfliorko@gmail.com" data-contact="email-project">jfliorko@gmail.com</a>
+    </div>
+  </section>
 
-              <div class="overview-divider" aria-hidden="true"></div>
+</main>
 
-              <div class="overview-block">
-                <h3 class="overview-h3">Quick Facts</h3>
-                <ul class="overview-list">
-                  <li>
-                    <strong>Method:</strong> Excel analytics (trend profiling,
-                    peak-month detection, ranking logic)
-                  </li>
-                  <li>
-                    <strong>Output:</strong> KPI tables + peak-month map +
-                    prioritization views
-                  </li>
-                  <li>
-                    <strong>Delivery:</strong> Tableau dashboard + Excel
-                    extracts
-                  </li>
-                </ul>
-              </div>
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Julia Fliorko</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 
-              <div class="overview-links">
-                <a
-                  class="overview-link"
-                  href="https://public.tableau.com/views/2_2_93/Story"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Tableau</a
-                >
-              </div>
-            </aside>
-          </div>
-
-          <!-- Section tabs -->
-          <nav class="project-tabs" aria-label="Project sections">
-            <a class="tab is-active" href="#problem">Problem</a>
-            <a class="tab" href="#dataset">Dataset</a>
-            <a class="tab" href="#approach">Approach</a>
-            <a class="tab" href="#results">Results</a>
-            <a class="tab" href="#tools">Tools</a>
-            <a class="tab" href="#visualizations">Visualizations</a>
-            <a class="tab" href="#takeaways">Takeaways</a>
-          </nav>
-        </div>
-      </section>
-
-      <!-- Problem -->
-      <section class="project-section" id="problem">
-        <div class="container">
-          <div class="section-card">
-            <h2 class="section-title">Problem</h2>
-            <p>
-              Healthcare staffing decisions often rely on a generic “flu season”
-              assumption, but influenza burden varies by
-              <strong>state, timing, and population vulnerability</strong>. That
-              misalignment creates operational risk: staffing arrives too late
-              in early-peak regions and gets over-allocated where peaks are
-              milder or inconsistent.
-            </p>
-            <p>
-              This project converts influenza mortality patterns into
-              decision-ready metrics so stakeholders can plan staffing based on
-              <strong>peak windows</strong>,
-              <strong>regional variation</strong>, and
-              <strong>priority need</strong>—not guesswork.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Dataset -->
-      <section class="project-section" id="dataset">
-        <div class="container">
-          <div class="section-card">
-            <h2 class="section-title">Dataset</h2>
-
-            <div class="two-col">
-              <div class="col">
-                <h3 class="section-h3">Source</h3>
-                <p>
-                  Influenza mortality and population data structured by
-                  <strong>state, month, and year</strong>, with demographic
-                  breakdowns used to assess differential burden across groups.
-                </p>
-                <p>
-                  The dataset supports month-over-month comparisons and
-                  year-over-year consistency checks.
-                </p>
-              </div>
-
-              <div class="col">
-                <h3 class="section-h3">Notes</h3>
-                <p>
-                  Outputs are formatted as reusable Excel tables that feed
-                  directly into Tableau for stakeholder review. Standardized
-                  state/time fields enable consistent aggregation and peak
-                  detection.
-                </p>
-                <p>
-                  The analysis focuses on policy and resource allocation
-                  use-cases, not exploratory “dashboard-only” visuals.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Approach -->
-      <section class="project-section" id="approach">
-        <div class="container">
-          <div class="section-card">
-            <h2 class="section-title">Approach</h2>
-
-            <div class="step-list">
-              <div class="step">
-                <h3 class="step-title">1) Data Preparation (Excel)</h3>
-                <p>
-                  Cleaned and standardized fields for state and time
-                  (month/year). Validated totals and built analysis-ready tables
-                  to support pivoting, aggregation, and consistent comparisons.
-                </p>
-              </div>
-
-              <div class="step">
-                <h3 class="step-title">2) Peak Detection</h3>
-                <p>
-                  Identified peak months per state (and per year when
-                  applicable), then summarized across years to determine each
-                  state’s most common peak month and how stable that pattern is.
-                </p>
-              </div>
-
-              <div class="step">
-                <h3 class="step-title">3) Prioritization Logic</h3>
-                <p>
-                  Created ranking and tiering logic (low/medium/high need) to
-                  support staffing decisions when resources are constrained—so
-                  allocation is defensible and consistent.
-                </p>
-              </div>
-
-              <div class="step">
-                <h3 class="step-title">4) Stakeholder Delivery</h3>
-                <p>
-                  Packaged outputs into Tableau views designed for fast
-                  decision-making: geographic peak timing, trend context, and
-                  prioritization signals in one place.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Results -->
-      <section class="project-section" id="results">
-        <div class="container">
-          <div class="section-card">
-            <h2 class="section-title">Results</h2>
-
-            <ul class="bullets">
-              <li>
-                <strong>Peak timing varies by year:</strong> January is the most
-                common peak month, but in a given year the peak can land from
-                December to March, so a fixed date can misplace staff.
-              </li>
-              <li>
-                <strong>Predictability differs across locations:</strong> stable
-                patterns support scheduling, while volatile patterns require
-                contingency planning.
-              </li>
-              <li>
-                <strong>Prioritization needs more than timing:</strong> staffing
-                decisions should reflect both peak windows and relative
-                burden/vulnerability.
-              </li>
-              <li>
-                <strong>Decision-ready outputs:</strong> tables and visuals
-                provide measurable justification for staffing and allocation
-                discussions.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tools -->
-      <section class="project-section" id="tools">
-        <div class="container">
-          <div class="section-card">
-            <h2 class="section-title">Tools</h2>
-
-            <div class="tools-grid">
-              <div class="tool">
-                <h3 class="tool-title">Excel</h3>
-                <p>
-                  Data cleaning, pivot tables, calculated fields, ranking logic
-                </p>
-              </div>
-
-              <div class="tool">
-                <h3 class="tool-title">Analysis Focus</h3>
-                <p>Seasonality, peak-month detection, prioritization tiers</p>
-              </div>
-
-              <div class="tool">
-                <h3 class="tool-title">Visualization</h3>
-                <p>Tableau dashboard for stakeholder exploration</p>
-              </div>
-
-              <div class="tool">
-                <h3 class="tool-title">Outputs</h3>
-                <p>Reusable Excel extracts + documented assumptions</p>
-              </div>
-
-              <div class="tool">
-                <h3 class="tool-title">Stakeholders</h3>
-                <p>Staffing planners, operations, policy/resource allocation</p>
-              </div>
-
-              <div class="tool">
-                <h3 class="tool-title">Delivery</h3>
-                <p>Interactive story + planning-ready KPI tables</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Visualizations -->
-      <section class="project-section" id="visualizations">
-        <div class="container">
-          <div class="section-card">
-            <h2 class="section-title">Visualizations</h2>
-
-            <p class="section-lead">
-              The dashboard consolidates staffing signals into three layers:
-              when peaks occur, where burden concentrates, and which
-              states/populations should be prioritized. It’s structured for
-              planning conversations around staffing windows and resource
-              allocation.
-            </p>
-
-            <div class="tableau-block" aria-label="Embedded Tableau dashboard">
-              <div class="tableau-head">
-                <h3 class="section-h3">Interactive Dashboard (Tableau)</h3>
-                <a
-                  class="mini-link"
-                  href="https://public.tableau.com/views/2_2_93/Story"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Open in Tableau</a
-                >
-              </div>
-
-              <!-- Tableau embed (responsive, no horizontal scroll) -->
-              <div
-                class="tableau-embed"
-                aria-label="Embedded Tableau dashboard"
-              >
-                <div
-                  class="tableauPlaceholder"
-                  id="viz1770150121561"
-                  style="position: relative"
-                >
-                  <noscript>
-                    <a href="#">
-                      <img
-                        alt="Preparing for influenza season in US."
-                        src="https://public.tableau.com/static/images/2_/2_2_93/Story/1_rss.png"
-                        style="border: none"
-                      />
-                    </a>
-                  </noscript>
-                  <object class="tableauViz" style="display: none">
-                    <param
-                      name="host_url"
-                      value="https%3A%2F%2Fpublic.tableau.com%2F"
-                    />
-                    <param name="embed_code_version" value="3" />
-                    <param name="site_root" value="" />
-                    <param name="name" value="2_2_93/Story" />
-                    <param name="tabs" value="no" />
-                    <param name="toolbar" value="yes" />
-                    <param
-                      name="static_image"
-                      value="https://public.tableau.com/static/images/2_/2_2_93/Story/1.png"
-                    />
-                    <param name="animate_transition" value="yes" />
-                    <param name="display_static_image" value="yes" />
-                    <param name="display_spinner" value="yes" />
-                    <param name="display_overlay" value="yes" />
-                    <param name="display_count" value="yes" />
-                    <param name="language" value="en-US" />
-                  </object>
-                </div>
-              </div>
-
-              <script type="text/javascript">
-                (function () {
-                  var divElement = document.getElementById("viz1770150121561");
-                  var vizElement = divElement.getElementsByTagName("object")[0];
-
-                  function sizeViz() {
-                    // Use the placeholder's real width and keep it inside the section card
-                    var w = Math.floor(
-                      divElement.getBoundingClientRect().width,
-                    );
-                    if (!w || w < 320) return;
-
-                    vizElement.style.width = "100%";
-                    // Tableau's default ratio used in your embed script
-                    vizElement.style.height = Math.round(w * 0.75) + "px";
-                    vizElement.style.maxWidth = "100%";
-                  }
-
-                  sizeViz();
-                  window.addEventListener("resize", sizeViz);
-
-                  var scriptElement = document.createElement("script");
-                  scriptElement.src =
-                    "https://public.tableau.com/javascripts/api/viz_v1.js";
-                  vizElement.parentNode.insertBefore(scriptElement, vizElement);
-                })();
-              </script>
-
-              <div class="overview-divider" aria-hidden="true"></div>
-
-              <h3 class="section-h3">Dashboard Sections</h3>
-              <ul class="bullets">
-                <li>
-                  <strong>Peak Month by State:</strong> choropleth colored by
-                  each state’s most common peak month (filterable by year if
-                  available)
-                </li>
-                <li>
-                  <strong>Mortality Trends:</strong> monthly and yearly patterns
-                  to contextualize peak windows
-                </li>
-                <li>
-                  <strong>Priority Tiers:</strong> low/medium/high need grouping
-                  to support staff allocation
-                </li>
-                <li>
-                  <strong>Demographic Burden View:</strong> highlights which
-                  groups drive risk and where staffing impact is likely highest
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Takeaways -->
-      <section class="project-section" id="takeaways">
-        <div class="container">
-          <div class="section-card">
-            <h2 class="section-title">Takeaways</h2>
-
-            <p>
-              This project demonstrates Excel-driven analysis that translates
-              public health trends into operational planning insight. Instead of
-              presenting influenza deaths as historical reporting, the work
-              reframes the data into staffing signals—peak timing, variability,
-              and prioritization—so stakeholders can allocate staff earlier,
-              more efficiently, and with clearer justification.
-            </p>
-
-            <div class="takeaway-cta">
-              <a
-                class="btn btn-primary"
-                href="https://public.tableau.com/views/2_2_93/Story"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span class="btn-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M11 2h2v5h-2V2Zm0 15h2v5h-2v-5ZM2 11h5v2H2v-2Zm15 0h5v2h-5v-2ZM6.2 6.2l1.4-1.4L11 8.2V11H8.2L6.2 6.2Zm10.4 10.4-1.4 1.4L13 15.8V13h2.8l.8 3.6ZM17.8 6.2l-2 4.8H13V8.2l3.4-3.4 1.4 1.4ZM6.2 17.8l4.8-2V13H8.2l-3.4 3.4 1.4 1.4Z"
-                    />
-                  </svg>
-                </span>
-                <span class="btn-text">Open the Dashboard</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer class="project-footer">
-        <div class="container">
-          <a class="mini-link" href="#top">Back to top</a>
-        </div>
-      </footer>
-    </main>
-
-    <script src="../assets/js/analytics.js"></script>
-    <script src="../assets/js/main.js"></script>
-
-    <!-- Active-tab behavior -->
-    <script>
-      const tabs = Array.from(document.querySelectorAll(".project-tabs .tab"));
-      const sections = tabs
-        .map((t) => document.querySelector(t.getAttribute("href")))
-        .filter(Boolean);
-
-      const setActive = (id) => {
-        tabs.forEach((t) =>
-          t.classList.toggle("is-active", t.getAttribute("href") === "#" + id),
-        );
-      };
-
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) setActive(e.target.id);
-          });
-        },
-        { rootMargin: "-40% 0px -55% 0px", threshold: 0.01 },
-      );
-
-      sections.forEach((s) => obs.observe(s));
-    </script>
-  </body>
+<script src="../data/projects.js"></script>
+<script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/slides.js"></script>
+<script src="../assets/js/project.js"></script>
+</body>
 </html>
