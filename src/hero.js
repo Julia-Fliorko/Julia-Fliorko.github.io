@@ -85,15 +85,16 @@ function start() {
   geo.setAttribute("aLoss", new BufferAttribute(heights, 1));
   geo.computeVertexNormals();
 
-  // The LinkedIn banner's colors: low loss is mint, then butter, peach and coral, up to neon pink
+  // Julia's soft gradient: low loss is yellow, then green, turquoise, sky blue, violet and pink, up to red-pink
   const RAMP = `
     vec3 ramp(float t) {
-      vec3 c = mix(vec3(0.24, 0.72, 0.63), vec3(0.62, 0.90, 0.78), smoothstep(0.0, 0.16, t));
-      c = mix(c, vec3(0.97, 0.86, 0.55), smoothstep(0.14, 0.34, t));
-      c = mix(c, vec3(0.98, 0.62, 0.44), smoothstep(0.32, 0.54, t));
-      c = mix(c, vec3(0.95, 0.33, 0.38), smoothstep(0.52, 0.76, t));
-      c = mix(c, vec3(0.88, 0.20, 0.47), smoothstep(0.74, 1.0, t));
-      return pow(c, vec3(1.9));
+      vec3 c = mix(vec3(0.99, 0.97, 0.22), vec3(0.50, 0.95, 0.38), smoothstep(0.0, 0.15, t));
+      c = mix(c, vec3(0.30, 0.88, 0.80), smoothstep(0.12, 0.28, t));
+      c = mix(c, vec3(0.47, 0.76, 0.98), smoothstep(0.24, 0.42, t));
+      c = mix(c, vec3(0.76, 0.60, 0.98), smoothstep(0.38, 0.56, t));
+      c = mix(c, vec3(0.96, 0.50, 0.86), smoothstep(0.52, 0.72, t));
+      c = mix(c, vec3(0.96, 0.27, 0.44), smoothstep(0.62, 0.95, t));
+      return pow(c, vec3(2.1));
     }
     float lines(float v, float width) {
       float d = abs(fract(v - 0.5) - 0.5) / fwidth(v);
