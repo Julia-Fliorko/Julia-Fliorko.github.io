@@ -1,7 +1,7 @@
 /* Small glowing charts, one per project, floating in the hero.
 
-   Weather, churn and movie rentals use the real numbers from those projects.
-   The other three are sketches of the kind of chart in the project. */
+   All but housing use the real numbers from those projects.
+   Housing is a sketch of its three price tiers. */
 (function () {
   const HOT = "#ff5fb8", WARM = "#ffdb74", COOL = "#4fe3ff", LINE = "rgba(215,210,255,.3)";
   const STOPS = [[0, [70, 80, 255]], [0.4, [79, 227, 255]], [0.7, [255, 219, 116]], [1, [255, 95, 184]]];
@@ -89,31 +89,30 @@
       });
     },
 
-    // Flu seasons with a dashed forecast
+    // U.S. flu deaths per month, 2009 to 2017, in hundreds
     influenza_staffing(c, w, h, u) {
       axes(c, w, h);
-      const f = (x) => 0.12 + 0.68 * Math.pow(0.5 + 0.5 * Math.cos((x * 4 - 0.55) * 2 * Math.PI), 3) * (0.72 + 0.28 * Math.sin(x * 9 + 1));
-      const pts = (a, b) => Array.from({ length: 90 }, (_, i) => { const x = a + (b - a) * i / 89; return [x * w, h - f(x) * h]; });
-      const past = pts(0, 0.72), next = pts(0.72, 1);
+      const v = [46, 42, 44, 37, 33, 32, 30, 28, 30, 44, 43, 42, 46, 39, 44, 37, 33, 30, 30, 27, 28, 33, 36, 43, 54, 51, 52, 39, 36, 32, 31, 29, 28, 32, 34, 38, 46, 40, 46, 36, 32, 28, 28, 28, 29, 32, 34, 54, 90, 55, 50, 40, 33, 29, 29, 29, 27, 31, 33, 47, 73, 48, 45, 39, 35, 30, 30, 27, 28, 32, 32, 58, 94, 58, 50, 42, 35, 31, 29, 28, 28, 33, 32, 38, 47, 45, 55, 44, 34, 28, 28, 26, 27, 30, 32, 44, 63, 60, 59, 41, 32, 28, 27, 26, 27, 31, 33, 55];
+      const pts = v.map((n, i) => [(i / (v.length - 1)) * w, h - ((n - 15) / 82) * h]);
       const fill = c.createLinearGradient(0, 0, 0, h);
-      fill.addColorStop(0, "rgba(79,227,255,.35)"); fill.addColorStop(1, "rgba(79,227,255,0)");
-      curve(c, past); c.lineTo(0.72 * w, h); c.lineTo(0, h); c.fillStyle = fill; c.shadowBlur = 0; c.fill();
-      c.lineWidth = 3 * u; c.lineJoin = "round";
-      glow(c, COOL, 12 * u); c.strokeStyle = COOL; curve(c, past); c.stroke();
-      glow(c, HOT, 12 * u); c.strokeStyle = HOT; c.setLineDash([7 * u, 6 * u]); curve(c, next); c.stroke(); c.setLineDash([]);
+      fill.addColorStop(0, "rgba(79,227,255,.45)"); fill.addColorStop(1, "rgba(79,227,255,0)");
+      curve(c, pts); c.lineTo(w, h); c.lineTo(0, h); c.fillStyle = fill; c.shadowBlur = 0; c.fill();
+      const heat = c.createLinearGradient(0, 0, 0, h);
+      heat.addColorStop(0, HOT); heat.addColorStop(0.5, WARM); heat.addColorStop(0.8, COOL);
+      c.lineWidth = 2.6 * u; c.lineJoin = "round"; glow(c, HOT, 10 * u); c.strokeStyle = heat; curve(c, pts); c.stroke();
     },
 
-    // Sales by region over the years: up to a peak, then down
+    // Share of global game sales, 1983 to 2016: North America, Europe, Japan
     game_sales(c, w, h, u) {
       axes(c, w, h);
-      const n = 40, up = (x) => Math.exp(-Math.pow((x - 0.66) / 0.24, 2)) * 0.86 + 0.05;
-      const layers = [[1, WARM], [0.52, HOT], [0.2, COOL]];
-      layers.forEach(([share, col]) => {
-        const pts = Array.from({ length: n }, (_, i) => { const x = i / (n - 1); return [x * w, h - up(x) * h * share]; });
-        c.shadowBlur = 0; c.fillStyle = "#12102a";
-        curve(c, pts); c.lineTo(w, h); c.lineTo(0, h); c.closePath(); c.fill();
-        c.globalAlpha = 0.3; c.fillStyle = col; c.fill(); c.globalAlpha = 1;
-        glow(c, col, 9 * u); c.strokeStyle = col; c.lineWidth = 2.4 * u; curve(c, pts); c.stroke();
+      const shares = [
+        [[48.2, 28.3, 27.0, 53.4, 53.5, 33.4, 25.0, 30.1, 45.9, 38.0, 55.1, 42.9, 51.9, 28.8, 24.3, 19.5, 20.8, 21.2, 12.0, 10.6, 9.6, 9.9, 11.8, 14.2, 9.9, 8.9, 9.3, 9.9, 10.3, 14.2, 12.9, 11.7, 12.8, 19.3], HOT],
+        [[46.2, 66.1, 62.5, 33.7, 38.9, 50.6, 61.5, 51.5, 39.6, 44.5, 32.9, 35.6, 28.2, 43.6, 47.1, 50.0, 50.2, 46.9, 52.5, 54.7, 54.1, 53.1, 52.7, 50.5, 51.1, 51.8, 50.8, 50.7, 46.7, 42.6, 42.0, 39.2, 38.9, 31.9], WARM],
+        [[4.8, 4.2, 8.8, 7.7, 6.5, 14.0, 11.5, 15.4, 12.3, 15.4, 10.1, 18.8, 16.9, 23.7, 24.0, 26.1, 24.9, 26.2, 28.6, 27.7, 29.0, 25.6, 26.5, 24.8, 26.3, 27.2, 28.7, 29.4, 32.5, 32.7, 34.2, 37.3, 36.9, 37.7], COOL],
+      ];
+      shares.forEach(([v, col]) => {
+        glow(c, col, 9 * u); c.strokeStyle = col; c.lineWidth = 2.8 * u; c.lineJoin = "round";
+        curve(c, v.map((n, i) => [(i / 33) * w, h - (n / 70) * h])); c.stroke();
       });
     },
   };

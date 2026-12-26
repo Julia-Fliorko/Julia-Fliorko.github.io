@@ -57,8 +57,8 @@ window.PROJECTS = [
     kind: "Forecasting and dashboards",
     question: "When and where will hospitals need more staff for flu?",
     did: "Profiled mortality trends by state and month in Excel, found peak months, ranked need and packaged it as a Tableau story.",
-    found: "Peak timing varies by state. Stable states can schedule ahead, volatile ones need staff in reserve.",
-    poster: "Poster: there is no single flu season. Schedule ahead where the peak is stable, keep staff in reserve where it moves.",
+    found: "January is the deadliest month and people aged 85 and over make up 51% of deaths. In any single year the peak can land from December to March, so staffing needs a window, not a date.",
+    poster: "Poster: U.S. flu deaths by month, 2009 to 2017, highest in January with 56 thousand and lowest in August with 25 thousand. 51% of deaths are people aged 85 and over. 43% of yearly state peaks fall in January, 21% in March, 15% in December and 10% in February.",
     filters: ["Forecasting", "Tableau", "Excel", "Geospatial"],
   },
   {
@@ -68,8 +68,8 @@ window.PROJECTS = [
     kind: "Market analysis",
     question: "Where do games sell, and what does that mean for budget?",
     did: "Cleaned sales records in Excel and used pivot tables to compare regions, platforms, genres and publishers.",
-    found: "North America and Europe bring in most revenue. Japan is smaller and prefers different genres.",
-    poster: "Poster: North America and Europe bring in most game revenue, while Japan is smaller and picks different genres.",
+    found: "Europe passed North America for the first time in 2016, with 38% of sales against 32%. Japan holds 15% across all years and prefers different genres.",
+    poster: "Poster: share of global game sales from 1983 to 2016. In 2016 Europe reaches 38% and passes North America at 32% for the first time. Over all years North America has 49%, Europe 28% and Japan 15%.",
     filters: ["Excel"],
   },
 ];
