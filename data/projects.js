@@ -67,10 +67,10 @@ window.PROJECTS = [
     name: "Game Sales Analysis",
     kind: "Market analysis",
     question: "Where do games sell, and what does that mean for budget?",
-    did: "Cleaned sales records in Excel and used pivot tables to compare regions, platforms, genres and publishers.",
+    did: "Cleaned sales records in Excel and used pivot tables to compare regions, platforms, genres and publishers. Visualized in Tableau.",
     found: "Europe passed North America for the first time in 2016, with 38% of sales against 32%. Japan holds 15% across all years and prefers different genres.",
     poster: "Poster: share of global game sales from 1983 to 2016. In 2016 Europe reaches 38% and passes North America at 32% for the first time. Over all years North America has 49%, Europe 28% and Japan 15%.",
-    filters: ["Excel"],
+    filters: ["Excel", "Tableau"],
   },
 ];
 
