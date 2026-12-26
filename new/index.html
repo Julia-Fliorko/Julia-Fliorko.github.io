@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julia Fliorko | Data science and analytics</title>
+  <meta name="description" content="Julia Fliorko, your next data partner. Python, SQL, machine learning and Tableau projects, from raw data to decisions." />
+  <meta name="color-scheme" content="dark" />
+  <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYCBC5MYN1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // ?for=company in a link you send shows up in Analytics as the traffic source
+    (function () {
+      var q = new URLSearchParams(location.search), who = q.get('for');
+      if (who) gtag('set', { campaign_source: who, campaign_medium: 'application', campaign_name: q.get('role') || 'portfolio' });
+    })();
+    gtag('config', 'G-DYCBC5MYN1');
+  </script>
+</head>
+<body data-page-type="home">
+
+<header id="header">
+  <nav class="nav" aria-label="Main">
+    <a href="#hero" class="brand" aria-label="Go to top">Julia Fliorko</a>
+    <div class="nav-center">
+      <a href="#portfolio" class="nav-link">Work</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link hide-sm">Contact</a>
+      <a href="mailto:jfliorko@gmail.com" class="nav-cta" data-contact="email-nav">Email me</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="hero-stage" id="heroStage" aria-hidden="true">
+    <canvas id="heroCanvas"></canvas>
+    <span class="hero-readout" id="heroReadout"></span>
+  </div>
+  <div class="container hero-copy">
+    <h1 class="chrome-text">Your next data partner.</h1>
+    <p class="hero-lead">
+      I'm Julia Fliorko. I take messy, real-world data and work it down, step by step,
+      to an answer you can act on.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:jfliorko@gmail.com" data-contact="email-hero">Email me</a>
+      <a class="btn" href="#portfolio">See projects</a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <span class="hero-hint">Click the surface to drop a new starting point</span>
+    <button type="button" class="hero-toggle" id="heroToggle">Pause motion</button>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="portfolio">
+  <div class="container">
+    <h2>Projects</h2>
+    <p class="work-intro">Pick the skills you're hiring for and I'll show you the projects that use them.</p>
+
+    <div class="filters">
+      <div id="skillFilters" class="chip-row" role="group" aria-label="Filter projects by skill"></div>
+      <div class="filter-bar">
+        <span id="filterStatus" role="status"></span>
+        <button type="button" id="filterReset" class="filter-reset" hidden>Show all</button>
+        <div class="view-switch" role="group" aria-label="View">
+          <button type="button" data-view="cards">Cards</button>
+          <button type="button" data-view="gallery">Gallery</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-grid" id="projectGrid"></div>
+  </div>
+
+  <div class="gallery" id="gallery" hidden>
+    <div class="gallery-track" id="galleryTrack" tabindex="0" role="region" aria-label="Project gallery"></div>
+    <div class="container gallery-nav">
+      <button type="button" class="btn" id="galleryPrev">Previous</button>
+      <span id="galleryCount" role="status"></span>
+      <button type="button" class="btn" id="galleryNext">Next</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2>About</h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I came to data science from business analysis, so I start with the question, not the model.</p>
+        <p>
+          I'm good at turning ambiguous requirements into well-defined analytical questions, and at the
+          unglamorous part most projects depend on: sourcing data from APIs, cleaning and merging
+          multiple datasets, and documenting assumptions and limitations.
+        </p>
+        <p>
+          From there I build end-to-end workflows in Python, from raw data to machine learning models
+          and decision-ready outputs, and explain the results to people who don't read code.
+        </p>
+      </div>
+
+      <dl class="facts">
+        <div>
+          <dt>Education</dt>
+          <dd>Master's in Data Science <span>In progress</span></dd>
+        </div>
+        <div>
+          <dt></dt>
+          <dd>Bachelor's in Software Engineering</dd>
+        </div>
+        <div>
+          <dt>Certificate</dt>
+          <dd>Data Analytics <span>CareerFoundry</span></dd>
+        </div>
+        <div>
+          <dt>Before data</dt>
+          <dd>Business Analyst</dd>
+        </div>
+      </dl>
+    </div>
+
+    <h3 class="skills-title">Toolkit</h3>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Programming &amp; data</h4>
+        <ul>
+          <li>Python<span>pandas · numpy · scipy</span></li>
+          <li>SQL<span>PostgreSQL · SQLite · CTEs</span></li>
+          <li>REST APIs<span>ingestion · pagination · JSON</span></li>
+          <li>Data cleaning<span>missing data · dedup · validation</span></li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h4>Machine learning</h4>
+        <ul>
+          <li>Supervised<span>regression · random forest · KNN</span></li>
+          <li>Unsupervised<span>k-means · hierarchical · PCA</span></li>
+          <li>Neural networks<span>ANN · CNN · LSTM (Keras)</span></li>
+          <li>Evaluation<span>F1 · ROC-AUC · tuning</span></li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h4>Analysis</h4>
+        <ul>
+          <li>Time series<span>lags · seasonality · forecasting</span></li>
+          <li>Geospatial<span>ZIP · census tract · spatial joins</span></li>
+          <li>Statistics<span>correlation · regression</span></li>
+          <li>Feature engineering</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h4>Visualization &amp; workflow</h4>
+        <ul>
+          <li>Tableau<span>dashboards · stories · KPIs</span></li>
+          <li>matplotlib · seaborn</li>
+          <li>Excel<span>pivots · calculated fields</span></li>
+          <li>Git · Jupyter</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="contact-big chrome-text">Hiring for a data role? I'd like to hear about it.</h2>
+    <a class="contact-email" href="mailto:jfliorko@gmail.com" data-contact="email">jfliorko@gmail.com</a>
+    <div class="contact-links">
+      <a class="btn" href="https://www.linkedin.com/in/yuliia-fliorko/" target="_blank" rel="noreferrer" data-contact="linkedin">LinkedIn</a>
+      <a class="btn" href="https://github.com/Julia-Fliorko" target="_blank" rel="noreferrer" data-contact="github">GitHub</a>
+      <a class="btn" href="https://public.tableau.com/app/profile/yuliia.fliorko/vizzes" target="_blank" rel="noreferrer" data-contact="tableau">Tableau Public</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Julia Fliorko</span>
+    <a href="#hero">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="assets/js/analytics.js"></script>
+<script src="data/projects.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/hero.js" async></script>
+</body>
+</html>
