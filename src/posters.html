@@ -25,14 +25,29 @@ const B = (s) => `<tspan class="b">${s}</tspan>`;
 const rings = (cx, cy, r, color, n = 9) => `<g class="m">${Array.from({ length: n }, (_, i) =>
   `<circle cx="${cx}" cy="${cy}" r="${r * (1 - i / n)}" fill="${color}" opacity="${0.24 + i * 0.05}"/>`).join("")}</g>`;
 const grid = (n, cols, f) => Array.from({ length: n }, (_, i) => f(i % cols, Math.floor(i / cols), i)).join("");
-const GREY = "#cbbfb9";
+const GREY = "#cbbfb9", PAPER = "#f4ede7";
+
+// Pixel icons, one per topic. Each character is a square: 1 is filled.
+const ICONS = {
+  weather: ["000001000000000", "001000001000000", "000011100000000", "000111110000000", "010111100000000", "000111001111000", "000000011111100", "001001111111110", "000011111111111", "000111111111111", "000011111111110"],
+  house: ["00000100000", "00001110110", "00011111110", "00111111100", "01111111110", "11111111111", "00111111100", "00111011100", "00111011100"],
+  cart: ["11000000000", "01111111111", "01010101010", "01111111110", "00111111100", "00100000000", "00111111100", "00000000000", "00110001100"],
+  camera: ["01110111000", "01010101000", "01110111000", "11111111001", "11111111011", "11111111111", "11111111011", "11111111001"],
+  virus: ["0000011100000", "0000001000000", "0010001000100", "0001011101000", "0000111110000", "1001101101001", "1111111111111", "1001111011001", "0000111110000", "0001011101000", "0010001000100", "0000001000000", "0000011100000"],
+  invader: ["00100000100", "00010001000", "00111111100", "01101110110", "11111111111", "10111111101", "10100000101", "00011011000"],
+};
+// Centered on cx, cy. s is the size of one square.
+const icon = (name, cx, cy, s, c) => {
+  const rows = ICONS[name], x = cx - rows[0].length * s / 2, y = cy - rows.length * s / 2;
+  return `<g fill="${c}" shape-rendering="crispEdges">` + rows.map((row, j) => [...row].map((p, i) => p === "1" ? `<rect x="${x + i * s}" y="${y + j * s}" width="${s}" height="${s}"/>` : "").join("")).join("") + "</g>";
+};
 
 const posters = {
   "pleasant-weather-prediction": () => {
     const O = "#ee6a57", T = "#49bda3";
     const sun = (x, y, c) => `<circle cx="${x}" cy="${y}" r="10" fill="${c}"/>` + (c === GREY ? "" :
       Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4; return `<line x1="${x + 14 * Math.cos(a)}" y1="${y + 14 * Math.sin(a)}" x2="${x + 18 * Math.cos(a)}" y2="${y + 18 * Math.sin(a)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; }).join(""));
-    return rings(690, 215, 330, O, 11) + rings(455, 400, 210, T, 9)
+    return rings(690, 215, 330, O, 11) + rings(455, 400, 210, T, 9) + icon("weather", 712, 185, 14, PAPER)
       + text(56, 128, "t", "pleasant") + text(56, 222, "t b", "weather")
       + rule(56, 300, 268) + lines(56, 312, "h", ["will tomorrow", B("feel good?")], 40)
       + rule(56, 844, 640)
@@ -50,6 +65,7 @@ const posters = {
     const a = 0.4 * 2 * Math.PI, cx = 610, cy = 400, R = 250;
     return `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${U}" opacity=".16"/>`
       + [250, 205, 160, 115, 70].map((r) => `<path class="m" opacity=".55" fill="${U}" d="M${cx} ${cy}V${cy - r}A${r} ${r} 0 0 1 ${cx + r * Math.sin(a)} ${cy - r * Math.cos(a)}Z"/>`).join("")
+      + icon("house", 772, 92, 11.5, P)
       + text(56, 128, "t", "what makes") + text(56, 222, "t b", "a price", "")
       + rule(56, 300, 268) + lines(56, 312, "h", ["2.2 million", B("U.S. listings")], 40)
       + text(48, 505, "n", "40%", `fill="${U}"`) + lines(56, 556, "h", ["of price variation", "explained by", B("house size alone")], 40)
@@ -68,6 +84,7 @@ const posters = {
     return [1, 2, 3].map((n) => `<circle cx="${cx}" cy="${cy}" r="${r0 + n * k}" fill="none" stroke="#20231f" stroke-opacity=".16" stroke-width="1.5"/>`).join("")
       + v.map((n, i) => wedge(i, r0 + n * k, n > 2.4 ? Y : G, 1)).join("")
       + hour(0, "0h") + hour(6, "6h") + hour(12, "12h") + hour(18, "18h")
+      + icon("cart", 767, 98, 13, G)
       + text(56, 128, "t", "when carts") + text(56, 222, "t b", "fill up")
       + rule(56, 260, 268) + lines(56, 312, "h", ["Instacart", "orders by", B("hour of day")], 40)
       + text(56, 640, "h", "peak at") + text(48, 748, "n", "10", 'fill="#b96a24"') + text(196, 748, "h b", "am")
@@ -80,7 +97,7 @@ const posters = {
     const R = "#e0455c", K = "#20231f";
     const tape = (x, y, on) => `<g transform="translate(${x} ${y})"><rect width="56" height="36" rx="4" fill="${on ? R : GREY}"/><circle cx="17" cy="16" r="7" fill="#f4ede7"/><circle cx="39" cy="16" r="7" fill="#f4ede7"/><rect x="12" y="28" width="32" height="4" fill="#f4ede7"/></g>`;
     const top = [["India", 60], ["China", 53], ["United States", 36], ["Japan", 31], ["Mexico", 30]];
-    return rings(735, 120, 185, R, 10)
+    return rings(735, 120, 185, R, 10) + icon("camera", 742, 118, 14, PAPER)
       + text(56, 128, "t", "the shelf") + text(56, 222, "t b", "is full")
       + rule(56, 300, 268) + lines(56, 312, "h", ["only", ""], 40)
       + text(48, 436, "n", "5%", `fill="${R}"`) + lines(56, 490, "h", ["of stock was", B("rented out"), "on average"], 40)
@@ -98,7 +115,7 @@ const posters = {
     const months = [55802, 43769, 44511, 35516, 30369, 26871, 26017, 24782, 25188, 29784, 30883, 41927];
     const person = (x, y, c) => `<g transform="translate(${x} ${y})" fill="${c}"><circle cx="8" cy="5" r="5"/><path d="M2 12h12a2 2 0 0 1 2 2v13h-3v13H3V27H0V14a2 2 0 0 1 2-2Z"/></g>`;
     const share = [["January", 43], ["March", 21], ["December", 15], ["February", 10]];
-    return rings(700, 210, 260, O, 10)
+    return rings(700, 210, 260, O, 10) + icon("virus", 716, 190, 13, PAPER)
       + text(56, 128, "t", "january") + text(56, 222, "t b", "hits hardest")
       + rule(56, 300, 268) + lines(56, 312, "h", ["U.S. flu deaths", B("by month"), "2009 to 2017"], 40)
       + months.map((n, m) => { const h = n / 55802 * 236, x = 56 + m * 66.6; return `<rect class="m" x="${x}" y="${690 - h}" width="55" height="${h}" fill="${m ? V : O}" opacity="${m ? 0.35 + n / 80000 : 1}"/>` + text(x + 27.5, 720, "s", "JFMAMJJASOND"[m], 'text-anchor="middle"'); }).join("")
@@ -121,11 +138,9 @@ const posters = {
     const X = (i) => 56 + i * 788 / 33, Y = (v) => 740 - v * 5.6;
     const line = (a, c) => `<path fill="none" stroke="${c}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" d="M${a.map((v, i) => `${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("L")}"/>`;
     const area = (a, c) => `<path class="m" fill="${c}" opacity=".16" d="M56 740L${a.map((v, i) => `${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("L")}L844 740Z"/>`;
-    const bug = ["00100000100", "00010001000", "00111111100", "01101110110", "11111111111", "10111111101", "10100000101", "00011011000"];
-    const sprite = (x, y, s, c) => bug.map((row, j) => [...row].map((p, i) => p === "1" ? `<rect x="${x + i * s}" y="${y + j * s}" width="${s + 0.4}" height="${s + 0.4}" fill="${c}"/>` : "").join("")).join("");
     // Circle areas match the share of all sales
     const disc = (cx, v, c, l) => { const r = Math.sqrt(v) * 13.4; return rings(cx, 1010, r, c, 6) + text(cx, 1008, "h b", v + "%", 'text-anchor="middle" fill="#fff"') + text(cx, 1034, "s", l, 'text-anchor="middle" fill="#fff"'); };
-    return sprite(690, 62, 14, C)
+    return icon("invader", 767, 118, 14, C)
       + text(56, 128, "t", "europe") + text(56, 222, "t b", "takes the lead")
       + rule(56, 300, 268) + lines(56, 312, "h", ["share of global", B("game sales")], 40)
       + area(na, L) + area(eu, C) + area(jp, M) + line(jp, M) + line(na, L) + line(eu, C) + rule(56, 844, 740)
