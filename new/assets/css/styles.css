@@ -21,19 +21,18 @@
   --bg: #0b0b0c;
   --surface: #141416;
   --surface-2: #1c1c1f;
-  --line: #2a2a2d;
-  --line-strong: #56565c;
+  --line: #2f282b;
+  --line-strong: #6d5660;
 
   --ink: #f5f5f3;
   --ink-2: #cbcbc9;
   --muted: #9b9b9e;
 
-  --accent: #b9acff;
-  --accent-ink: #111113;
-  --cyan: #6fe6ff;
+  /* From the LinkedIn banner: neon pink against a dark city, with mint as the second color */
+  --accent: #f77fa0;
+  --accent-ink: #1b1014;
+  --mint: #9fe3cf;
 
-  /* Holographic foil and chrome */
-  --holo: linear-gradient(100deg, #7fe3ff, #a99bff 28%, #ff9be0 54%, #ffe09a 78%, #8dffdc);
   --chrome: linear-gradient(180deg, #ffffff 6%, #dcdce0 32%, #a2a2a8 49%, #fafafa 56%, #c6c6cb 76%, #ffffff 96%);
 
   --radius: 14px;
@@ -155,13 +154,12 @@ strong { color: var(--ink); font-weight: 600; }
 .btn svg { width: 16px; height: 16px; fill: currentColor; }
 
 .btn-primary {
-  background: var(--holo);
-  border-color: transparent;
-  background-origin: border-box;
+  background: var(--accent);
+  border-color: var(--accent);
   font-weight: 600;
   color: var(--accent-ink);
 }
-.btn-primary:hover { border-color: transparent; filter: brightness(1.08) saturate(1.15); }
+.btn-primary:hover { background: #ff9cb7; border-color: #ff9cb7; }
 
 .btn-ghost { background: transparent; }
 
@@ -180,8 +178,8 @@ strong { color: var(--ink); font-weight: 600; }
 }
 .chip:hover { color: var(--ink); border-color: var(--ink-2); }
 .chip.is-active {
-  background: var(--holo) border-box;
-  border-color: transparent;
+  background: var(--accent);
+  border-color: var(--accent);
   font-weight: 600;
   color: var(--accent-ink);
 }
@@ -244,10 +242,10 @@ strong { color: var(--ink); font-weight: 600; }
 .hero-copy a { pointer-events: auto; }
 
 .hero-lead {
-  max-width: 25em;
+  max-width: 20em;
   font-size: clamp(18px, 1.6vw, 21px);
   line-height: 1.5;
-  color: var(--ink-2);
+  color: var(--ink);
   margin: 28px 0 36px;
 }
 
@@ -322,45 +320,36 @@ strong { color: var(--ink); font-weight: 600; }
 }
 .project-card { display: flex; flex-direction: column; }
 
-/* Poster on a holographic card: tilts toward the mouse, foil slides across it */
-.holo {
+/* Poster: tilts toward the mouse with a soft shine, and gets a pink edge */
+.frame {
   --mx: 50%;
   --my: 50%;
   position: relative;
   display: block;
-  padding: 5px;
-  border-radius: 18px;
-  background: var(--holo);
-  background-size: 220% 220%;
-  background-position: var(--mx) var(--my);
+  border-radius: 16px;
+  overflow: hidden;
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
-.holo img { width: 100%; height: auto; border-radius: 14px; }
-.holo::after {
+.frame img { width: 100%; height: auto; }
+.frame::after {
   content: "";
   position: absolute;
-  inset: 5px;
-  border-radius: 14px;
+  inset: 0;
   pointer-events: none;
   opacity: 0;
-  mix-blend-mode: hard-light;
-  background:
-    radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), transparent 38%),
-    linear-gradient(115deg, transparent 20%, #7fe3ff 34%, #a99bff 44%, #ff9be0 54%, #ffe09a 64%, transparent 78%);
-  background-size: 100% 100%, 260% 260%;
-  background-position: 0 0, var(--mx) var(--my);
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.4), transparent 42%);
   transition: opacity 0.35s ease;
 }
-.project-card:hover .holo,
-.project-card:focus-visible .holo { box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9); }
-.project-card:hover .holo::after,
-.slide .holo:hover::after { opacity: 0.38; }
+.project-card:hover .frame,
+.project-card:focus-visible .frame { box-shadow: 0 0 0 3px var(--accent), 0 24px 60px -20px rgba(0, 0, 0, 0.9); }
+.project-card:hover .frame::after,
+.slide .frame:hover::after { opacity: 1; }
 
 .project-card h3 { font-size: 18px; line-height: 1.35; margin: 20px 0 6px; }
 .pc-kind { font-size: 15px; color: var(--muted); }
 .pc-tags { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 14px; color: var(--muted); }
-.tag.is-match { color: var(--cyan); }
+.tag.is-match { color: var(--mint); }
 
 /* Gallery: one poster and its outline at a time, scrolls sideways */
 [hidden] { display: none !important; }
@@ -388,7 +377,7 @@ strong { color: var(--ink); font-weight: 600; }
 }
 .slide h3 { font-size: clamp(20px, 2vw, 27px); }
 .slide dl { margin: 22px 0 26px; display: grid; gap: 16px; }
-.slide dt { font-size: 15px; color: var(--cyan); }
+.slide dt { font-size: 15px; color: var(--mint); }
 .slide dd { margin: 2px 0 0; color: var(--ink); line-height: 1.5; }
 .slide .pc-tags { margin: 0 0 26px; }
 .gallery-nav { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 12px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
@@ -462,8 +451,7 @@ strong { color: var(--ink); font-weight: 600; }
   display: inline-block;
   font-size: clamp(22px, 3vw, 34px);
   color: var(--ink);
-  border-bottom: 3px solid;
-  border-image: var(--holo) 1;
+  border-bottom: 3px solid var(--accent);
   padding-bottom: 2px;
   margin: 8px 0 40px;
   transition: opacity 0.15s ease;
@@ -519,5 +507,5 @@ strong { color: var(--ink); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  .holo { transform: none; }
+  .frame { transform: none; }
 }

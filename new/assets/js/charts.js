@@ -3,8 +3,8 @@
    All but housing use the real numbers from those projects.
    Housing is a sketch of its three price tiers. */
 (function () {
-  const HOT = "#ff5fb8", WARM = "#ffdb74", COOL = "#4fe3ff", LINE = "rgba(215,210,255,.3)";
-  const STOPS = [[0, [70, 80, 255]], [0.4, [79, 227, 255]], [0.7, [255, 219, 116]], [1, [255, 95, 184]]];
+  const HOT = "#f5628c", WARM = "#f3dc97", COOL = "#8fe0c9", LINE = "rgba(240,215,222,.3)";
+  const STOPS = [[0, [106, 62, 80]], [0.4, [214, 78, 108]], [0.7, [244, 150, 118]], [1, [243, 220, 151]]];
 
   function ramp(t) {
     t = Math.min(1, Math.max(0, t));
@@ -47,7 +47,7 @@
         c.fillStyle = col;
         c.fillRect(x0 + j * s + 2 * u, i * s + 2 * u, s - 4 * u, s - 4 * u);
         c.shadowBlur = 0; c.globalAlpha = 1;
-        c.fillStyle = t > 0.4 ? "#0d0a1f" : "#dcd8ff";
+        c.fillStyle = t > 0.4 ? "#1b1014" : "#f0dfe3";
         c.fillText(v, x0 + (j + 0.5) * s, (i + 0.52) * s);
       }));
     },
@@ -95,7 +95,7 @@
       const v = [46, 42, 44, 37, 33, 32, 30, 28, 30, 44, 43, 42, 46, 39, 44, 37, 33, 30, 30, 27, 28, 33, 36, 43, 54, 51, 52, 39, 36, 32, 31, 29, 28, 32, 34, 38, 46, 40, 46, 36, 32, 28, 28, 28, 29, 32, 34, 54, 90, 55, 50, 40, 33, 29, 29, 29, 27, 31, 33, 47, 73, 48, 45, 39, 35, 30, 30, 27, 28, 32, 32, 58, 94, 58, 50, 42, 35, 31, 29, 28, 28, 33, 32, 38, 47, 45, 55, 44, 34, 28, 28, 26, 27, 30, 32, 44, 63, 60, 59, 41, 32, 28, 27, 26, 27, 31, 33, 55];
       const pts = v.map((n, i) => [(i / (v.length - 1)) * w, h - ((n - 15) / 82) * h]);
       const fill = c.createLinearGradient(0, 0, 0, h);
-      fill.addColorStop(0, "rgba(79,227,255,.45)"); fill.addColorStop(1, "rgba(79,227,255,0)");
+      fill.addColorStop(0, "rgba(245,98,140,.45)"); fill.addColorStop(1, "rgba(245,98,140,0)");
       curve(c, pts); c.lineTo(w, h); c.lineTo(0, h); c.fillStyle = fill; c.shadowBlur = 0; c.fill();
       const heat = c.createLinearGradient(0, 0, 0, h);
       heat.addColorStop(0, HOT); heat.addColorStop(0.5, WARM); heat.addColorStop(0.8, COOL);
