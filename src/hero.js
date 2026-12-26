@@ -85,14 +85,14 @@ function start() {
   geo.setAttribute("aLoss", new BufferAttribute(heights, 1));
   geo.computeVertexNormals();
 
-  // Low loss is blue, high loss is pink-red, by way of cyan, mint and yellow
+  // The LinkedIn banner's colors: low loss is mint, then butter, peach and coral, up to neon pink
   const RAMP = `
     vec3 ramp(float t) {
-      vec3 c = mix(vec3(0.10, 0.09, 0.95), vec3(0.04, 0.52, 1.0), smoothstep(0.0, 0.16, t));
-      c = mix(c, vec3(0.07, 0.93, 0.62), smoothstep(0.14, 0.36, t));
-      c = mix(c, vec3(1.0, 0.74, 0.06), smoothstep(0.34, 0.58, t));
-      c = mix(c, vec3(1.0, 0.27, 0.05), smoothstep(0.56, 0.78, t));
-      c = mix(c, vec3(0.95, 0.04, 0.30), smoothstep(0.76, 1.0, t));
+      vec3 c = mix(vec3(0.24, 0.72, 0.63), vec3(0.62, 0.90, 0.78), smoothstep(0.0, 0.16, t));
+      c = mix(c, vec3(0.97, 0.86, 0.55), smoothstep(0.14, 0.34, t));
+      c = mix(c, vec3(0.98, 0.62, 0.44), smoothstep(0.32, 0.54, t));
+      c = mix(c, vec3(0.95, 0.33, 0.38), smoothstep(0.52, 0.76, t));
+      c = mix(c, vec3(0.88, 0.20, 0.47), smoothstep(0.74, 1.0, t));
       return pow(c, vec3(1.9));
     }
     float lines(float v, float width) {
@@ -127,9 +127,9 @@ function start() {
 
         float light = 0.5 + 0.6 * max(0.0, dot(n, normalize(vec3(-0.45, 0.8, 0.5))));
         col *= light;
-        // Holographic sheen that shifts with the viewing angle
+        // Pink glow along the edges
         float rim = pow(1.0 - max(0.0, dot(n, e)), 2.4);
-        col += rim * 0.28 * (0.5 + 0.5 * cos(6.283 * (rim * 1.3 + vec3(0.0, 0.33, 0.67) + vPos.x * 0.06)));
+        col += rim * 0.2 * vec3(1.0, 0.42, 0.58);
         float spec = pow(max(0.0, dot(reflect(-e, n), normalize(vec3(-0.35, 0.85, 0.4)))), 26.0);
         col += spec * 0.22;
 
@@ -137,7 +137,7 @@ function start() {
         col = mix(col, col * 0.16, grid * 0.8);
 
         float d = distance(vPos, uBall);
-        col += vec3(0.8, 0.85, 1.0) * 0.4 * exp(-d * d * 3.0);
+        col += vec3(1.0, 0.92, 0.88) * 0.4 * exp(-d * d * 3.0);
         if (uPulse >= 0.0)
           col += vec3(1.0) * exp(-pow((d - uPulse * 5.0) * 3.4, 2.0)) * 0.55 * (1.0 - uPulse);
         gl_FragColor = vec4(col, 1.0);
@@ -198,7 +198,7 @@ function start() {
       world.add(m);
       return m;
     });
-    run = { steps, segs, parts: [tube(0.055, 1, "#0b0818")], dots, dotGeo, at: 0, rest: 0, fade: 0 };
+    run = { steps, segs, parts: [tube(0.055, 1, "#1b1014")], dots, dotGeo, at: 0, rest: 0, fade: 0 };
     runs.push(run);
     while (runs.length > 3) dispose(runs.shift());
     placeBall(0);
@@ -262,16 +262,14 @@ function start() {
     const paint = () => {
       const x = c.getContext("2d");
       x.clearRect(0, 0, c.width, c.height);
-      // Glass panel with a holographic edge
+      // Glass panel with a pink edge
       const glass = x.createLinearGradient(0, 0, c.width, c.height);
       glass.addColorStop(0, "rgba(38,38,42,.86)"); glass.addColorStop(1, "rgba(12,12,14,.86)");
-      const edge = x.createLinearGradient(0, 0, c.width, c.height);
-      ["#9fe8ff", "#8f7bff", "#ff7bd5", "#ffe08a", "#7dffd6"].forEach((col, i) => edge.addColorStop(i / 4, col));
       x.beginPath(); x.roundRect(6, 6, c.width - 12, c.height - 12, 44);
-      x.fillStyle = glass; x.fill(); x.strokeStyle = edge; x.lineWidth = 4; x.stroke();
+      x.fillStyle = glass; x.fill(); x.strokeStyle = "#f77fa0"; x.lineWidth = 4; x.stroke();
       window.ProjectCharts.draw(x, p.id, 72, SMALL ? 80 : 58, 480, SMALL ? 332 : 300);
       if (SMALL) return; // too small to read on a phone
-      x.fillStyle = "#f3f1ff";
+      x.fillStyle = "#f5f5f3";
       x.textAlign = "center";
       x.font = '500 33px "Funnel Sans", sans-serif';
       x.fillText(p.name.replace(/ for Instacart$/, ""), c.width / 2, 428);
@@ -290,10 +288,10 @@ function start() {
     c.width = c.height = 128;
     const x = c.getContext("2d");
     const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-    g.addColorStop(0, "rgba(240,238,255,.95)");
-    g.addColorStop(0.18, "rgba(170,150,255,.55)");
-    g.addColorStop(0.5, "rgba(170,150,255,.12)");
-    g.addColorStop(1, "rgba(170,150,255,0)");
+    g.addColorStop(0, "rgba(255,244,240,.95)");
+    g.addColorStop(0.18, "rgba(247,127,160,.55)");
+    g.addColorStop(0.5, "rgba(247,127,160,.12)");
+    g.addColorStop(1, "rgba(247,127,160,0)");
     x.fillStyle = g; x.fillRect(0, 0, 128, 128);
     const s = new Sprite(new SpriteMaterial({ map: new CanvasTexture(c), blending: AdditiveBlending, depthWrite: false, transparent: true }));
     s.scale.setScalar(1.7);

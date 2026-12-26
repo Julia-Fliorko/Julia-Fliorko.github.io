@@ -6,13 +6,13 @@
 <style>
   @font-face { font-family: Hanken; src: url("hanken-grotesk.woff2"); font-weight: 300 900; }
   body { margin: 0; display: flex; flex-wrap: wrap; gap: 24px; background: #333; }
-  svg { width: 900px; height: 1200px; background: #ebebe9; font-family: Hanken, sans-serif; fill: #141414; letter-spacing: -0.02em; }
+  svg { width: 900px; height: 1200px; background: #f4ede7; font-family: Hanken, sans-serif; fill: #20231f; letter-spacing: -0.02em; }
   .t { font-size: 104px; font-weight: 300; letter-spacing: -0.05em; }
   .h { font-size: 34px; font-weight: 400; }
   .s { font-size: 22px; font-weight: 400; letter-spacing: -0.01em; }
   .n { font-size: 130px; font-weight: 800; letter-spacing: -0.06em; }
   .b { font-weight: 800; }
-  .r { stroke: #141414; stroke-width: 2; }
+  .r { stroke: #20231f; stroke-width: 2; }
   .m { mix-blend-mode: multiply; }
 </style>
 <body>
@@ -25,11 +25,11 @@ const B = (s) => `<tspan class="b">${s}</tspan>`;
 const rings = (cx, cy, r, color, n = 9) => `<g class="m">${Array.from({ length: n }, (_, i) =>
   `<circle cx="${cx}" cy="${cy}" r="${r * (1 - i / n)}" fill="${color}" opacity="${0.24 + i * 0.05}"/>`).join("")}</g>`;
 const grid = (n, cols, f) => Array.from({ length: n }, (_, i) => f(i % cols, Math.floor(i / cols), i)).join("");
-const GREY = "#bdbdb9";
+const GREY = "#cbbfb9";
 
 const posters = {
   "pleasant-weather-prediction": () => {
-    const O = "#ff5a00", T = "#19c9bf";
+    const O = "#ee6a57", T = "#49bda3";
     const sun = (x, y, c) => `<circle cx="${x}" cy="${y}" r="10" fill="${c}"/>` + (c === GREY ? "" :
       Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4; return `<line x1="${x + 14 * Math.cos(a)}" y1="${y + 14 * Math.sin(a)}" x2="${x + 18 * Math.cos(a)}" y2="${y + 18 * Math.sin(a)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; }).join(""));
     return rings(690, 215, 330, O, 11) + rings(455, 400, 210, T, 9)
@@ -40,12 +40,12 @@ const posters = {
       + `<g>${grid(100, 10, (c, r, i) => sun(408 + c * 48.4, 692 + r * 48.4, i < 94 ? O : GREY))}</g>`
       + rule(56, 330, 922) + text(56, 956, "s b", "average accuracy,") + text(56, 984, "s", "15 weather stations")
       + [["nearest neighbors", 90], ["decision tree", 95], ["neural network", 96]].map(([l, v], i) =>
-        text(56, 1034 + i * 38, "s", l) + text(330, 1034 + i * 38, "s b", v + "%", `text-anchor="end" fill="#078d86"`)).join("")
+        text(56, 1034 + i * 38, "s", l) + text(330, 1034 + i * 38, "s b", v + "%", `text-anchor="end" fill="#1f7f6b"`)).join("")
       + text(56, 1160, "s", "random forest, 1,172 test samples", `opacity=".6"`);
   },
 
   "us-housing-market-analysis": () => {
-    const P = "#ff2f86", U = "#2a3cff";
+    const P = "#2f9c85", U = "#dc4470";
     const house = (x, base, w, c) => `<path fill="${c}" d="M${x} ${base}V${base - w * 0.62}L${x + w / 2} ${base - w * 1.08}L${x + w} ${base - w * 0.62}V${base}H${x + w * 0.62}V${base - w * 0.34}H${x + w * 0.38}V${base}Z"/>`;
     const a = 0.4 * 2 * Math.PI, cx = 610, cy = 400, R = 250;
     return `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${U}" opacity=".16"/>`
@@ -59,26 +59,26 @@ const posters = {
   },
 
   "customer-churn-pipeline": () => {
-    const G = "#00a86b", Y = "#ffb800", v = [0.22, 0.12, 0.07, 0.05, 0.05, 0.09, 0.29, 0.89, 1.72, 2.45, 2.76, 2.74, 2.62, 2.66, 2.69, 2.66, 2.53, 2.09, 1.64, 1.26, 0.98, 0.8, 0.63, 0.4];
+    const G = "#49b59c", Y = "#f4b067", v = [0.22, 0.12, 0.07, 0.05, 0.05, 0.09, 0.29, 0.89, 1.72, 2.45, 2.76, 2.74, 2.62, 2.66, 2.69, 2.66, 2.53, 2.09, 1.64, 1.26, 0.98, 0.8, 0.63, 0.4];
     const cx = 560, cy = 470, r0 = 92, k = 78;
     const wedge = (i, r, c, o) => { const a = (i - 0.44) / 24 * 2 * Math.PI, b = (i + 0.44) / 24 * 2 * Math.PI, p = (q, t) => `${cx + q * Math.sin(t)} ${cy - q * Math.cos(t)}`; return `<path fill="${c}" opacity="${o}" d="M${p(r0, a)}L${p(r, a)}A${r} ${r} 0 0 1 ${p(r, b)}L${p(r0, b)}A${r0} ${r0} 0 0 0 ${p(r0, a)}Z"/>`; };
     const hour = (h, l) => { const a = h / 24 * 2 * Math.PI, q = 68; return text(cx + q * Math.sin(a), cy - q * Math.cos(a) + 7, "s b", l, 'text-anchor="middle"'); };
     const dept = [["produce", 9.5, G], ["dairy, eggs", 5.4, G], ["snacks", 2.9, G]];
     let x = 56;
-    return [1, 2, 3].map((n) => `<circle cx="${cx}" cy="${cy}" r="${r0 + n * k}" fill="none" stroke="#141414" stroke-opacity=".16" stroke-width="1.5"/>`).join("")
+    return [1, 2, 3].map((n) => `<circle cx="${cx}" cy="${cy}" r="${r0 + n * k}" fill="none" stroke="#20231f" stroke-opacity=".16" stroke-width="1.5"/>`).join("")
       + v.map((n, i) => wedge(i, r0 + n * k, n > 2.4 ? Y : G, 1)).join("")
       + hour(0, "0h") + hour(6, "6h") + hour(12, "12h") + hour(18, "18h")
       + text(56, 128, "t", "when carts") + text(56, 222, "t b", "fill up")
       + rule(56, 260, 268) + lines(56, 312, "h", ["Instacart", "orders by", B("hour of day")], 40)
-      + text(56, 640, "h", "peak at") + text(48, 748, "n", "10", 'fill="#c98f00"') + text(196, 748, "h b", "am")
+      + text(56, 640, "h", "peak at") + text(48, 748, "n", "10", 'fill="#b96a24"') + text(196, 748, "h b", "am")
       + rule(56, 844, 838) + text(56, 884, "h", `${B("produce")} is the top department`)
       + dept.map(([l, n, c], i) => { const r = Math.sqrt(n) * 30, out = `<circle cx="${x + r}" cy="${1010}" r="${r}" fill="${c}" opacity="${1 - i * 0.22}"/>` + text(x + r * 2 + 14, 1000, "s", l) + text(x + r * 2 + 14, 1036, "h b", n + "M"); x += r * 2 + [122, 142, 0][i]; return out; }).join("")
       + text(56, 1160, "s", "product orders, millions", 'opacity=".6"');
   },
 
   "movie-rentals-sql-analysis": () => {
-    const R = "#ff2a1f", K = "#141414";
-    const tape = (x, y, on) => `<g transform="translate(${x} ${y})"><rect width="56" height="36" rx="4" fill="${on ? R : GREY}"/><circle cx="17" cy="16" r="7" fill="#ebebe9"/><circle cx="39" cy="16" r="7" fill="#ebebe9"/><rect x="12" y="28" width="32" height="4" fill="#ebebe9"/></g>`;
+    const R = "#e0455c", K = "#20231f";
+    const tape = (x, y, on) => `<g transform="translate(${x} ${y})"><rect width="56" height="36" rx="4" fill="${on ? R : GREY}"/><circle cx="17" cy="16" r="7" fill="#f4ede7"/><circle cx="39" cy="16" r="7" fill="#f4ede7"/><rect x="12" y="28" width="32" height="4" fill="#f4ede7"/></g>`;
     const top = [["India", 60], ["China", 53], ["United States", 36], ["Japan", 31], ["Mexico", 30]];
     return rings(735, 120, 185, R, 10)
       + text(56, 128, "t", "the shelf") + text(56, 222, "t b", "is full")
@@ -93,7 +93,7 @@ const posters = {
   },
 
   "influenza-staffing-forecast": () => {
-    const V = "#6a2cff", O = "#ff6a00";
+    const V = "#86506f", O = "#ee6a57";
     // CDC flu deaths by month, all years 2009 to 2017 added up
     const months = [55802, 43769, 44511, 35516, 30369, 26871, 26017, 24782, 25188, 29784, 30883, 41927];
     const person = (x, y, c) => `<g transform="translate(${x} ${y})" fill="${c}"><circle cx="8" cy="5" r="5"/><path d="M2 12h12a2 2 0 0 1 2 2v13h-3v13H3V27H0V14a2 2 0 0 1 2-2Z"/></g>`;
@@ -102,7 +102,7 @@ const posters = {
       + text(56, 128, "t", "january") + text(56, 222, "t b", "hits hardest")
       + rule(56, 300, 268) + lines(56, 312, "h", ["U.S. flu deaths", B("by month"), "2009 to 2017"], 40)
       + months.map((n, m) => { const h = n / 55802 * 236, x = 56 + m * 66.6; return `<rect class="m" x="${x}" y="${690 - h}" width="55" height="${h}" fill="${m ? V : O}" opacity="${m ? 0.35 + n / 80000 : 1}"/>` + text(x + 27.5, 720, "s", "JFMAMJJASOND"[m], 'text-anchor="middle"'); }).join("")
-      + text(83, 442, "s b", "56K", 'text-anchor="middle" fill="#c24f00"') + text(549, 573, "s b", "25K", 'text-anchor="middle"')
+      + text(83, 442, "s b", "56K", 'text-anchor="middle" fill="#b8402f"') + text(549, 573, "s b", "25K", 'text-anchor="middle"')
       + rule(56, 420, 764)
       + text(48, 888, "n", "51%", `fill="${V}"`) + lines(56, 938, "h", ["of deaths are people", B("aged 85 and over")], 40)
       + grid(40, 20, (c, r, i) => person(56 + c * 18.6, 1012 + r * 50, i < 20 ? V : GREY))
@@ -113,7 +113,7 @@ const posters = {
   },
 
   "game-sales-analysis": () => {
-    const L = "#8a2be2", C = "#00a3e0", M = "#ff2d95";
+    const L = "#86506f", C = "#3aa88f", M = "#e14a78";
     // Share of global sales by release year, 1983 to 2016
     const na = [46.2, 66.1, 62.5, 33.7, 38.9, 50.6, 61.5, 51.5, 39.6, 44.5, 32.9, 35.6, 28.2, 43.6, 47.1, 50.0, 50.2, 46.9, 52.5, 54.7, 54.1, 53.1, 52.7, 50.5, 51.1, 51.8, 50.8, 50.7, 46.7, 42.6, 42.0, 39.2, 38.9, 31.9];
     const eu = [4.8, 4.2, 8.8, 7.7, 6.5, 14.0, 11.5, 15.4, 12.3, 15.4, 10.1, 18.8, 16.9, 23.7, 24.0, 26.1, 24.9, 26.2, 28.6, 27.7, 29.0, 25.6, 26.5, 24.8, 26.3, 27.2, 28.7, 29.4, 32.5, 32.7, 34.2, 37.3, 36.9, 37.7];
@@ -130,9 +130,9 @@ const posters = {
       + rule(56, 300, 268) + lines(56, 312, "h", ["share of global", B("game sales")], 40)
       + area(na, L) + area(eu, C) + area(jp, M) + line(jp, M) + line(na, L) + line(eu, C) + rule(56, 844, 740)
       + `<circle cx="844" cy="${Y(37.7)}" r="13" fill="${C}"/><circle cx="844" cy="${Y(31.9)}" r="13" fill="${L}"/>`
-      + text(660, 398, "h b", "North America", `text-anchor="middle" fill="${L}"`) + text(330, 700, "h b", "Europe", `fill="#007aa8"`) + text(330, 420, "h b", "Japan", `fill="#d8147a"`)
+      + text(660, 398, "h b", "North America", `text-anchor="middle" fill="${L}"`) + text(330, 700, "h b", "Europe", `fill="#1f7f6b"`) + text(330, 420, "h b", "Japan", `fill="#c23563"`)
       + ["1983", "1994", "2005", "2016"].map((y, i) => text(56 + i * 788 / 3, 770, "s", y, `text-anchor="${i ? (i === 3 ? "end" : "middle") : "start"}"`)).join("")
-      + rule(56, 330, 820) + text(48, 940, "n", "38%", 'fill="#008fc4"') + lines(56, 990, "h", ["Europe in 2016,", "ahead of", B("North America, 32%"), B("for the first time")], 40)
+      + rule(56, 330, 820) + text(48, 940, "n", "38%", 'fill="#1f7f6b"') + lines(56, 990, "h", ["Europe in 2016,", "ahead of", B("North America, 32%"), B("for the first time")], 40)
       + rule(400, 844, 820) + text(400, 862, "h", `all years, ${B("1983 to 2016")}`)
       + disc(488, 49, L, "N. America") + disc(655, 28, C, "Europe") + disc(785, 15, M, "Japan")
       + text(56, 1160, "s", "Source: VGChartz, analyzed in Excel", 'opacity=".6"');

@@ -80,7 +80,7 @@
     a.className = "project-card";
     a.href = `projects/${p.slug}.html`;
     a.style.viewTransitionName = "card-" + p.slug;
-    a.innerHTML = `<span class="holo">${poster(p, true)}</span>
+    a.innerHTML = `<span class="frame">${poster(p, true)}</span>
       <h3>${p.name}</h3><span class="pc-kind">${p.kind}</span>${tags(p)}`;
     a.addEventListener("click", opened(p));
     return a;
@@ -90,7 +90,7 @@
     const el = document.createElement("article");
     el.className = "slide";
     el.dataset.slug = p.slug;
-    el.innerHTML = `<span class="holo">${poster(p, true)}</span>
+    el.innerHTML = `<span class="frame">${poster(p, true)}</span>
       <div>
         <h3>${p.name}</h3><span class="pc-kind">${p.kind}</span>
         <dl>
@@ -142,11 +142,11 @@
     if (step) { e.preventDefault(); go(step); }
   });
 
-  /* ---------- Holographic tilt ---------- */
+  /* ---------- Poster tilt ---------- */
   document.getElementById("portfolio").addEventListener("pointermove", (e) => {
-    const el = e.pointerType !== "touch" && !calm.matches && e.target.closest(".project-card, .slide .holo");
+    const el = e.pointerType !== "touch" && !calm.matches && e.target.closest(".project-card, .slide .frame");
     if (!el) return;
-    const foil = el.matches(".holo") ? el : el.querySelector(".holo");
+    const foil = el.matches(".frame") ? el : el.querySelector(".frame");
     const b = foil.getBoundingClientRect();
     const x = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)), y = Math.min(1, Math.max(0, (e.clientY - b.top) / b.height));
     foil.style.setProperty("--mx", x * 100 + "%");

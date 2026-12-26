@@ -13,11 +13,11 @@ export function chromeFor(renderer) {
     fragmentShader: `
       varying vec3 v;
       void main() {
-        vec3 c = mix(vec3(0.02, 0.02, 0.07), vec3(0.62, 0.62, 0.95), smoothstep(-0.25, 0.75, v.y));
+        vec3 c = mix(vec3(0.05, 0.02, 0.03), vec3(0.86, 0.72, 0.76), smoothstep(-0.25, 0.75, v.y));
         c += vec3(3.2) * smoothstep(0.1, 0.0, abs(v.y - 0.62 + v.x * 0.15));
-        c += vec3(0.7, 0.35, 2.4) * smoothstep(0.3, 0.0, distance(v, normalize(vec3(1.0, 0.0, 0.5))));
-        c += vec3(0.2, 1.6, 2.4) * smoothstep(0.35, 0.0, distance(v, normalize(vec3(-1.0, -0.2, 0.6))));
-        c += vec3(2.4, 0.5, 1.3) * smoothstep(0.3, 0.0, distance(v, normalize(vec3(0.2, -0.7, 0.8))));
+        c += vec3(2.4, 0.45, 0.95) * smoothstep(0.3, 0.0, distance(v, normalize(vec3(1.0, 0.0, 0.5))));
+        c += vec3(0.6, 2.0, 1.55) * smoothstep(0.35, 0.0, distance(v, normalize(vec3(-1.0, -0.2, 0.6))));
+        c += vec3(2.4, 1.5, 0.7) * smoothstep(0.3, 0.0, distance(v, normalize(vec3(0.2, -0.7, 0.8))));
         gl_FragColor = vec4(c, 1.0);
       }`,
   })));
