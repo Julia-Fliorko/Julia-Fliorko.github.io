@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
   <link rel="stylesheet" href="../assets/css/project.css" />
+  <link rel="stylesheet" href="../assets/css/slides.css" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYCBC5MYN1"></script>
   <script>
@@ -40,32 +41,45 @@
         <div>
         <h1>Customer Churn Pipeline for Instacart</h1>
         <p class="answer">I turned messy grocery orders into a clean, private and documented dataset that is ready for a churn model.</p>
-        <div class="links">
+          <div class="links">
           <a class="btn btn-primary" href="https://github.com/Julia-Fliorko/customer-churn-analysis" target="_blank" rel="noreferrer">Code on GitHub</a>
           <a class="btn" href="https://github.com/Julia-Fliorko/customer-churn-analysis/tree/main/03%20Scripts" target="_blank" rel="noreferrer">Notebooks</a>
+          </div>
         </div>
-        </div>
-        <figure class="video" data-video="intro" data-title="What this project does" data-hint="About 60 seconds. Say the question, the answer, and why it matters."></figure>
+        <figure class="video" data-video="intro" data-title="What this project does"></figure>
       </div>
     </div>
   </section>
 
-  <section id="facts">
-    <div class="container">
-      <dl class="quick">
-        <div><dt>Question</dt><dd>Is this customer data ready for a churn model?</dd></div>
-        <div><dt>Data</dt><dd>Instacart orders, products and customer profiles</dd></div>
-        <div><dt>Tools</dt><dd>Python, pandas, seaborn, Excel</dd></div>
-      </dl>
-    </div>
-  </section>
+  <div class="container rows">
+    <section class="row" id="problem">
+      <div class="left"><h2>Problem</h2><p class="key">A churn model is only as good as the data under it.</p></div>
+      <div class="b">
+<p>Churn analysis depends on consistent definitions and clean data. Before anyone builds a model, the dataset has to be structured, checked and free of issues that would bias the result.</p><p>This project does that groundwork: it removes personal data, standardizes formats and missing values, validates the key fields and creates stable features.</p><h3>Questions I set out to answer</h3><ul><li>What does churn look like across customer segments?</li><li>How do tenure, spending and order behavior relate to churn?</li><li>Which fields are reliable for modeling, and which are risky or noisy?</li><li>Are there data issues that would bias a model later?</li></ul>
+      </div>
+    </section>
 
-  <section id="findings">
-    <div class="container">
-      <h2>What I found</h2>
-      <article class="finding">
-        <div><h3>Orders peak at 10 in the morning</h3><p>They stay high until about 4 in the afternoon, then fall away.</p></div>
-        <figure><figcaption>Orders by hour, in millions</figcaption><div class="cols">
+    <section class="row" id="data">
+      <div class="left"><h2>Data</h2><p class="key">Instacart orders, products and customer profiles, with plenty to fix.</p></div>
+      <div class="b">
+<dl><div><dt>What it holds</dt><dd>Customer-level records of behavior and transactions, such as tenure, orders and spending.</dd></div><div><dt>What was wrong</dt><dd>Missing values, inconsistent formats, mixed data types, and fields with personal information.</dd></div><div><dt>Why it matters</dt><dd>Inconsistent definitions, leaked information or unhandled gaps can distort churn results.</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="row" id="approach">
+      <div class="left"><h2>Approach</h2><p class="key">Protect privacy first, then clean, check and build features.</p></div>
+      <div class="b">
+<figure class="video" data-video="how" data-title="How I built it"></figure>
+<ol class="steps"><li><b>Protect</b><span>Removed personally identifiable information and documented every field that was left out.</span></li><li><b>Clean and check</b><span>Standardized missing values, corrected types, and checked ranges, categories and basic validity rules.</span></li><li><b>Explore</b><span>Reviewed distributions and outliers to find problems before building features.</span></li><li><b>Build and export</b><span>Created tenure, order frequency and spending features, then exported one dataset for later modeling.</span></li></ol>
+      </div>
+    </section>
+
+    <section class="row" id="results">
+      <div class="left"><h2>Results</h2><p class="key">One clean, private dataset, and a first look at how customers behave.</p></div>
+      <div class="b">
+        <article class="finding">
+          <h3>Orders peak at 10 in the morning</h3><p>They stay high until about 4 in the afternoon, then fall away.</p>
+          <figure><figcaption>Orders by hour, in millions</figcaption><div class="cols">
           <span><i style="--n:0.080"></i>0</span>
           <span><i style="--n:0.043"></i>&nbsp;</span>
           <span><i style="--n:0.025"></i>&nbsp;</span>
@@ -91,85 +105,97 @@
           <span><i style="--n:0.228"></i>&nbsp;</span>
           <span><i style="--n:0.145"></i>&nbsp;</span>
         </div></figure>
-      </article>
-      <article class="finding">
-        <div><h3>Fresh food fills the cart</h3><p>Produce is ordered almost twice as often as dairy and eggs, the next department.</p></div>
-        <figure><figcaption>Product orders by department</figcaption><div class="bars">
+        </article>
+        <article class="finding">
+          <h3>Fresh food fills the cart</h3><p>Produce is ordered almost twice as often as dairy and eggs, the next department.</p>
+          <figure><figcaption>Product orders by department</figcaption><div class="bars">
           <div class="bar hot"><span>Produce</span><span class="track"><i style="--n:1.000"></i>9.5M</span></div>
           <div class="bar"><span>Dairy and eggs</span><span class="track"><i style="--n:0.570"></i>5.4M</span></div>
           <div class="bar"><span>Snacks</span><span class="track"><i style="--n:0.305"></i>2.9M</span></div>
           <div class="bar"><span>Beverages</span><span class="track"><i style="--n:0.284"></i>2.7M</span></div>
           <div class="bar"><span>Frozen</span><span class="track"><i style="--n:0.235"></i>2.2M</span></div>
         </div></figure>
-      </article>
-      <article class="finding">
-        <div><h3>Loyal customers spend far more</h3><p>The middle loyal customer has spent several times as much as the middle new one. Family status and gender make almost no difference.</p></div>
-        <figure><figcaption>Total spent by loyalty</figcaption><img src="../assets/images/viz/total_amont_spent_by_loyalty_status.webp" width="989" height="590" alt="Box plot of total spending. New customers spend least, regular customers more, loyal customers most." loading="lazy" /></figure>
-      </article>
-    </div>
-  </section>
+        </article>
+        <article class="finding">
+          <h3>Loyal customers spend far more</h3><p>The middle loyal customer has spent several times as much as the middle new one. Family status and gender make almost no difference.</p>
+          <figure><figcaption>Total spent by loyalty</figcaption><img src="../assets/images/viz/total_amont_spent_by_loyalty_status.webp" width="989" height="590" alt="Box plot of total spending. New customers spend least, regular customers more, loyal customers most." loading="lazy" /></figure>
+        </article>
+        <ul><li><strong>Standardized:</strong> missing values, formats and types are consistent.</li><li><strong>Private:</strong> sensitive identifiers are gone, so the data is safer to share.</li><li><strong>Ready to use:</strong> tenure, frequency and spending features follow the same logic everywhere.</li><li><strong>Scope:</strong> the project covers data preparation and exploration. It does not include a churn model yet.</li></ul>
+      </div>
+    </section>
 
-  <section id="how">
-    <div class="container">
-      <h2>How I did it</h2>
-      <figure class="video" data-video="how" data-title="How I built it" data-hint="2 to 3 minutes. Share your screen and walk through the work."></figure>
-      <ol class="steps">
-        <li><b>Protect</b><span>Removed personal information and wrote down which fields were dropped.</span></li>
-        <li><b>Clean</b><span>Fixed missing values, types and categories.</span></li>
-        <li><b>Check</b><span>Tested ranges and rules, and looked for outliers.</span></li>
-        <li><b>Build features</b><span>Added how long, how often and how much each customer buys, then exported one file.</span></li>
-      </ol>
-    </div>
-  </section>
+    <section class="row" id="charts">
+      <div class="left"><h2>Charts</h2><p class="key">When people order, what they spend and who they are.</p></div>
+      <div class="b">
+        <div class="group">
+          <h3>When they order</h3>
+          <div class="shots">
+            <a href="../assets/images/viz/top_departments_by_number_of_orders.webp" target="_blank"><img src="../assets/images/viz/top_departments_by_number_of_orders.webp" width="1102" height="721" alt="" loading="lazy" /><b>Orders by department</b><span>Where the volume comes from.</span></a>
+            <a href="../assets/images/viz/total_orders_by_day_of_week.webp" target="_blank"><img src="../assets/images/viz/total_orders_by_day_of_week.webp" width="989" height="590" alt="" loading="lazy" /><b>Orders by day</b><span>The weekly rhythm.</span></a>
+            <a href="../assets/images/viz/total_orders_by_hour_of_the_day.webp" target="_blank"><img src="../assets/images/viz/total_orders_by_hour_of_the_day.webp" width="989" height="590" alt="" loading="lazy" /><b>Orders by hour</b><span>The daily peak.</span></a>
+            <a href="../assets/images/viz/orders_by_hour_of_the_day_and_day_of_the_week.webp" target="_blank"><img src="../assets/images/viz/orders_by_hour_of_the_day_and_day_of_the_week.webp" width="1296" height="584" alt="" loading="lazy" /><b>Day and hour together</b><span>The busiest times of the week.</span></a>
+            <a href="../assets/images/viz/distribution_of_user_order_frequency.webp" target="_blank"><img src="../assets/images/viz/distribution_of_user_order_frequency.webp" width="989" height="590" alt="" loading="lazy" /><b>Orders per customer</b><span>How active customers are.</span></a>
+          </div>
+        </div>
+        <div class="group">
+          <h3>What they spend</h3>
+          <div class="shots">
+            <a href="../assets/images/viz/total_amount_spent_by_family_status.webp" target="_blank"><img src="../assets/images/viz/total_amount_spent_by_family_status.webp" width="989" height="590" alt="" loading="lazy" /><b>By family status</b><span>Total spending.</span></a>
+            <a href="../assets/images/viz/total_amount_spent_by_gender_category.webp" target="_blank"><img src="../assets/images/viz/total_amount_spent_by_gender_category.webp" width="984" height="584" alt="" loading="lazy" /><b>By gender</b><span>Total spending.</span></a>
+            <a href="../assets/images/viz/total_amount_spent_by_income_bracket.webp" target="_blank"><img src="../assets/images/viz/total_amount_spent_by_income_bracket.webp" width="984" height="584" alt="" loading="lazy" /><b>By income</b><span>Total spending.</span></a>
+            <a href="../assets/images/viz/total_sales_by_hour_of_the_day.webp" target="_blank"><img src="../assets/images/viz/total_sales_by_hour_of_the_day.webp" width="984" height="584" alt="" loading="lazy" /><b>Sales by hour</b><span>When the revenue comes in.</span></a>
+            <a href="../assets/images/viz/average_sale_value_by_hour_of_the_day.webp" target="_blank"><img src="../assets/images/viz/average_sale_value_by_hour_of_the_day.webp" width="784" height="484" alt="" loading="lazy" /><b>Average sale by hour</b><span>Value instead of volume.</span></a>
+          </div>
+        </div>
+        <div class="group">
+          <h3>How often they order</h3>
+          <div class="shots">
+            <a href="../assets/images/viz/order_frequency_by_age_group.webp" target="_blank"><img src="../assets/images/viz/order_frequency_by_age_group.webp" width="1189" height="590" alt="" loading="lazy" /><b>By age</b><span>Order frequency.</span></a>
+            <a href="../assets/images/viz/order_frequency_by_gender.webp" target="_blank"><img src="../assets/images/viz/order_frequency_by_gender.webp" width="1184" height="584" alt="" loading="lazy" /><b>By gender</b><span>Order frequency.</span></a>
+            <a href="../assets/images/viz/order_frequency_by_income_bracket.webp" target="_blank"><img src="../assets/images/viz/order_frequency_by_income_bracket.webp" width="1184" height="584" alt="" loading="lazy" /><b>By income</b><span>Order frequency.</span></a>
+            <a href="../assets/images/viz/oreder_frequency_by_loyalty_status.webp" target="_blank"><img src="../assets/images/viz/oreder_frequency_by_loyalty_status.webp" width="989" height="590" alt="" loading="lazy" /><b>By loyalty</b><span>Order frequency.</span></a>
+          </div>
+        </div>
+        <div class="group">
+          <h3>Regions and customer profiles</h3>
+          <div class="shots">
+            <a href="../assets/images/viz/spending_habits_based_on_region.webp" target="_blank"><img src="../assets/images/viz/spending_habits_based_on_region.webp" width="892" height="858" alt="" loading="lazy" /><b>Spending by region</b><span>Do habits change by place?</span></a>
+            <a href="../assets/images/viz/how_often_do_users_order_in_each_region.webp" target="_blank"><img src="../assets/images/viz/how_often_do_users_order_in_each_region.webp" width="790" height="590" alt="" loading="lazy" /><b>Frequency by region</b><span>How demand is spread.</span></a>
+            <a href="../assets/images/viz/pair_plot_for_customer_profile_clustering.webp" target="_blank"><img src="../assets/images/viz/pair_plot_for_customer_profile_clustering.webp" width="1556" height="1535" alt="" loading="lazy" /><b>Customer profiles</b><span>How well the groups separate.</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section id="limits">
-    <div class="container"><h2>Good to know</h2><p class="note">This project prepares the data. It does not include a churn model yet.</p></div>
-  </section>
+    <section class="row" id="tools">
+      <div class="left"><h2>Tools</h2><p class="key">Python notebooks, with an Excel file at the end.</p></div>
+      <div class="b">
+<dl><div><dt>Cleaning</dt><dd>pandas, numpy</dd></div><div><dt>Charts</dt><dd>matplotlib, seaborn</dd></div><div><dt>Workflow</dt><dd>Jupyter Notebooks</dd></div><div><dt>Quality</dt><dd>Privacy handling, consistency checks, validation rules</dd></div><div><dt>Delivery</dt><dd>Excel file, notebooks and charts</dd></div></dl>
+      </div>
+    </section>
 
-  <section id="charts" class="charts">
-    <div class="container">
-      <h2>More charts</h2>
-      <details>
-        <summary>When people order<span>5 charts</span></summary>
-        <div class="shots">
-          <a href="../assets/images/viz/total_orders_by_day_of_week.webp" target="_blank"><img src="../assets/images/viz/total_orders_by_day_of_week.webp" width="989" height="590" alt="Orders by day" loading="lazy" />Orders by day</a>
-          <a href="../assets/images/viz/orders_by_hour_of_the_day_and_day_of_the_week.webp" target="_blank"><img src="../assets/images/viz/orders_by_hour_of_the_day_and_day_of_the_week.webp" width="1296" height="584" alt="Orders by day and hour" loading="lazy" />Orders by day and hour</a>
-          <a href="../assets/images/viz/total_orders_by_hour_of_the_day.webp" target="_blank"><img src="../assets/images/viz/total_orders_by_hour_of_the_day.webp" width="989" height="590" alt="Orders by hour" loading="lazy" />Orders by hour</a>
-          <a href="../assets/images/viz/distribution_of_user_order_frequency.webp" target="_blank"><img src="../assets/images/viz/distribution_of_user_order_frequency.webp" width="989" height="590" alt="How many orders each customer makes" loading="lazy" />How many orders each customer makes</a>
-          <a href="../assets/images/viz/top_departments_by_number_of_orders.webp" target="_blank"><img src="../assets/images/viz/top_departments_by_number_of_orders.webp" width="1102" height="721" alt="All departments" loading="lazy" />All departments</a>
-        </div>
-      </details>
-      <details>
-        <summary>What they spend<span>6 charts</span></summary>
-        <div class="shots">
-          <a href="../assets/images/viz/total_amount_spent_by_income_bracket.webp" target="_blank"><img src="../assets/images/viz/total_amount_spent_by_income_bracket.webp" width="984" height="584" alt="By income" loading="lazy" />By income</a>
-          <a href="../assets/images/viz/total_amount_spent_by_family_status.webp" target="_blank"><img src="../assets/images/viz/total_amount_spent_by_family_status.webp" width="989" height="590" alt="By family status" loading="lazy" />By family status</a>
-          <a href="../assets/images/viz/total_amount_spent_by_gender_category.webp" target="_blank"><img src="../assets/images/viz/total_amount_spent_by_gender_category.webp" width="984" height="584" alt="By gender" loading="lazy" />By gender</a>
-          <a href="../assets/images/viz/total_sales_by_hour_of_the_day.webp" target="_blank"><img src="../assets/images/viz/total_sales_by_hour_of_the_day.webp" width="984" height="584" alt="Sales by hour" loading="lazy" />Sales by hour</a>
-          <a href="../assets/images/viz/average_sale_value_by_hour_of_the_day.webp" target="_blank"><img src="../assets/images/viz/average_sale_value_by_hour_of_the_day.webp" width="784" height="484" alt="Average order value by hour" loading="lazy" />Average order value by hour</a>
-          <a href="../assets/images/viz/spending_habits_based_on_region.webp" target="_blank"><img src="../assets/images/viz/spending_habits_based_on_region.webp" width="892" height="858" alt="By region" loading="lazy" />By region</a>
-        </div>
-      </details>
-      <details>
-        <summary>How often they order<span>5 charts</span></summary>
-        <div class="shots">
-          <a href="../assets/images/viz/oreder_frequency_by_loyalty_status.webp" target="_blank"><img src="../assets/images/viz/oreder_frequency_by_loyalty_status.webp" width="989" height="590" alt="By loyalty" loading="lazy" />By loyalty</a>
-          <a href="../assets/images/viz/order_frequency_by_gender.webp" target="_blank"><img src="../assets/images/viz/order_frequency_by_gender.webp" width="1184" height="584" alt="By gender" loading="lazy" />By gender</a>
-          <a href="../assets/images/viz/order_frequency_by_income_bracket.webp" target="_blank"><img src="../assets/images/viz/order_frequency_by_income_bracket.webp" width="1184" height="584" alt="By income" loading="lazy" />By income</a>
-          <a href="../assets/images/viz/how_often_do_users_order_in_each_region.webp" target="_blank"><img src="../assets/images/viz/how_often_do_users_order_in_each_region.webp" width="790" height="590" alt="By region" loading="lazy" />By region</a>
-          <a href="../assets/images/viz/pair_plot_for_customer_profile_clustering.webp" target="_blank"><img src="../assets/images/viz/pair_plot_for_customer_profile_clustering.webp" width="1556" height="1535" alt="Customer profiles compared" loading="lazy" />Customer profiles compared</a>
-        </div>
-      </details>
-    </div>
-  </section>
+    <section class="row" id="takeaways">
+      <div class="left"><h2>Takeaways</h2><p class="key">The next person can start modeling right away.</p></div>
+      <div class="b">
+<p>The dataset can be used for customer segments and churn modeling, and every preprocessing decision is written down.</p>
+      </div>
+    </section>
+  </div>
 
   <div class="container next">
-    <div>
-      <p>Next project</p>
-      <a href="movie-rentals-sql-analysis.html">Movie Rentals SQL Analysis →</a>
-    </div>
-    <a class="btn" href="mailto:jfliorko@gmail.com" data-contact="email-project">Email me about this</a>
+    <p>Next project</p>
+    <a href="movie-rentals-sql-analysis.html">Movie Rentals SQL Analysis →</a>
   </div>
+
+  <section id="call">
+    <canvas id="callStars" aria-hidden="true"></canvas>
+    <div class="container">
+      <h2>Call me</h2>
+      <p>Hiring for a data role, or curious how this project was made? Send me a few times that work and I'll call you.</p>
+      <a class="btn btn-primary" href="mailto:jfliorko@gmail.com?subject=Let%27s%20talk" data-contact="call">Set up a call</a>
+      <a class="call-email" href="mailto:jfliorko@gmail.com" data-contact="email-project">jfliorko@gmail.com</a>
+    </div>
+  </section>
 
 </main>
 
@@ -182,6 +208,7 @@
 
 <script src="../data/projects.js"></script>
 <script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/slides.js"></script>
 <script src="../assets/js/project.js"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
    PROJECTS  one entry per project. The poster picture is assets/images/posters/<slug>.webp
              and "poster" describes it for people who can't see it. "filters" decides which skill chips match it.
    VIDEOS    your recordings, by project slug. "intro" sits at the top of the project page and
-             "how" in the How I did it section. Use a YouTube link, or a file such as assets/videos/flu.mp4.
-             Empty ones show an outline on the test site and nothing on the real one.
+             "how" in the Approach row. Use a YouTube link, or a file such as assets/videos/flu.mp4.
+             Until "intro" has one, a slideshow made from the page takes its place.
    ROLES     one entry per link you send out, e.g. ?role=data-analyst
              "filters" are the chips switched on, "order" puts the best projects first. */
 

@@ -2,19 +2,26 @@
 (function () {
   const slug = location.pathname.split("/").pop().replace(".html", "");
   const videos = window.VIDEOS?.[slug] || {};
-  // Outlines for videos that aren't recorded yet only show on the test site
-  const testing = /\/new\//.test(location.pathname) || /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+  const text = (el) => el?.textContent.trim();
+
+  // Until the intro video exists, a slideshow made from the page itself takes its place
+  function outline() {
+    const project = window.PROJECTS?.find((p) => p.slug === slug);
+    return [
+      { title: project?.question || text(document.querySelector("h1")) },
+      { title: "The data", text: text(document.querySelector("#data .key")) },
+      ...[...document.querySelectorAll(".finding")].map((f) => ({ title: text(f.querySelector("h3")), figure: f.querySelector("figure") })),
+      { title: "How I did it", list: [...document.querySelectorAll(".steps b")].map(text) },
+      { title: "The answer", text: text(document.querySelector(".answer")) },
+    ];
+  }
 
   document.querySelectorAll("[data-video]").forEach((box) => {
     const link = videos[box.dataset.video], title = box.dataset.title;
     if (!link) {
-      if (!testing) return box.remove();
-      const slot = document.createElement("div"), name = document.createElement("b"), hint = document.createElement("span");
-      slot.className = "slot";
-      name.textContent = `Your video: ${title}`;
-      hint.textContent = box.dataset.hint;
-      slot.append(name, hint);
-      return box.replaceChildren(slot);
+      if (box.dataset.video === "intro") window.makeSlides(box, outline());
+      else box.remove();
+      return;
     }
     const id = link.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/)?.[1];
     const el = document.createElement(id ? "iframe" : "video");
@@ -36,4 +43,14 @@
     caption.textContent = title;
     box.replaceChildren(el, caption);
   });
+
+  // The stars are heavy, so they load only when the bottom of the page is near
+  const call = document.getElementById("call");
+  if (call) new IntersectionObserver((entries, watcher) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    watcher.disconnect();
+    const script = document.createElement("script");
+    script.src = "../assets/js/call-stars.js";
+    document.body.append(script);
+  }, { rootMargin: "1200px" }).observe(call);
 })();

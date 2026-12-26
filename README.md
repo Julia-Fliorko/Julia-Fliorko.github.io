@@ -28,15 +28,16 @@ Add `&for=company-name` to see in Analytics that a visit came from that link, fo
 ```
 npm install --no-save three@0.188.0 esbuild
 npx esbuild src/hero.js --bundle --minify --format=iife --target=es2022 --outfile=assets/js/hero.js
+npx esbuild src/call-stars.js --bundle --minify --format=iife --target=es2022 --outfile=assets/js/call-stars.js
 ```
 
 ## Adding your videos
 
-Each project page has two places: `intro` at the top and `how` in "How I did it". Open `data/projects.js`,
+Each project page has two places: `intro` at the top and `how` in the Approach row. Open `data/projects.js`,
 find `VIDEOS` at the bottom and paste a YouTube link (unlisted is fine) between the quotes, or put a file
 in `assets/videos/` and write its path, such as `assets/videos/flu.mp4`. GitHub refuses files over 100 MB.
 
-Empty places show an outline on the test site (`/new/`) and nothing on the real one.
+Until `intro` has a video, a slideshow made from the page itself takes its place. An empty `how` shows nothing.
 
 ## Visitor statistics (Google Analytics)
 

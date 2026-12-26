@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
   <link rel="stylesheet" href="../assets/css/project.css" />
+  <link rel="stylesheet" href="../assets/css/slides.css" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYCBC5MYN1"></script>
   <script>
@@ -40,31 +41,44 @@
         <div>
         <h1>Influenza Staffing Forecast</h1>
         <p class="answer">Hospitals should add flu staff from December to March. That window covers 90% of yearly state peaks. January alone covers 43%.</p>
-        <div class="links">
+          <div class="links">
           <a class="btn btn-primary" href="https://public.tableau.com/views/2_2_93/Story" target="_blank" rel="noreferrer">Tableau story</a>
+          </div>
         </div>
-        </div>
-        <figure class="video" data-video="intro" data-title="What this project does" data-hint="About 60 seconds. Say the question, the answer, and why it matters."></figure>
+        <figure class="video" data-video="intro" data-title="What this project does"></figure>
       </div>
     </div>
   </section>
 
-  <section id="facts">
-    <div class="container">
-      <dl class="quick">
-        <div><dt>Question</dt><dd>When and where will hospitals need more staff for flu?</dd></div>
-        <div><dt>Data</dt><dd>66,096 CDC records of flu deaths, 2009 to 2017</dd></div>
-        <div><dt>Tools</dt><dd>Excel, Tableau</dd></div>
-      </dl>
-    </div>
-  </section>
+  <div class="container rows">
+    <section class="row" id="problem">
+      <div class="left"><h2>Problem</h2><p class="key">Hospitals plan for one &quot;flu season&quot;, but flu doesn&#x27;t follow one calendar.</p></div>
+      <div class="b">
+<p>The burden changes by state, by month and by how vulnerable people are. When everyone plans for the same season, staff arrive too late where the peak is early, and too many are sent where it is mild.</p><p>This project turns death records into numbers that planners can use: when the peak comes, how it differs by place and who needs help first.</p><h3>Questions I set out to answer</h3><ul><li>When do flu deaths peak, and is the timing the same every year?</li><li>Which states have stable peaks, and which are unpredictable?</li><li>Which groups face the highest burden, and how should that affect staffing?</li><li>How can limited staff be shared across places and months?</li></ul>
+      </div>
+    </section>
 
-  <section id="findings">
-    <div class="container">
-      <h2>What I found</h2>
-      <article class="finding">
-        <div><h3>January is the worst month</h3><p>Over nine years it had more than twice as many deaths as August.</p></div>
-        <figure><figcaption>U.S. flu deaths by month, 2009 to 2017</figcaption><div class="cols">
+    <section class="row" id="data">
+      <div class="left"><h2>Data</h2><p class="key">66,096 CDC records of flu deaths, from 2009 to 2017.</p></div>
+      <div class="b">
+<dl><div><dt>What it holds</dt><dd>Flu deaths and population by state, month and year, with age groups.</dd></div><div><dt>How it&#x27;s set up</dt><dd>Standardized state and time fields in reusable Excel tables that feed straight into Tableau.</dd></div><div><dt>What is missing</dt><dd>The CDC hides small counts to protect privacy. About 82% of the rows are hidden and counted as zero, so the real totals are higher.</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="row" id="approach">
+      <div class="left"><h2>Approach</h2><p class="key">Clean the records, find each state&#x27;s peak, rank the need, then share it.</p></div>
+      <div class="b">
+<figure class="video" data-video="how" data-title="How I built it"></figure>
+<ol class="steps"><li><b>Clean</b><span>Standardized states, months and years in Excel, and checked the totals.</span></li><li><b>Find the peaks</b><span>Found the worst month for each state and year, then the most common one and how stable it is.</span></li><li><b>Rank the need</b><span>Sorted states into low, medium and high need, so sharing limited staff is consistent and easy to defend.</span></li><li><b>Share</b><span>Built Tableau views of peak timing, trends and priorities, made for quick decisions.</span></li></ol>
+      </div>
+    </section>
+
+    <section class="row" id="results">
+      <div class="left"><h2>Results</h2><p class="key">Staff up from December to March, and put older populations first.</p></div>
+      <div class="b">
+        <article class="finding">
+          <h3>January is the worst month</h3><p>Over nine years it had more than twice as many deaths as August.</p>
+          <figure><figcaption>U.S. flu deaths by month, 2009 to 2017</figcaption><div class="cols">
           <span class="hot"><b>55,802</b><i style="--n:1.000"></i>J</span>
           <span><i style="--n:0.784"></i>F</span>
           <span><i style="--n:0.798"></i>M</span>
@@ -78,59 +92,66 @@
           <span><i style="--n:0.553"></i>N</span>
           <span><i style="--n:0.751"></i>D</span>
         </div></figure>
-      </article>
-      <article class="finding">
-        <div><h3>But the peak moves from year to year</h3><p>In a single state and year, January is the peak less than half the time. A fixed date would miss the rest.</p></div>
-        <figure><figcaption>Share of yearly state peaks</figcaption><div class="bars">
+        </article>
+        <article class="finding">
+          <h3>But the peak moves from year to year</h3><p>In a single state and year, January is the peak less than half the time. A fixed date would miss the rest.</p>
+          <figure><figcaption>Share of yearly state peaks</figcaption><div class="bars">
           <div class="bar hot"><span>January</span><span class="track"><i style="--n:1.000"></i>43%</span></div>
           <div class="bar hot"><span>March</span><span class="track"><i style="--n:0.488"></i>21%</span></div>
           <div class="bar hot"><span>December</span><span class="track"><i style="--n:0.349"></i>15%</span></div>
           <div class="bar hot"><span>February</span><span class="track"><i style="--n:0.233"></i>10%</span></div>
           <div class="bar"><span>Other months</span><span class="track"><i style="--n:0.233"></i>10%</span></div>
         </div></figure>
-      </article>
-      <article class="finding">
-        <div><h3>Half of the deaths are people 85 or older</h3><p>States with older populations should be first in line for extra staff.</p></div>
-        <figure><figcaption>Flu deaths by age</figcaption><div class="bars">
+        </article>
+        <article class="finding">
+          <h3>Half of the deaths are people 85 or older</h3><p>States with older populations should be first in line for extra staff.</p>
+          <figure><figcaption>Flu deaths by age</figcaption><div class="bars">
           <div class="bar hot"><span>85 and over</span><span class="track"><i style="--n:0.510"></i>51%</span></div>
           <div class="bar"><span>Everyone else</span><span class="track"><i style="--n:0.490"></i>49%</span></div>
         </div></figure>
-      </article>
-    </div>
-  </section>
+        </article>
+        <ul><li><strong>States differ.</strong> One national timeline hides regional differences and leads to staff in the wrong place.</li><li><strong>Some states are predictable.</strong> Stable patterns can be scheduled. Volatile ones need a backup plan.</li><li><strong>Timing isn&#x27;t enough.</strong> Staffing should also follow how heavy the burden is and who is most vulnerable.</li></ul>
+      </div>
+    </section>
 
-  <section id="how">
-    <div class="container">
-      <h2>How I did it</h2>
-      <figure class="video" data-video="how" data-title="How I built it" data-hint="2 to 3 minutes. Share your screen and walk through the work."></figure>
-      <ol class="steps">
-        <li><b>Clean</b><span>Standardized states, months and years in Excel and checked the totals.</span></li>
-        <li><b>Find the peaks</b><span>Used pivot tables to find the worst month for each state and year.</span></li>
-        <li><b>Rank</b><span>Sorted states into low, medium and high need.</span></li>
-        <li><b>Share</b><span>Built a Tableau story that planners can click through.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="limits">
-    <div class="container"><h2>Good to know</h2><p class="note">The CDC hides small counts to protect privacy. About 82% of the rows are hidden and counted as zero, so the real totals are higher.</p></div>
-  </section>
-
-  <section id="dashboard">
-    <div class="container">
-      <h2>Explore it yourself</h2>
+    <section class="row" id="dashboard">
+      <div class="left"><h2>Dashboard</h2><p class="key">A Tableau story that planners can click through.</p></div>
+      <div class="b">
+<ul><li><strong>Peak month by state:</strong> a map of each state&#x27;s most common peak.</li><li><strong>Deaths over time:</strong> monthly and yearly patterns.</li><li><strong>Priority tiers:</strong> low, medium and high need.</li><li><strong>Who is affected:</strong> the groups that carry most of the risk.</li></ul>
+        <p><a class="btn" href="https://public.tableau.com/views/2_2_93/Story" target="_blank" rel="noreferrer">Open in Tableau</a></p>
+      </div>
       <iframe class="dash" src="https://public.tableau.com/views/2_2_93/Story?:showVizHome=no&amp;:embed=true" title="Influenza Staffing Forecast, interactive Tableau dashboard" loading="lazy" allowfullscreen></iframe>
-      <p class="note" style="margin-top:16px"><a class="btn" href="https://public.tableau.com/views/2_2_93/Story" target="_blank" rel="noreferrer">Open in Tableau</a></p>
-    </div>
-  </section>
+    </section>
+
+    <section class="row" id="tools">
+      <div class="left"><h2>Tools</h2><p class="key">Excel for the analysis, Tableau for the story.</p></div>
+      <div class="b">
+<dl><div><dt>Excel</dt><dd>Cleaning, pivot tables, calculated fields, ranking logic</dd></div><div><dt>Tableau</dt><dd>Interactive story</dd></div><div><dt>Methods</dt><dd>Seasonality, finding peak months, priority tiers</dd></div><div><dt>Made for</dt><dd>Staffing planners, operations, and policy and resource teams</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="row" id="takeaways">
+      <div class="left"><h2>Takeaways</h2><p class="key">Past deaths become a staffing plan.</p></div>
+      <div class="b">
+<p>Instead of a historical report, planners get timing, variation and priorities, so they can place staff earlier, use them better and explain why.</p>
+      </div>
+    </section>
+  </div>
 
   <div class="container next">
-    <div>
-      <p>Next project</p>
-      <a href="game-sales-analysis.html">Game Sales Analysis →</a>
-    </div>
-    <a class="btn" href="mailto:jfliorko@gmail.com" data-contact="email-project">Email me about this</a>
+    <p>Next project</p>
+    <a href="game-sales-analysis.html">Game Sales Analysis →</a>
   </div>
+
+  <section id="call">
+    <canvas id="callStars" aria-hidden="true"></canvas>
+    <div class="container">
+      <h2>Call me</h2>
+      <p>Hiring for a data role, or curious how this project was made? Send me a few times that work and I'll call you.</p>
+      <a class="btn btn-primary" href="mailto:jfliorko@gmail.com?subject=Let%27s%20talk" data-contact="call">Set up a call</a>
+      <a class="call-email" href="mailto:jfliorko@gmail.com" data-contact="email-project">jfliorko@gmail.com</a>
+    </div>
+  </section>
 
 </main>
 
@@ -143,6 +164,7 @@
 
 <script src="../data/projects.js"></script>
 <script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/slides.js"></script>
 <script src="../assets/js/project.js"></script>
 </body>
 </html>

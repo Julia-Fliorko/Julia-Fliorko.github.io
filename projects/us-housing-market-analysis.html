@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
   <link rel="stylesheet" href="../assets/css/project.css" />
+  <link rel="stylesheet" href="../assets/css/slides.css" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYCBC5MYN1"></script>
   <script>
@@ -40,87 +41,110 @@
         <div>
         <h1>U.S. Housing Market Analysis</h1>
         <p class="answer">House size explains about 40% of the differences in home prices. The rest comes down to where the house is and what else it offers.</p>
-        <div class="links">
+          <div class="links">
           <a class="btn btn-primary" href="https://public.tableau.com/app/profile/yuliia.fliorko/viz/Story_17629093650820/WhatMakesHousePrice" target="_blank" rel="noreferrer">Tableau story</a>
           <a class="btn" href="https://github.com/Julia-Fliorko/US-Housing-Market-Prediction" target="_blank" rel="noreferrer">Code on GitHub</a>
+          </div>
         </div>
-        </div>
-        <figure class="video" data-video="intro" data-title="What this project does" data-hint="About 60 seconds. Say the question, the answer, and why it matters."></figure>
+        <figure class="video" data-video="intro" data-title="What this project does"></figure>
       </div>
     </div>
   </section>
 
-  <section id="facts">
-    <div class="container">
-      <dl class="quick">
-        <div><dt>Question</dt><dd>What drives home prices across the U.S.?</dd></div>
-        <div><dt>Data</dt><dd>2.2 million listings from 2023, plus population data from the BEA</dd></div>
-        <div><dt>Tools</dt><dd>Python, pandas, scikit-learn, Tableau</dd></div>
-      </dl>
-    </div>
-  </section>
+  <div class="container rows">
+    <section class="row" id="problem">
+      <div class="left"><h2>Problem</h2><p class="key">Home prices differ hugely by region, and it&#x27;s hard to see why.</p></div>
+      <div class="b">
+<p>The affordability gap raises real questions for buyers, investors and policy makers. I connected the features of a home with where it is and how the population is changing, to explain why markets behave so differently.</p><h3>Questions I set out to answer</h3><ul><li>How do home size, bedrooms and bathrooms influence price?</li><li>Which regions and states are most and least affordable?</li><li>Does population growth in Texas line up with long-term price increases?</li><li>Can the market be split into affordability tiers?</li><li>How much of the price variation can be explained statistically?</li></ul>
+      </div>
+    </section>
 
-  <section id="findings">
-    <div class="container">
-      <h2>What I found</h2>
-      <article class="finding">
-        <div><h3>Size is the strongest single driver</h3><p>Of all the numbers in a listing, square footage tells you the most about price. The link is strongest in the South and Midwest.</p></div>
-        <figure><figcaption>What explains price differences</figcaption><div class="bars">
+    <section class="row" id="data">
+      <div class="left"><h2>Data</h2><p class="key">2.2 million listings from 2023, joined with population data going back to 1969.</p></div>
+      <div class="b">
+<dl><div><dt>Listings</dt><dd>U.S. real estate listings, a 2023 snapshot with 2.2M+ records: price, size, bedrooms, bathrooms and lot size.</dd></div><div><dt>Population</dt><dd>BEA API, U.S. and Texas, 1969 to 2023. It lets the analysis go from &quot;prices are high here&quot; to &quot;prices are high here because&quot;.</dd></div><div><dt>What was wrong</dt><dd>Missing values in key fields, impossible bed and bath counts, massive lots, and uneven detail by city and state.</dd></div><div><dt>How I fixed it</dt><dd>Corrected data types, set limits for a livable home, filtered outliers by interquartile range, required a minimum number of listings per city, kept U.S. listings only, and grouped states into regions.</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="row" id="approach">
+      <div class="left"><h2>Approach</h2><p class="key">Clean the data, find what moves with price, model it, then look closely at Texas.</p></div>
+      <div class="b">
+<figure class="video" data-video="how" data-title="How I built it"></figure>
+<ol class="steps"><li><b>Clean</b><span>Checked types, missing values, duplicates and impossible values across all listings.</span></li><li><b>Explore</b><span>Measured correlations and compared patterns by region and state. Home size was consistently the most informative number.</span></li><li><b>Model</b><span>Linear regression of log price on house size (R² ≈ 0.40), and K-means clustering on standardized price and size, with three clusters chosen by the elbow method.</span></li><li><b>Look at Texas</b><span>Paired Texas housing numbers with BEA population trends to show how growth and prices moved together.</span></li></ol>
+      </div>
+    </section>
+
+    <section class="row" id="results">
+      <div class="left"><h2>Results</h2><p class="key">Size matters most, region changes the rules, and homes fall into three price tiers.</p></div>
+      <div class="b">
+        <article class="finding">
+          <h3>Size is the strongest single driver</h3><p>Of all the numbers in a listing, square footage tells you the most about price. The link is strongest in the South and Midwest.</p>
+          <figure><figcaption>What explains price differences</figcaption><div class="bars">
           <div class="bar hot"><span>House size</span><span class="track"><i style="--n:0.348"></i>About 40%</span></div>
           <div class="bar"><span>Everything else</span><span class="track"><i style="--n:0.522"></i>60%</span></div>
         </div></figure>
-      </article>
-      <article class="finding">
-        <div><h3>The market splits into three price tiers</h3><p>A clustering model grouped homes by price and size. The groups separate by price far more than by size.</p></div>
-        <figure><figcaption>Homes by size and price, colored by tier</figcaption><img src="../assets/images/viz/clustering-tiers.webp" width="691" height="545" alt="Scatter plot of house size and price with three horizontal bands: a low, a middle and a high price tier." loading="lazy" /></figure>
-      </article>
-      <article class="finding">
-        <div><h3>In Texas, more people went with higher prices</h3><p>Population has climbed for decades, and home prices rose over the long run too.</p></div>
-        <figure><figcaption>Texas population</figcaption><img src="../assets/images/viz/texas-population.webp" width="846" height="468" alt="Line chart of Texas population rising from about 6 million to about 31 million." loading="lazy" /></figure>
-      </article>
-    </div>
-  </section>
+        </article>
+        <article class="finding">
+          <h3>The market splits into three price tiers</h3><p>A clustering model grouped homes by price and size. The groups separate by price far more than by size.</p>
+          <figure><figcaption>Homes by size and price, colored by tier</figcaption><img src="../assets/images/viz/clustering-tiers.webp" width="691" height="545" alt="Scatter plot of house size and price with three horizontal bands: a low, a middle and a high price tier." loading="lazy" /></figure>
+        </article>
+        <article class="finding">
+          <h3>In Texas, more people went with higher prices</h3><p>Population has climbed for decades, and home prices rose over the long run too.</p>
+          <figure><figcaption>Texas population</figcaption><img src="../assets/images/viz/texas-population.webp" width="846" height="468" alt="Line chart of Texas population rising from about 6 million to about 31 million." loading="lazy" /></figure>
+        </article>
+        <ul><li><strong>Size is the strongest predictor,</strong> with a correlation of about 0.41 nationally.</li><li><strong>Regression supports it,</strong> with R² ≈ 0.40 on log price.</li><li><strong>Three tiers:</strong> budget under $300K, mid-range $300K to $600K, premium over $700K.</li><li><strong>In Texas,</strong> size and bathrooms matter even more than in the rest of the country.</li></ul>
+      </div>
+    </section>
 
-  <section id="how">
-    <div class="container">
-      <h2>How I did it</h2>
-      <figure class="video" data-video="how" data-title="How I built it" data-hint="2 to 3 minutes. Share your screen and walk through the work."></figure>
-      <ol class="steps">
-        <li><b>Clean</b><span>Fixed types, removed impossible homes and extreme outliers, and dropped cities with too few listings.</span></li>
-        <li><b>Add context</b><span>Joined population data from the BEA API and grouped states into regions.</span></li>
-        <li><b>Model</b><span>Used regression to measure size against price, and clustering to find the tiers.</span></li>
-        <li><b>Tell the story</b><span>Built an interactive Tableau story for people who don&#x27;t read code.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="dashboard">
-    <div class="container">
-      <h2>Explore it yourself</h2>
-      <p class="note" style="margin-top:16px"><a class="btn" href="https://public.tableau.com/app/profile/yuliia.fliorko/viz/Story_17629093650820/WhatMakesHousePrice" target="_blank" rel="noreferrer">Open in Tableau</a></p>
-    </div>
-  </section>
-
-  <section id="charts" class="charts">
-    <div class="container">
-      <h2>More charts</h2>
-      <details>
-        <summary>Python charts<span>2 charts</span></summary>
-        <div class="shots">
-          <a href="../assets/images/viz/feature-correlation-heatmap.webp" target="_blank"><img src="../assets/images/viz/feature-correlation-heatmap.webp" width="1122" height="989" alt="What goes with price, state by state" loading="lazy" />What goes with price, state by state</a>
-          <a href="../assets/images/viz/regression-scatter.webp" target="_blank"><img src="../assets/images/viz/regression-scatter.webp" width="700" height="545" alt="Price against house size" loading="lazy" />Price against house size</a>
+    <section class="row" id="charts">
+      <div class="left"><h2>Charts</h2><p class="key">The proof from Python, behind the Tableau story.</p></div>
+      <div class="b">
+        <div class="group">
+          <div class="shots">
+            <a href="../assets/images/viz/feature-correlation-heatmap.webp" target="_blank"><img src="../assets/images/viz/feature-correlation-heatmap.webp" width="1122" height="989" alt="" loading="lazy" /><b>What goes with price</b><span>State by state, from the first look at the data.</span></a>
+            <a href="../assets/images/viz/regression-scatter.webp" target="_blank"><img src="../assets/images/viz/regression-scatter.webp" width="700" height="545" alt="" loading="lazy" /><b>Price against house size</b><span>Bigger homes cost more, on a log scale.</span></a>
+          </div>
         </div>
-      </details>
-    </div>
-  </section>
+      </div>
+    </section>
+
+    <section class="row" id="dashboard">
+      <div class="left"><h2>Dashboard</h2><p class="key">The Tableau story lets anyone explore the results.</p></div>
+      <div class="b">
+<p>It is made for people who don&#x27;t read code.</p>
+        <p><a class="btn" href="https://public.tableau.com/app/profile/yuliia.fliorko/viz/Story_17629093650820/WhatMakesHousePrice" target="_blank" rel="noreferrer">Open in Tableau</a></p>
+      </div>
+    </section>
+
+    <section class="row" id="tools">
+      <div class="left"><h2>Tools</h2><p class="key">Python for the proof, Tableau for the story.</p></div>
+      <div class="b">
+<dl><div><dt>Cleaning</dt><dd>pandas, numpy, os</dd></div><div><dt>Charts</dt><dd>matplotlib, seaborn, folium</dd></div><div><dt>Modeling</dt><dd>scikit-learn, statsmodels</dd></div><div><dt>Time series</dt><dd>statsmodels.tsa, ADF, ACF and PACF</dd></div><div><dt>API</dt><dd>beaapi, requests, json</dd></div><div><dt>Storytelling</dt><dd>Tableau Public</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="row" id="takeaways">
+      <div class="left"><h2>Takeaways</h2><p class="key">It explains why homes are expensive, not only where.</p></div>
+      <div class="b">
+<p>Size drives price, regions reshape the rules, and markets naturally split into tiers. That is what you need for pricing strategy, risk profiling or policy planning.</p>
+      </div>
+    </section>
+  </div>
 
   <div class="container next">
-    <div>
-      <p>Next project</p>
-      <a href="customer-churn-pipeline.html">Customer Churn Pipeline for Instacart →</a>
-    </div>
-    <a class="btn" href="mailto:jfliorko@gmail.com" data-contact="email-project">Email me about this</a>
+    <p>Next project</p>
+    <a href="customer-churn-pipeline.html">Customer Churn Pipeline for Instacart →</a>
   </div>
+
+  <section id="call">
+    <canvas id="callStars" aria-hidden="true"></canvas>
+    <div class="container">
+      <h2>Call me</h2>
+      <p>Hiring for a data role, or curious how this project was made? Send me a few times that work and I'll call you.</p>
+      <a class="btn btn-primary" href="mailto:jfliorko@gmail.com?subject=Let%27s%20talk" data-contact="call">Set up a call</a>
+      <a class="call-email" href="mailto:jfliorko@gmail.com" data-contact="email-project">jfliorko@gmail.com</a>
+    </div>
+  </section>
 
 </main>
 
@@ -133,6 +157,7 @@
 
 <script src="../data/projects.js"></script>
 <script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/slides.js"></script>
 <script src="../assets/js/project.js"></script>
 </body>
 </html>

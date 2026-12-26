@@ -1,0 +1,24 @@
+/* The slideshow made by assets/js/slides.js */
+.slides { container-type: inline-size; margin: 0; }
+.stage { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; background: #1b1b1d; overflow: hidden; cursor: pointer; }
+.s { position: absolute; inset: 0; padding: 5.5cqw 6cqw; display: flex; flex-direction: column; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.25s; }
+.s.on { opacity: 1; visibility: visible; }
+.s h3 { font-family: var(--display); font-size: clamp(17px, 4cqw, 36px); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 3cqw; }
+.s-big h3 { font-size: clamp(21px, 5.6cqw, 48px); }
+.s p, .s ol { font-size: clamp(14px, 3cqw, 24px); line-height: 1.45; color: var(--ink-2); margin: 0; }
+.s ol { padding-left: 1.4em; display: grid; gap: 0.5em; }
+.s ol li::marker { color: var(--c); font-weight: 700; }
+.s figure { margin: 0; min-height: 0; display: flex; flex-direction: column; }
+.s figcaption { font-size: clamp(12px, 2.4cqw, 17px); color: var(--muted); margin-bottom: 2cqw; }
+.s img { min-height: 0; max-height: 40cqw; width: auto; max-width: 100%; object-fit: contain; align-self: flex-start; background: #fff; border-radius: 6px; padding: 6px; }
+.s .bars { gap: min(10px, 1.5cqw); }
+.s .bar { font-size: clamp(12px, 2.6cqw, 18px); grid-template-columns: 26cqw 1fr; }
+.s .track i { height: min(5cqw, 28px); }
+.s .cols { height: max(32cqw, 150px); }
+.s .cols > span { font-size: clamp(10px, 2.2cqw, 15px); }
+.s .lines { max-height: 42cqw; }
+.stage-bar { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 15px; color: var(--muted); }
+.stage-count { flex: 1; font-variant-numeric: tabular-nums; }
+.stage-bar button { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+.stage-bar button:hover { border-color: var(--ink-2); }
+.stage-bar button:disabled { opacity: 0.35; cursor: default; }

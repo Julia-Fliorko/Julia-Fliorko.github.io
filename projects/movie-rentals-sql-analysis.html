@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
   <link rel="stylesheet" href="../assets/css/project.css" />
+  <link rel="stylesheet" href="../assets/css/slides.css" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYCBC5MYN1"></script>
   <script>
@@ -40,84 +41,108 @@
         <div>
         <h1>Movie Rentals SQL Analysis</h1>
         <p class="answer">Customers rent often, but about 95% of the movies sit on the shelf at any given time. There is room to trim the stock.</p>
-        <div class="links">
+          <div class="links">
           <a class="btn btn-primary" href="https://public.tableau.com/app/profile/yuliia.fliorko/viz/FilmRentalAnalysisRockbusterStealthLLC/FilmRentalRockbusterStealthLLCAnalysis" target="_blank" rel="noreferrer">Tableau dashboard</a>
           <a class="btn" href="https://drive.google.com/file/d/1Mrx-XPqI0vLiW7AvCpN9m0PGJWTU5Qs5/view?usp=sharing" target="_blank" rel="noreferrer">Report (PDF)</a>
           <a class="btn" href="https://docs.google.com/document/d/1NLvqYskLSph54Aznm_q2sA6EWKXf3O5Xy9nrm6njPXk/edit?usp=sharing" target="_blank" rel="noreferrer">Google Doc</a>
+          </div>
         </div>
-        </div>
-        <figure class="video" data-video="intro" data-title="What this project does" data-hint="About 60 seconds. Say the question, the answer, and why it matters."></figure>
+        <figure class="video" data-video="intro" data-title="What this project does"></figure>
       </div>
     </div>
   </section>
 
-  <section id="facts">
-    <div class="container">
-      <dl class="quick">
-        <div><dt>Question</dt><dd>Where does the revenue come from, and is stock working hard enough?</dd></div>
-        <div><dt>Data</dt><dd>A rental database with 599 customers and 16,044 rentals</dd></div>
-        <div><dt>Tools</dt><dd>PostgreSQL, Tableau, Excel</dd></div>
-      </dl>
-    </div>
-  </section>
+  <div class="container rows">
+    <section class="row" id="problem">
+      <div class="left"><h2>Problem</h2><p class="key">The business didn&#x27;t know what drives revenue or how well its stock is used.</p></div>
+      <div class="b">
+<p>The analysis looks at what customers rent, how much each market contributes and how the catalog performs. The goal is clear numbers for decisions about target markets, stock and customer strategy.</p><h3>Questions I set out to answer</h3><ul><li>Which countries and customer groups bring in the most revenue?</li><li>Which titles and categories are rented the most?</li><li>When do rentals peak, and how does that relate to spending?</li><li>Does the stock match demand, or do some titles sit unused?</li></ul>
+      </div>
+    </section>
 
-  <section id="findings">
-    <div class="container">
-      <h2>What I found</h2>
-      <article class="finding">
-        <div><h3>Only 5% of stock is rented out</h3><p>On average, 5 of every 100 movies are with a customer. The rest wait on the shelf.</p></div>
-        <figure><figcaption>Where the movies are, on average</figcaption><div class="bars">
+    <section class="row" id="data">
+      <div class="left"><h2>Data</h2><p class="key">A relational database that covers the whole rental business.</p></div>
+      <div class="b">
+<dl><div><dt>What it holds</dt><dd>Customers, rentals, payments, inventory, films, categories and store locations.</dd></div><div><dt>Size</dt><dd>599 customers and 16,044 rentals.</dd></div><div><dt>How it connects</dt><dd>Shared keys for customer, rental, inventory and film, plus time fields for trends.</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="row" id="approach">
+      <div class="left"><h2>Approach</h2><p class="key">Learn the database, query it, measure the stock, then report.</p></div>
+      <div class="b">
+<figure class="video" data-video="how" data-title="How I built it"></figure>
+<ol class="steps"><li><b>Learn the database</b><span>Reviewed the tables and relationships, checked how they join and found the fields needed for revenue and stock.</span></li><li><b>Query</b><span>Wrote SQL for customer counts, revenue, rental volume, and patterns by day, hour and weekday.</span></li><li><b>Measure stock</b><span>Compared rentals with what was available, to find busy titles and unused ones.</span></li><li><b>Report</b><span>Exported the results to Excel and Tableau and organized them in a dashboard.</span></li></ol>
+      </div>
+    </section>
+
+    <section class="row" id="results">
+      <div class="left"><h2>Results</h2><p class="key">Demand is steady and global, but most of the stock sits on the shelf.</p></div>
+      <div class="b">
+        <article class="finding">
+          <h3>Only 5% of stock is rented out</h3><p>On average, 5 of every 100 movies are with a customer. The rest wait on the shelf.</p>
+          <figure><figcaption>Where the movies are, on average</figcaption><div class="bars">
           <div class="bar hot"><span>Rented out</span><span class="track"><i style="--n:0.050"></i>5%</span></div>
           <div class="bar"><span>On the shelf</span><span class="track"><i style="--n:0.950"></i>95%</span></div>
         </div></figure>
-      </article>
-      <article class="finding">
-        <div><h3>India and China have the most customers</h3><p>The United States is third. The business has customers all over the world, not in one home market.</p></div>
-        <figure><figcaption>Customers by country</figcaption><div class="bars">
+        </article>
+        <article class="finding">
+          <h3>India and China have the most customers</h3><p>The United States is third. The business has customers all over the world, not in one home market.</p>
+          <figure><figcaption>Customers by country</figcaption><div class="bars">
           <div class="bar hot"><span>India</span><span class="track"><i style="--n:1.000"></i>60</span></div>
           <div class="bar hot"><span>China</span><span class="track"><i style="--n:0.883"></i>53</span></div>
           <div class="bar"><span>United States</span><span class="track"><i style="--n:0.600"></i>36</span></div>
           <div class="bar"><span>Japan</span><span class="track"><i style="--n:0.517"></i>31</span></div>
           <div class="bar"><span>Mexico</span><span class="track"><i style="--n:0.500"></i>30</span></div>
         </div></figure>
-      </article>
-      <article class="finding">
-        <div><h3>Each customer rents about 27 times</h3><p>599 customers made 16,044 rentals. Demand is steady, so the time on the shelf comes from the size of the stock.</p></div>
-        <figure><figcaption>Rentals and customers</figcaption><div class="bars">
+        </article>
+        <article class="finding">
+          <h3>Each customer rents about 27 times</h3><p>599 customers made 16,044 rentals. Demand is steady, so the time on the shelf comes from the size of the stock.</p>
+          <figure><figcaption>Rentals and customers</figcaption><div class="bars">
           <div class="bar hot"><span>Rentals</span><span class="track"><i style="--n:1.000"></i>16,044</span></div>
           <div class="bar"><span>Customers</span><span class="track"><i style="--n:0.037"></i>599</span></div>
         </div></figure>
-      </article>
-    </div>
-  </section>
+        </article>
+        <ul><li><strong>Markets:</strong> shows where customers and revenue are concentrated, by country.</li><li><strong>Demand:</strong> shows rental peaks by day and hour, for planning operations.</li><li><strong>Catalog:</strong> compares titles and categories to find what drives rentals.</li><li><strong>Stock:</strong> flags titles that are overused or underused.</li></ul>
+      </div>
+    </section>
 
-  <section id="how">
-    <div class="container">
-      <h2>How I did it</h2>
-      <figure class="video" data-video="how" data-title="How I built it" data-hint="2 to 3 minutes. Share your screen and walk through the work."></figure>
-      <ol class="steps">
-        <li><b>Learn the database</b><span>Mapped the tables and checked how they join.</span></li>
-        <li><b>Query</b><span>Wrote SQL with joins and CTEs for customers, revenue and rentals.</span></li>
-        <li><b>Measure stock</b><span>Compared what was rented with what was available.</span></li>
-        <li><b>Report</b><span>Built a Tableau dashboard and Excel tables from the results.</span></li>
-      </ol>
-    </div>
-  </section>
+    <section class="row" id="dashboard">
+      <div class="left"><h2>Dashboard</h2><p class="key">Everything comes together in one Tableau dashboard.</p></div>
+      <div class="b">
+<ul><li><strong>Revenue and customers by country:</strong> where customers and profit are concentrated.</li><li><strong>Rentals over time:</strong> daily and monthly demand.</li><li><strong>Inventory use:</strong> how demand matches the available stock.</li><li><strong>Rentals and spending by hour:</strong> the busiest and most valuable times.</li><li><strong>Rentals by weekday:</strong> the weekly rhythm, for staffing and promotions.</li></ul>
+        <p><a class="btn" href="https://public.tableau.com/app/profile/yuliia.fliorko/viz/FilmRentalAnalysisRockbusterStealthLLC/FilmRentalRockbusterStealthLLCAnalysis" target="_blank" rel="noreferrer">Open in Tableau</a></p>
+      </div>
+    </section>
 
-  <section id="dashboard">
-    <div class="container">
-      <h2>Explore it yourself</h2>
-      <p class="note" style="margin-top:16px"><a class="btn" href="https://public.tableau.com/app/profile/yuliia.fliorko/viz/FilmRentalAnalysisRockbusterStealthLLC/FilmRentalRockbusterStealthLLCAnalysis" target="_blank" rel="noreferrer">Open in Tableau</a></p>
-    </div>
-  </section>
+    <section class="row" id="tools">
+      <div class="left"><h2>Tools</h2><p class="key">SQL for the answers, Tableau to share them.</p></div>
+      <div class="b">
+<dl><div><dt>SQL</dt><dd>PostgreSQL, joins, CTEs, aggregations</dd></div><div><dt>Reporting</dt><dd>Excel extracts</dd></div><div><dt>Dashboard</dt><dd>Tableau Public</dd></div><div><dt>Workflow</dt><dd>SQL scripts with documented outputs</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="row" id="takeaways">
+      <div class="left"><h2>Takeaways</h2><p class="key">The queries can be used again.</p></div>
+      <div class="b">
+<p>The same SQL can feed regular reports, monitoring or a deeper look at customer groups.</p>
+      </div>
+    </section>
+  </div>
 
   <div class="container next">
-    <div>
-      <p>Next project</p>
-      <a href="influenza-staffing-forecast.html">Influenza Staffing Forecast →</a>
-    </div>
-    <a class="btn" href="mailto:jfliorko@gmail.com" data-contact="email-project">Email me about this</a>
+    <p>Next project</p>
+    <a href="influenza-staffing-forecast.html">Influenza Staffing Forecast →</a>
   </div>
+
+  <section id="call">
+    <canvas id="callStars" aria-hidden="true"></canvas>
+    <div class="container">
+      <h2>Call me</h2>
+      <p>Hiring for a data role, or curious how this project was made? Send me a few times that work and I'll call you.</p>
+      <a class="btn btn-primary" href="mailto:jfliorko@gmail.com?subject=Let%27s%20talk" data-contact="call">Set up a call</a>
+      <a class="call-email" href="mailto:jfliorko@gmail.com" data-contact="email-project">jfliorko@gmail.com</a>
+    </div>
+  </section>
 
 </main>
 
@@ -130,6 +155,7 @@
 
 <script src="../data/projects.js"></script>
 <script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/slides.js"></script>
 <script src="../assets/js/project.js"></script>
 </body>
 </html>
