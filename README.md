@@ -19,15 +19,24 @@ Add `&for=company-name` to see in Analytics that a visit came from that link, fo
 ## Where things are
 
 - `data/projects.js`: project cards, skill chips and role presets. Edit this to add a project.
+- `projects/`: one page per project, all with the same layout (`assets/css/project.css`).
 - `assets/images/posters/`: the poster on each card. They are drawn in `src/posters.html`.
 - `assets/js/charts.js`: the small glowing charts in the hero.
 - `assets/js/analytics.js`: visitor statistics.
-- `src/hero.js`: the 3D hero. After changing it, rebuild `assets/js/hero.js`:
+- `src/hero.js`: the 3D hero, and `src/stars.js`: the chrome stars in About. After changing either, rebuild `assets/js/hero.js`:
 
 ```
 npm install --no-save three@0.188.0 esbuild
 npx esbuild src/hero.js --bundle --minify --format=iife --target=es2022 --outfile=assets/js/hero.js
 ```
+
+## Adding your videos
+
+Each project page has two places: `intro` at the top and `how` in "How I did it". Open `data/projects.js`,
+find `VIDEOS` at the bottom and paste a YouTube link (unlisted is fine) between the quotes, or put a file
+in `assets/videos/` and write its path, such as `assets/videos/flu.mp4`. GitHub refuses files over 100 MB.
+
+Empty places show an outline on the test site (`/new/`) and nothing on the real one.
 
 ## Visitor statistics (Google Analytics)
 

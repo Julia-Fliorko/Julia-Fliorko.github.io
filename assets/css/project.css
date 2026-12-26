@@ -1,0 +1,95 @@
+/* Project pages: one readable column, no boxes inside boxes.
+   --c is the project's color, set on <body>. */
+.project section { padding: 72px 0 0; }
+.project main { padding-bottom: 96px; }
+.project h2 { font-size: clamp(26px, 2.8vw, 36px); margin-bottom: 36px; }
+
+/* Top: the answer on the left, the video on the right */
+.project .top { padding-top: 40px; }
+.back { font-size: 15px; color: var(--muted); }
+.back:hover { color: var(--ink); }
+.top-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; margin-top: 28px; }
+.top-grid:not(:has(.video)) { grid-template-columns: minmax(0, 46em); }
+.project h1 { font-size: clamp(32px, 3.5vw, 48px); line-height: 1.12; }
+.answer { font-size: 21px; line-height: 1.5; color: var(--ink); margin: 22px 0 28px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.links .btn-primary { background: var(--ink); color: #111113; }
+
+/* Videos */
+.video { margin: 0; }
+.video iframe, .video video, .slot { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #000; }
+.video figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.slot { border: 2px dashed #4a4a4f; background: #161618; display: flex; flex-direction: column; justify-content: center; padding: 8%; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.slot b { font-size: 20px; color: var(--ink); margin-bottom: 8px; }
+#how .video { max-width: 760px; margin-bottom: 44px; }
+
+/* Quick facts */
+.quick { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 26px; border-top: 1px solid var(--line-strong); }
+.quick dt { font-size: 15px; color: var(--muted); margin-bottom: 4px; }
+.quick dd { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); }
+
+/* Findings: a plain sentence, then the chart that shows it */
+.finding { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; padding: 44px 0; border-top: 1px solid var(--line); }
+.finding:last-child { padding-bottom: 0; }
+.finding h3 { font-family: var(--sans); font-size: 27px; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 12px; }
+.finding p { font-size: 18px; margin: 0; max-width: 32em; }
+.finding figure { margin: 0; }
+.finding figcaption { font-size: 15px; color: var(--muted); margin-bottom: 16px; }
+.finding img, .charts img { background: #fff; border-radius: 8px; padding: 10px; width: 100%; height: auto; }
+
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; font-size: 16px; line-height: 1.25; }
+.bar > span:first-child { color: var(--ink-2); }
+.track { display: flex; align-items: center; gap: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.track i { flex: none; height: 26px; width: calc((100% - 62px) * var(--n)); min-width: 2px; border-radius: 0 4px 4px 0; background: #55555b; }
+.bar.hot .track i { background: var(--c); }
+
+.cols { display: flex; align-items: flex-end; gap: 3px; height: 230px; padding-top: 26px; }
+.cols > span { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 14px; color: var(--muted); }
+.cols i { height: calc((100% - 50px) * var(--n)); border-radius: 4px 4px 0 0; background: #55555b; margin-bottom: 6px; }
+.cols .hot i { background: var(--c); }
+.cols b { font-weight: 600; color: var(--ink); margin-bottom: 4px; white-space: nowrap; display: flex; justify-content: center; }
+.lines { width: 100%; height: auto; display: block; font: 500 15px var(--sans); }
+
+/* How: numbered steps */
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 260px) minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+.steps li::before { content: counter(s); color: var(--c); font-weight: 700; }
+.steps b { color: var(--ink); font-weight: 600; }
+
+.note { font-size: 18px; max-width: 40em; }
+.project #limits h2 { margin-bottom: 16px; }
+
+/* Tableau and the full set of charts */
+.dash { display: block; width: 100%; height: min(78vw, 820px); border: 0; border-radius: 10px; background: #fff; }
+.charts details { border-top: 1px solid var(--line); }
+.charts details:last-child { border-bottom: 1px solid var(--line); }
+.charts summary { cursor: pointer; padding: 18px 0; font-size: 18px; font-weight: 600; }
+.charts summary span { color: var(--muted); font-weight: 400; margin-left: 8px; }
+.charts .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; padding: 8px 0 36px; align-items: start; }
+.charts .shots a { display: block; font-size: 16px; color: var(--ink-2); }
+.charts .shots img { margin-bottom: 10px; }
+
+.next { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 88px; padding-top: 32px; border-top: 1px solid var(--line-strong); }
+.next p { margin: 0; color: var(--muted); font-size: 15px; }
+.next a:not(.btn) { font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2.2vw, 27px); }
+.next a:not(.btn):hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+@media (max-width: 860px) {
+  .project section { padding-top: 56px; }
+  .project .top { padding-top: 28px; }
+  .top-grid, .finding { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .finding { padding: 34px 0; }
+  .finding h3 { font-size: 23px; }
+  .answer { font-size: 19px; }
+  .quick { grid-template-columns: 1fr; gap: 18px; }
+  .steps li { grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; }
+  .steps li span { grid-column: 2; }
+  .bar { grid-template-columns: 112px 1fr; font-size: 15px; }
+  .cols { gap: 2px; }
+  .cols > span { font-size: 12px; }
+  .charts .shots { grid-template-columns: 1fr; }
+  .slot { font-size: 14px; padding: 6%; }
+  .slot b { font-size: 17px; margin-bottom: 4px; }
+  .dash { display: none; }
+}

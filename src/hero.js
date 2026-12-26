@@ -1,12 +1,13 @@
 /* Hero: gradient descent on a 3D loss surface, with one floating chart per project.
    After editing, rebuild assets/js/hero.js (see README). */
 import {
-  AdditiveBlending, BackSide, BufferAttribute, CanvasTexture, CatmullRomCurve3, Color, DoubleSide,
-  Group, LinearFilter, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  PerspectiveCamera, PlaneGeometry, PMREMGenerator, Raycaster, Scene, ShaderMaterial,
+  AdditiveBlending, BufferAttribute, CanvasTexture, CatmullRomCurve3, Color, DoubleSide,
+  Group, LinearFilter, Mesh, MeshBasicMaterial,
+  PerspectiveCamera, PlaneGeometry, Raycaster, Scene, ShaderMaterial,
   SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TubeGeometry, Vector2, Vector3,
   WebGLRenderer,
 } from "three";
+import { chromeFor, floatStars } from "./stars.js";
 
 const stage = document.getElementById("heroStage");
 const canvas = document.getElementById("heroCanvas");
@@ -162,25 +163,7 @@ function start() {
       }`,
   })));
 
-  /* Chrome needs something to reflect: a dark room with a few colored lights */
-  const room = new Scene();
-  room.add(new Mesh(new SphereGeometry(10, 32, 16), new ShaderMaterial({
-    side: BackSide,
-    vertexShader: "varying vec3 v; void main() { v = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-    fragmentShader: `
-      varying vec3 v;
-      void main() {
-        vec3 c = mix(vec3(0.02, 0.02, 0.07), vec3(0.62, 0.62, 0.95), smoothstep(-0.25, 0.75, v.y));
-        c += vec3(3.2) * smoothstep(0.1, 0.0, abs(v.y - 0.62 + v.x * 0.15));
-        c += vec3(0.7, 0.35, 2.4) * smoothstep(0.3, 0.0, distance(v, normalize(vec3(1.0, 0.0, 0.5))));
-        c += vec3(0.2, 1.6, 2.4) * smoothstep(0.35, 0.0, distance(v, normalize(vec3(-1.0, -0.2, 0.6))));
-        c += vec3(2.4, 0.5, 1.3) * smoothstep(0.3, 0.0, distance(v, normalize(vec3(0.2, -0.7, 0.8))));
-        gl_FragColor = vec4(c, 1.0);
-      }`,
-  })));
-  const pmrem = new PMREMGenerator(renderer);
-  const chrome = new MeshStandardMaterial({ color: "#ffffff", metalness: 1, roughness: 0.08, envMap: pmrem.fromScene(room).texture, envMapIntensity: 1.25 });
-  pmrem.dispose();
+  const chrome = chromeFor(renderer);
 
   /* The point */
   const ball = new Mesh(new SphereGeometry(0.2, 32, 20), chrome);
@@ -244,45 +227,6 @@ function start() {
       : y < 0.02 ? `minimum found in ${last} steps` : "stuck in a local minimum";
   }
 
-  /* Chrome stars and bubbles, as [screen x, screen y, depth, size] */
-  const extras = [];
-  // A sphere pulled into four long points
-  const starGeo = new SphereGeometry(1, 128, 48);
-  const sp = starGeo.attributes.position;
-  for (let i = 0; i < sp.count; i++) {
-    const x = sp.getX(i), y = sp.getY(i), z = sp.getZ(i);
-    const ring = Math.hypot(x, y) || 1e-6;
-    const reach = (Math.abs(x / ring) ** 0.52 + Math.abs(y / ring) ** 0.52) ** (-1 / 0.52);
-    sp.setXYZ(i, x * reach, y * reach, z * 0.24);
-  }
-  starGeo.computeVertexNormals();
-  const bubble = new ShaderMaterial({
-    transparent: true, depthWrite: false,
-    vertexShader: `
-      varying vec3 vN, vE;
-      void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vE = normalize(-p.xyz); gl_Position = projectionMatrix * p; }`,
-    fragmentShader: `
-      varying vec3 vN, vE;
-      void main() {
-        float f = 1.0 - max(0.0, dot(normalize(vN), normalize(vE)));
-        vec3 c = 0.55 + 0.45 * cos(6.283 * (f * 1.6 + vN.y * 0.35 + vec3(0.55, 0.28, 0.0)));
-        float spot = smoothstep(0.93, 0.99, dot(normalize(vN), normalize(vec3(-0.45, 0.6, 0.66))));
-        gl_FragColor = vec4(c + spot, min(1.0, pow(f, 2.6) * 1.1 + 0.05 + spot * 0.9));
-      }`,
-  });
-  const EXTRAS = SMALL
-    ? [["star", 0.74, -0.5, 0.8, 1.35], ["bubble", -0.78, -0.3, 0.8, 0.5], ["bubble", 0.2, 0.9, 1, 0.28]]
-    : [["star", -0.12, 0.72, 0.85, 1.6], ["star", 0.72, -0.82, 0.75, 0.75], ["bubble", 0.9, 0.0, 0.7, 0.42], ["bubble", 0.24, -0.84, 0.8, 0.42], ["bubble", 0.33, -0.9, 0.8, 0.16], ["bubble", 0.02, 0.46, 0.9, 0.2]];
-  const ball32 = new SphereGeometry(1, 40, 28);
-  EXTRAS.forEach(([kind, , , depth, size], i) => {
-    const m = kind === "star" ? new Mesh(starGeo, chrome) : new Mesh(ball32, bubble);
-    m.scale.setScalar(size);
-    m.renderOrder = kind === "star" ? 3 : 6;
-    m.userData = { star: kind === "star", home: new Vector3(), phase: i * 2.1, depth };
-    world.add(m);
-    extras.push(m);
-  });
-
   /* Floating charts */
   // Where each chart sits on screen (x, y from -1 to 1) and how far away (1 = middle of the surface)
   const SPOTS = SMALL
@@ -303,8 +247,8 @@ function start() {
     eased.set(0, 0);
     aim(0);
     camera.updateMatrixWorld();
-    [...charts, ...extras].forEach((m, i) => {
-      const [x, y, depth] = i < charts.length ? SPOTS[i] : EXTRAS[i - charts.length].slice(1);
+    charts.forEach((m, i) => {
+      const [x, y, depth] = SPOTS[i];
       const p = new Vector3(x, y, 0.5).unproject(camera).sub(camera.position).normalize();
       m.userData.home.copy(camera.position).addScaledVector(p, depth * radius);
       m.position.copy(m.userData.home);
@@ -320,7 +264,7 @@ function start() {
       x.clearRect(0, 0, c.width, c.height);
       // Glass panel with a holographic edge
       const glass = x.createLinearGradient(0, 0, c.width, c.height);
-      glass.addColorStop(0, "rgba(46,38,104,.82)"); glass.addColorStop(0.5, "rgba(16,12,40,.8)"); glass.addColorStop(1, "rgba(52,24,84,.82)");
+      glass.addColorStop(0, "rgba(38,38,42,.86)"); glass.addColorStop(1, "rgba(12,12,14,.86)");
       const edge = x.createLinearGradient(0, 0, c.width, c.height);
       ["#9fe8ff", "#8f7bff", "#ff7bd5", "#ffe08a", "#7dffd6"].forEach((col, i) => edge.addColorStop(i / 4, col));
       x.beginPath(); x.roundRect(6, 6, c.width - 12, c.height - 12, 44);
@@ -374,8 +318,8 @@ function start() {
     camera.aspect = w / h;
     // Wide screens: surface sits on the right, next to the headline
     const wide = w > 860;
-    if (wide) camera.setViewOffset(w, h, -w * 0.215, 0, w, h);
-    else camera.clearViewOffset();
+    // and a little below the middle, so the charts have room above it
+    camera.setViewOffset(w, h, wide ? -w * 0.215 : 0, -h * (wide ? 0.13 : 0.06), w, h);
     radius = wide ? Math.max(17.4, 27 / Math.max(camera.aspect, 1.1)) : 12 + 8 / camera.aspect;
     look.set(0, wide ? 0.5 : 0.9, 0);
     camera.updateProjectionMatrix();
@@ -480,12 +424,6 @@ function start() {
       m.scale.setScalar(u.size);
       m.material.opacity = u.shown * Math.min(1, 1.55 - 0.65 * u.depth);
     }
-    for (const m of extras) {
-      const u = m.userData;
-      m.position.set(
-        u.home.x + eased.x * (1 - u.depth) * 2, u.home.y + Math.sin(time * 0.5 + u.phase) * 0.18, u.home.z);
-      if (u.star) m.rotation.set(0.15 - eased.y * 0.4, 0.25 + Math.sin(time * 0.6 + u.phase) * 0.6 + eased.x * 0.5, 0.2 + Math.sin(time * 0.23 + u.phase) * 0.15);
-    }
     renderer.render(scene, camera);
     label.copy(ball.position).project(camera);
     const lx = Math.min(((label.x + 1) / 2) * stage.clientWidth + 18, stage.clientWidth - 200);
@@ -533,3 +471,11 @@ function start() {
   });
   sync();
 }
+
+// Stars in the About section: across (0 to 1), pixels from the top, size in pixels
+const starCanvas = document.getElementById("aboutStars");
+if (starCanvas) floatStars(starCanvas, [
+  { wide: [0.87, 125, 100], small: [0.84, 100, 62] },
+  { wide: [0.045, 470, 62] },
+  { wide: [0.952, 600, 44] },
+]);
