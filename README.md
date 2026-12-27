@@ -21,6 +21,7 @@ Any mix of skills works too, for example `?skills=python,sql`. Add `&view=galler
 - `assets/js/charts.js`: the small glowing charts in the hero.
 - `assets/js/analytics.js`: visitor statistics.
 - `assets/pdf/Julia_Fliorko_Resume.pdf`: the resume behind the Resume buttons. Replace the file to update it.
+- `favicon.svg`: the browser tab icon. `favicon.ico` and `apple-touch-icon.png` are made from it.
 - `src/hero.js`: the 3D hero, and `src/stars.js`: the chrome stars in About. After changing either, rebuild `assets/js/hero.js`:
 
 ```
