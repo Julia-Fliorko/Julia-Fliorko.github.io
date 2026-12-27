@@ -15,6 +15,7 @@ const readout = document.getElementById("heroReadout");
 const toggle = document.getElementById("heroToggle");
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SMALL = matchMedia("(max-width: 860px)").matches;
+const isLight = () => document.documentElement.dataset.theme === "light";
 
 /* ---------- The loss function ---------- */
 const bump = (x, z, a, cx, cz, s) => a * Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / s);
@@ -100,7 +101,7 @@ function start() {
       float d = abs(fract(v - 0.5) - 0.5) / fwidth(v);
       return 1.0 - smoothstep(width - 0.6, width + 0.6, d);
     }`;
-  const uniforms = { uBall: { value: new Vector3() }, uPulse: { value: -1 } };
+  const uniforms = { uBall: { value: new Vector3() }, uPulse: { value: -1 }, uLight: { value: 0 } };
   const vertexShader = `
     attribute float aLoss;
     varying float vLoss;
@@ -117,7 +118,7 @@ function start() {
     uniforms, vertexShader, side: DoubleSide,
     fragmentShader: `
       uniform vec3 uBall;
-      uniform float uPulse;
+      uniform float uPulse, uLight;
       varying float vLoss;
       varying vec3 vPos, vNormal2, vEye;
       ${RAMP}
@@ -135,7 +136,7 @@ function start() {
         col += spec * 0.22;
 
         float grid = max(lines(vPos.x * 2.5, 0.55), lines(vPos.z * 2.5, 0.55));
-        col = mix(col, col * 0.16, grid * 0.8);
+        col = mix(col, col * mix(0.16, 0.42, uLight), grid * 0.8);
 
         float d = distance(vPos, uBall);
         col += vec3(1.0, 0.92, 0.88) * 0.4 * exp(-d * d * 3.0);
@@ -153,13 +154,14 @@ function start() {
   world.add(new Mesh(flat, new ShaderMaterial({
     uniforms, vertexShader, transparent: true, depthWrite: false, side: DoubleSide,
     fragmentShader: `
+      uniform float uLight;
       varying float vLoss;
       varying vec3 vPos, vNormal2, vEye;
       ${RAMP}
       void main() {
         float line = lines(vLoss * 3.5, 0.7);
         float frame = step(5.96, max(abs(vPos.x), abs(vPos.z)));
-        gl_FragColor = vec4(ramp(clamp(vLoss / 4.3, 0.0, 1.0)) * 1.15, max(line * 0.75, frame * 0.5) + 0.05);
+        gl_FragColor = vec4(ramp(clamp(vLoss / 4.3, 0.0, 1.0)) * mix(1.15, 0.6, uLight), max(line * 0.75, frame * 0.5) + 0.05);
         #include <colorspace_fragment>
       }`,
   })));
@@ -168,7 +170,8 @@ function start() {
 
   /* The point */
   const ball = new Mesh(new SphereGeometry(0.2, 32, 20), chrome);
-  ball.add(glowSprite());
+  const glow = glowSprite();
+  ball.add(glow);
   world.add(ball);
 
   /* Runs: the current descent plus a few faded earlier ones */
@@ -265,12 +268,13 @@ function start() {
       x.clearRect(0, 0, c.width, c.height);
       // Glass panel with a pink edge
       const glass = x.createLinearGradient(0, 0, c.width, c.height);
-      glass.addColorStop(0, "rgba(38,38,42,.86)"); glass.addColorStop(1, "rgba(12,12,14,.86)");
+      const [top, end] = isLight() ? ["rgba(255,255,255,.94)", "rgba(255,246,248,.9)"] : ["rgba(38,38,42,.86)", "rgba(12,12,14,.86)"];
+      glass.addColorStop(0, top); glass.addColorStop(1, end);
       x.beginPath(); x.roundRect(6, 6, c.width - 12, c.height - 12, 44);
       x.fillStyle = glass; x.fill(); x.strokeStyle = "#f77fa0"; x.lineWidth = 4; x.stroke();
       window.ProjectCharts.draw(x, p.id, 72, SMALL ? 80 : 58, 480, SMALL ? 332 : 300);
       if (SMALL) return; // too small to read on a phone
-      x.fillStyle = "#f5f5f3";
+      x.fillStyle = isLight() ? "#1b1014" : "#f5f5f3";
       x.textAlign = "center";
       x.font = '500 33px "Funnel Sans", sans-serif';
       x.fillText(p.name.replace(/ for Instacart$/, ""), c.width / 2, 428);
@@ -280,6 +284,7 @@ function start() {
     tex.colorSpace = SRGBColorSpace;
     tex.minFilter = LinearFilter;
     tex.generateMipmaps = false;
+    tex.userData.paint = () => { paint(); tex.needsUpdate = true; };
     document.fonts?.load('500 33px "Funnel Sans"').then(() => { paint(); tex.needsUpdate = true; if (REDUCED) draw(0); });
     return tex;
   }
@@ -298,6 +303,14 @@ function start() {
     s.scale.setScalar(1.7);
     return s;
   }
+
+  /* Light theme: paler panels, softer grid, and no glow, which needs a dark page */
+  function applyTheme() {
+    uniforms.uLight.value = isLight() ? 1 : 0;
+    glow.visible = !isLight();
+    charts.forEach((m) => m.material.map.userData.paint());
+  }
+  window.addEventListener("themechange", () => { applyTheme(); draw(clock); });
 
   /* Charts of projects hidden by the filter dim down */
   function applyFilter(ids) {
@@ -453,6 +466,7 @@ function start() {
 
   beginRun(...STARTS[nextStart++]);
   if (REDUCED) finishRun();
+  applyTheme();
   aim(0);
   new ResizeObserver(resize).observe(stage);
   resize();

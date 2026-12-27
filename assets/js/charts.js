@@ -3,8 +3,21 @@
    All but housing use the real numbers from those projects.
    Housing is a sketch of its three price tiers. */
 (function () {
-  const HOT = "#f5628c", WARM = "#f3dc97", COOL = "#8fe0c9", LINE = "rgba(240,215,222,.3)";
-  const STOPS = [[0, [106, 62, 80]], [0.4, [214, 78, 108]], [0.7, [244, 150, 118]], [1, [243, 220, 151]]];
+  const DARK = {
+    HOT: "#f5628c", WARM: "#f3dc97", COOL: "#8fe0c9", LINE: "rgba(240,215,222,.3)",
+    STOPS: [[0, [106, 62, 80]], [0.4, [214, 78, 108]], [0.7, [244, 150, 118]], [1, [243, 220, 151]]],
+    onLow: "#f0dfe3", onHigh: "#1b1014", glow: 1,
+  };
+  const LIGHT = {
+    HOT: "#e23f70", WARM: "#d9930f", COOL: "#1d9c80", LINE: "rgba(27,16,20,.28)",
+    STOPS: [[0, [250, 214, 200]], [0.4, [247, 160, 150]], [0.7, [240, 104, 136]], [1, [230, 72, 116]]],
+    onLow: "#1b1014", onHigh: "#1b1014", glow: 0,
+  };
+  let HOT, WARM, COOL, LINE, STOPS, look;
+  function pickTheme() {
+    look = document.documentElement.dataset.theme === "light" ? LIGHT : DARK;
+    ({ HOT, WARM, COOL, LINE, STOPS } = look);
+  }
 
   function ramp(t) {
     t = Math.min(1, Math.max(0, t));
@@ -19,7 +32,7 @@
     return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   }
 
-  const glow = (c, color, blur) => { c.shadowColor = color; c.shadowBlur = blur; };
+  const glow = (c, color, blur) => { c.shadowColor = color; c.shadowBlur = blur * look.glow; };
 
   function axes(c, w, h) {
     c.shadowBlur = 0;
@@ -47,7 +60,7 @@
         c.fillStyle = col;
         c.fillRect(x0 + j * s + 2 * u, i * s + 2 * u, s - 4 * u, s - 4 * u);
         c.shadowBlur = 0; c.globalAlpha = 1;
-        c.fillStyle = t > 0.4 ? "#1b1014" : "#f0dfe3";
+        c.fillStyle = t > 0.4 ? look.onHigh : look.onLow;
         c.fillText(v, x0 + (j + 0.5) * s, (i + 0.52) * s);
       }));
     },
@@ -120,6 +133,7 @@
   /* Draw a project's chart into the box x, y, w, h of a 2D context. */
   function draw(ctx, id, x, y, w, h) {
     if (!CHARTS[id]) return;
+    pickTheme();
     ctx.save();
     ctx.translate(x, y);
     CHARTS[id](ctx, w, h, h / 130);

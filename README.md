@@ -22,6 +22,7 @@ Any mix of skills works too, for example `?skills=python,sql`. Add `&view=galler
 - `assets/js/analytics.js`: visitor statistics.
 - `assets/pdf/Julia_Fliorko_Resume.pdf`: the resume behind the Resume buttons. Replace the file to update it.
 - `favicon.svg`: the browser tab icon. `favicon.ico` and `apple-touch-icon.png` are made from it.
+- `assets/js/theme.js`: the light and dark theme switch. The colors of both are at the top of `assets/css/styles.css`.
 - `src/hero.js`: the 3D hero, and `src/stars.js`: the chrome stars in About. After changing either, rebuild `assets/js/hero.js`:
 
 ```
@@ -49,6 +50,7 @@ Location, device, source and visit times are collected by Analytics itself. The 
 | `contact_click` | email, resume, LinkedIn, GitHub or Tableau is clicked | which one |
 | `filter_click` | a skill chip is clicked | which skill |
 | `view_change` | cards or gallery is chosen | which view |
+| `theme_change` | the light or dark theme is chosen | which theme |
 | `site_click` | any other link or button is clicked | its label |
 | `hero_descent` | the 3D surface is clicked | |
 | `role_link_open` | a role link is opened | which role |
