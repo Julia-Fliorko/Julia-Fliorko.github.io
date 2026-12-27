@@ -13,9 +13,6 @@ Plain HTML, CSS and JavaScript, hosted on GitHub Pages. Open `index.html` to pre
 
 Any mix of skills works too, for example `?skills=python,sql`. Add `&view=gallery` to open the gallery.
 
-Add `&for=company-name` to see in Analytics that a visit came from that link, for example
-`?role=data-analyst&for=acme`. Use company names, never people's names or emails: Google Analytics forbids personal data.
-
 ## Where things are
 
 - `data/projects.js`: project cards, skill chips and role presets. Edit this to add a project.
@@ -58,4 +55,4 @@ Location, device, source and visit times are collected by Analytics itself. The 
 | `page_time` | time the page was in front (`seconds`) | which page |
 
 One-time setup, so the details show in reports: in Analytics open Admin > Data display > Custom definitions.
-Create event-scoped custom dimensions for `content_id`, `sent_to` and `link_role`, and a custom metric for `seconds`.
+Create event-scoped custom dimensions for `content_id` and `link_role`, and a custom metric for `seconds`.

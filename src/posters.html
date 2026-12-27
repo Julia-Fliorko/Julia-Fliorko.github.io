@@ -53,13 +53,13 @@ const posters = {
   "us-housing-market-analysis": () => {
     const P = "#2f9c85", U = "#dc4470";
     const house = (x, base, w, c) => `<path fill="${c}" d="M${x} ${base}V${base - w * 0.62}L${x + w / 2} ${base - w * 1.08}L${x + w} ${base - w * 0.62}V${base}H${x + w * 0.62}V${base - w * 0.34}H${x + w * 0.38}V${base}Z"/>`;
-    const a = 0.4 * 2 * Math.PI, cx = 610, cy = 400, R = 250;
+    const a = 0.2 * 2 * Math.PI, cx = 610, cy = 400, R = 250;
     return `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${U}" opacity=".16"/>`
       + [250, 205, 160, 115, 70].map((r) => `<path class="m" opacity=".55" fill="${U}" d="M${cx} ${cy}V${cy - r}A${r} ${r} 0 0 1 ${cx + r * Math.sin(a)} ${cy - r * Math.cos(a)}Z"/>`).join("")
       + emoji("🏡", 784, 86, 98)
       + text(56, 128, "t", "what makes") + text(56, 222, "t b", "a price", "")
       + rule(56, 300, 268) + lines(56, 312, "h", ["2.2 million", B("U.S. listings")], 40)
-      + text(48, 505, "n", "40%", `fill="${U}"`) + lines(56, 556, "h", ["of price variation", "explained by", B("house size alone")], 40)
+      + text(48, 505, "n", "20%", `fill="${U}"`) + lines(56, 556, "h", ["of price variation", "explained by", B("house size alone")], 40)
       + rule(56, 844, 712) + text(56, 758, "h", `the market splits into ${B("three tiers")}`)
       + house(76, 1050, 110, P) + house(286, 1050, 180, P) + house(566, 1050, 246, P)
       + [[56, "budget", "under $300K"], [286, "mid-range", "$300K to $600K"], [566, "premium", "over $700K"]].map(([x, l, v]) => text(x, 1090, "s", l) + text(x, 1128, "h b", v, `fill="${P}"`)).join("");
