@@ -14,7 +14,6 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    // ?for=company in a link you send shows up in Analytics as the traffic source
     (function () {
       var q = new URLSearchParams(location.search), who = q.get('for');
       if (who) gtag('set', { campaign_source: who, campaign_medium: 'application', campaign_name: q.get('role') || 'portfolio' });

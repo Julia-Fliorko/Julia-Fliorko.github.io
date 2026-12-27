@@ -1,7 +1,6 @@
 /* Visitor statistics, sent to Google Analytics (GA4).
    The full list of events and how to read them is in README.md. */
 (function () {
-  // Which role link, and which company it was sent to, for the whole visit
   const context = {};
   try {
     const params = new URLSearchParams(location.search);

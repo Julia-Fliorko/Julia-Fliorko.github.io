@@ -27,8 +27,8 @@ window.PROJECTS = [
     kind: "Analysis and modeling",
     question: "What drives home prices across the U.S.?",
     did: "Cleaned 2.2M+ listings, joined population data from the BEA API, then ran regression and clustering and told the story in Tableau.",
-    found: "House size alone explains about 40% of price variation, and the market splits into three price tiers.",
-    poster: "Poster: house size explains 40% of price variation. Three tiers: budget under $300K, mid-range $300K to $600K, premium over $700K.",
+    found: "House size is the best single clue to price but explains only about 20% of it nationwide, and the market splits into three price tiers.",
+    poster: "Poster: house size explains 20% of price variation. Three tiers: budget under $300K, mid-range $300K to $600K, premium over $700K.",
     filters: ["Python", "Machine learning", "Tableau", "APIs", "Data pipelines", "Geospatial"],
   },
   {

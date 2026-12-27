@@ -4,8 +4,7 @@
    Links that open with a filter already on:
      ?role=data-scientist      a preset from ROLES
      ?skills=python,sql        any mix of skills
-     &view=gallery             opens the gallery instead of the cards
-     &for=company              names who you sent it to, for the statistics */
+     &view=gallery             opens the gallery instead of the cards */
 (function () {
   const { PROJECTS, SKILLS, ROLES } = window;
   const grid = document.getElementById("projectGrid");
