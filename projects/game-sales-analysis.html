@@ -1,352 +1,148 @@
-
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Game Sales Analysis | Julia Fliorko</title>
-
+  <meta name="description" content="Europe has caught up with North America, Japan plays by its own rules, and ten publishers make 70% of all sales." />
+  <meta name="color-scheme" content="dark" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
-  <link rel="stylesheet" href="../assets/css/projects/game-sales-analysis.css" />
-
+  <link rel="stylesheet" href="../assets/css/project.css" />
+  <link rel="stylesheet" href="../assets/css/slides.css" />
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYCBC5MYN1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag("js", new Date());
-    gtag("config", "G-DYCBC5MYN1");
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DYCBC5MYN1');
   </script>
 </head>
+<body class="project" style="--c: #f0d68a">
 
-<body>
-  <header id="header">
-    <nav class="nav">
-      <a href="../index.html#hero" class="brand" aria-label="Go to Home">Julia Fliorko</a>
+<header id="header">
+  <nav class="nav" aria-label="Main">
+    <a href="../index.html#hero" class="brand" aria-label="Go to the homepage">Julia Fliorko</a>
+    <div class="nav-center">
+      <a href="../index.html#portfolio" class="nav-link">Work</a>
+      <a href="../index.html#about" class="nav-link">About</a>
+      <a href="../index.html#contact" class="nav-link hide-sm">Contact</a>
+      <a href="mailto:jfliorko@gmail.com" class="nav-cta" data-contact="email-nav">Email me</a>
+    </div>
+  </nav>
+</header>
 
-      <div class="nav-center">
-        <a href="../index.html#hero" class="nav-link">Home</a>
-        <a href="../index.html#about" class="nav-link">About</a>
-        <a href="../index.html#portfolio" class="nav-link">Portfolio</a>
-        <a href="../index.html#contact" class="nav-link">Contact</a>
-      </div>
-    </nav>
-  </header>
+<main>
 
-  <main class="project-page" id="top">
-    <section class="project-hero">
-      <div class="container">
-        <nav class="project-breadcrumbs" aria-label="Breadcrumb">
-          <a href="../index.html#portfolio">Portfolio</a>
-          <span class="crumb-sep">›</span>
-          <span aria-current="page">Game Sales Analysis</span>
-        </nav>
-
-        <div class="project-hero-grid">
-          <div class="project-hero-card">
-            <div class="project-hero-media" aria-hidden="true">
-              <img src="../assets/images/game-sales.webp" alt="" />
-            </div>
-
-            <div class="project-hero-content">
-              <h1 class="project-title">Game Sales Analysis</h1>
-
-              <div class="project-subtitle">
-                <p>
-                  This project analyzes historical video game sales to surface market structure, platform lifecycle dynamics,
-                  genre performance, and regional demand differences. The goal is to convert raw sales records into
-                  decision-ready insights for portfolio planning and market prioritization.
-                </p>
-                <p>
-                  The entire workflow is executed in <strong>Excel</strong>, using structured cleaning, pivot-based analysis,
-                  and calculated metrics to create a consistent analytical narrative.
-                </p>
-              </div>
-
-              <div class="project-chips" aria-label="Project highlights">
-                <span class="chip pill">Excel</span>
-                <span class="chip pill">Data Cleaning</span>
-                <span class="chip pill">Pivot Tables</span>
-                <span class="chip pill">Calculated Fields</span>
-                <span class="chip pill">Ranking</span>
-                <span class="chip pill">Segmentation</span>
-                <span class="chip pill">Market Insights</span>
-              </div>
-            </div>
-          </div>
-
-          <aside class="project-overview" aria-label="Project overview">
-            <div class="overview-head">
-              <span class="overview-emoji" aria-hidden="true">🎮</span>
-              <h2 class="overview-title">Project Overview</h2>
-            </div>
-
-            <div class="overview-block">
-              <h3 class="overview-h3">Business Questions</h3>
-              <ul class="overview-list">
-                <li>How are sales distributed across regions, and what does that imply for market focus?</li>
-                <li>Which platforms drive the most sales, and how does performance evolve over time?</li>
-                <li>Which genres lead globally, and where do regional preferences diverge?</li>
-                <li>How concentrated is publisher success, and what does market power look like?</li>
-                <li>What long-term trends are visible, and what structural factors may explain them?</li>
-              </ul>
-            </div>
-
-            <div class="overview-divider" aria-hidden="true"></div>
-
-            <div class="overview-block">
-              <h3 class="overview-h3">Quick Facts</h3>
-              <ul class="overview-list">
-                <li><strong>Method:</strong> Excel analytics (cleaning, pivots, calculated metrics, ranking logic)</li>
-                <li><strong>Output:</strong> structured tables + market segmentation + trend summaries</li>
-                <li><strong>Delivery:</strong> recruiter-facing insights documented directly on this page</li>
-              </ul>
-            </div>
-          </aside>
+  <section id="top" class="top">
+    <div class="container">
+      <a class="back" href="../index.html#portfolio">← All projects</a>
+      <div class="top-grid">
+        <div>
+        <h1>Game Sales Analysis</h1>
+        <p class="answer">Europe has caught up with North America, Japan plays by its own rules, and ten publishers make 70% of all sales.</p>
         </div>
+        <figure class="video" data-video="intro" data-title="What this project does"></figure>
+      </div>
+    </div>
+  </section>
 
-        <nav class="project-tabs" aria-label="Project sections">
-          <a class="tab is-active" href="#problem">Problem</a>
-          <a class="tab" href="#dataset">Dataset</a>
-          <a class="tab" href="#approach">Approach</a>
-          <a class="tab" href="#findings">Findings</a>
-          <a class="tab" href="#tools">Tools</a>
-          <a class="tab" href="#takeaways">Takeaways</a>
-        </nav>
+  <div class="container rows">
+    <section class="row" id="problem">
+      <div class="left"><h2>Problem</h2><p class="key">Global totals hide what each market really wants.</p></div>
+      <div class="b">
+<p>Game sales depend on region, on the age of the platform, on genre and on the publisher&#x27;s power. Looking only at the total makes it easy to overestimate a genre or miss the right moment for a platform.</p><p>This project separates sales by platform, genre, publisher and region, and tracks how they change over time.</p><h3>Questions I set out to answer</h3><ul><li>How are sales split across regions, and where should the focus be?</li><li>Which platforms sell the most, and how does that change over time?</li><li>Which genres lead globally, and where do regions differ?</li><li>How much of the market belongs to a few publishers?</li><li>What are the long-term trends, and what may explain them?</li></ul>
       </div>
     </section>
 
-    <section class="project-section" id="problem">
-      <div class="container">
-        <div class="section-card">
-          <h2 class="section-title">Problem</h2>
-          <p>
-            Video game sales performance is influenced by region-specific demand, platform lifecycle stages, genre fit,
-            and publisher market power. Without structured analysis, it is easy to misinterpret global aggregates,
-            overestimate broad demand for a genre, or miss platform timing effects.
-          </p>
-          <p>
-            This project reframes sales history into actionable market signals by separating results across
-            <strong>platform</strong>, <strong>genre</strong>, <strong>publisher</strong>, and <strong>region</strong>, while
-            also tracking how these relationships change over time.
-          </p>
-        </div>
+    <section class="row" id="data">
+      <div class="left"><h2>Data</h2><p class="key">Sales records for 16,593 games, from VGChartz.</p></div>
+      <div class="b">
+<dl><div><dt>What it holds</dt><dd>Platform, genre, publisher, release year, and sales in North America, Europe, Japan and other regions, plus the global total.</dd></div><div><dt>How I prepared it</dt><dd>Standardized the fields and handled records with missing details, so comparisons aren&#x27;t distorted.</dd></div><div><dt>How I checked it</dt><dd>Made sure the regional sales add up to the global totals.</dd></div><div><dt>What to watch</dt><dd>The data for 2016 is thinner than for earlier years, so the switch between Europe and North America needs a second look with newer data.</dd></div></dl>
       </div>
     </section>
 
-    <section class="project-section" id="dataset">
-      <div class="container">
-        <div class="section-card">
-          <h2 class="section-title">Dataset</h2>
-
-          <div class="two-col">
-            <div class="col">
-              <h3 class="section-h3">Structure</h3>
-              <p>
-                The dataset contains sales records at the game level, including <strong>platform</strong>, <strong>genre</strong>,
-                <strong>publisher</strong>, <strong>release year</strong>, and regional sales across <strong>North America</strong>,
-                <strong>Europe</strong>, <strong>Japan</strong>, and <strong>Other</strong>, plus total <strong>Global Sales</strong>.
-              </p>
-              <p>
-                This structure supports segmentation, ranking, and cross-region comparison without requiring external joins.
-              </p>
-            </div>
-
-            <div class="col">
-              <h3 class="section-h3">Preparation</h3>
-              <p>
-                Data was standardized to support consistent aggregation and trend analysis. Records with missing or
-                non-informative attributes were handled to avoid distortion in platform and regional comparisons.
-              </p>
-              <p>
-                Regional totals were validated against global values to ensure arithmetic consistency.
-              </p>
-            </div>
-          </div>
-        </div>
+    <section class="row" id="approach">
+      <div class="left"><h2>Approach</h2><p class="key">Clean, split the market, rank the leaders, then look at trends.</p></div>
+      <div class="b">
+<figure class="video" data-video="how" data-title="How I built it"></figure>
+<ol class="steps"><li><b>Clean</b><span>Standardized platform, genre, publisher, year and sales columns in Excel.</span></li><li><b>Split the market</b><span>Built pivot tables by region, platform, genre and publisher, so totals don&#x27;t hide differences.</span></li><li><b>Rank</b><span>Ranked platforms, genres and publishers, and measured how much the leaders hold.</span></li><li><b>Read the trends</b><span>Compared years to see how platforms rise and fade and how the market shifts.</span></li></ol>
       </div>
     </section>
 
-    <section class="project-section" id="approach">
-      <div class="container">
-        <div class="section-card">
-          <h2 class="section-title">Approach</h2>
-
-          <div class="step-list">
-            <div class="step">
-              <h3 class="step-title">1) Data Cleaning and Standardization</h3>
-              <p>
-                Cleaned categorical fields (platform, genre, publisher) and normalized year and sales columns to enable
-                reliable pivoting and comparisons.
-              </p>
-            </div>
-
-            <div class="step">
-              <h3 class="step-title">2) Pivot-Based Market Segmentation</h3>
-              <p>
-                Built pivot views by region, platform, genre, and publisher to isolate performance drivers and prevent
-                global aggregates from masking regional variance.
-              </p>
-            </div>
-
-            <div class="step">
-              <h3 class="step-title">3) Ranking and Concentration Analysis</h3>
-              <p>
-                Ranked top platforms, genres, and publishers by sales and evaluated concentration effects to understand
-                how much of the market is captured by a small set of leaders.
-              </p>
-            </div>
-
-            <div class="step">
-              <h3 class="step-title">4) Trend and Lifecycle Interpretation</h3>
-              <p>
-                Compared year-over-year patterns to highlight platform lifecycle timing and long-term shifts in the sales
-                landscape.
-              </p>
-            </div>
-          </div>
-        </div>
+    <section class="row" id="results">
+      <div class="left"><h2>Results</h2><p class="key">Europe caught up, Japan is different, and a few publishers hold the market.</p></div>
+      <div class="b">
+        <article class="finding">
+          <h3>Europe has overtaken North America</h3><p>North America led for two decades. In 2016 Europe took the bigger share for the first time.</p>
+          <figure><figcaption>Share of global game sales by region</figcaption><svg class="lines" viewBox="0 0 590 284" role="img" aria-label="Line chart, 1995 to 2016. North America falls from over 50% to 32%. Europe rises from 17% to 38% and passes it in 2016."><path d="M40 250H470" stroke="#2a2a2d"/><text x="0" y="255" fill="#9b9b9e">0%</text><path d="M40 175H470" stroke="#2a2a2d"/><text x="0" y="180" fill="#9b9b9e">20%</text><path d="M40 100H470" stroke="#2a2a2d"/><text x="0" y="105" fill="#9b9b9e">40%</text><path d="M40 25H470" stroke="#2a2a2d"/><text x="0" y="30" fill="#9b9b9e">60%</text><text x="40" y="276" text-anchor="middle" fill="#9b9b9e">1995</text><text x="183" y="276" text-anchor="middle" fill="#9b9b9e">2002</text><text x="327" y="276" text-anchor="middle" fill="#9b9b9e">2009</text><text x="470" y="276" text-anchor="middle" fill="#9b9b9e">2016</text>
+          <polyline points="40,144 60,86 81,73 101,62 122,62 142,74 163,53 183,45 204,47 224,51 245,52 265,61 286,58 306,56 327,60 347,60 368,75 388,90 409,92 429,103 450,104 470,130" fill="none" stroke="#8a8a90" stroke-width="3" stroke-linejoin="round"/><polyline points="40,187 60,161 81,160 101,152 122,157 142,152 163,143 183,146 204,141 224,154 245,151 265,157 286,151 306,148 327,142 347,140 368,128 388,127 409,122 429,110 450,112 470,109" fill="none" stroke="var(--c)" stroke-width="3" stroke-linejoin="round"/>
+          <text x="480" y="106" fill="#f5f5f3">Europe 38%</text><text x="480" y="142" fill="#f5f5f3">N. America 32%</text></svg></figure>
+        </article>
+        <article class="finding">
+          <h3>Japan wants role-playing games</h3><p>They make up 27% of sales there, but only 8% in North America and Europe. A single global plan would miss this.</p>
+          <figure><figcaption>Role-playing games, share of sales</figcaption><div class="bars">
+          <div class="bar hot"><span>Japan</span><span class="track"><i style="--n:1.000"></i>27%</span></div>
+          <div class="bar"><span>Europe</span><span class="track"><i style="--n:0.296"></i>8%</span></div>
+          <div class="bar"><span>North America</span><span class="track"><i style="--n:0.296"></i>8%</span></div>
+        </div></figure>
+        </article>
+        <article class="finding">
+          <h3>Ten publishers make 70% of sales</h3><p>Nintendo alone sells one in five games. Hundreds of others share the rest.</p>
+          <figure><figcaption>Share of global sales</figcaption><div class="bars">
+          <div class="bar hot"><span>Nintendo</span><span class="track"><i style="--n:1.000"></i>20%</span></div>
+          <div class="bar"><span>Electronic Arts</span><span class="track"><i style="--n:0.600"></i>12%</span></div>
+          <div class="bar"><span>Activision</span><span class="track"><i style="--n:0.400"></i>8%</span></div>
+          <div class="bar"><span>Sony</span><span class="track"><i style="--n:0.350"></i>7%</span></div>
+          <div class="bar"><span>Ubisoft</span><span class="track"><i style="--n:0.250"></i>5%</span></div>
+        </div></figure>
+        </article>
+        <ul><li><strong>Two big markets.</strong> Over all years, North America and Europe make up most of the sales.</li><li><strong>Platforms have a life cycle.</strong> Sales peak when a platform is widely adopted and fall as it ages. Even strong genres can&#x27;t fully make up for that.</li><li><strong>Total sales peaked, then fell.</strong> That fits a changing industry more than a collapse in demand.</li></ul><h3>What it means for planning</h3><ul><li><strong>Plan by region.</strong> Global totals hide local taste.</li><li><strong>Time platform bets.</strong> The stage of the platform matters a lot.</li><li><strong>Adapt genres to the market.</strong> The leaders differ by region.</li><li><strong>Expect strong rivals.</strong> Success is concentrated, and it lasts.</li><li><strong>Read trends with care.</strong> A drop can mean change, not lost demand.</li></ul>
       </div>
     </section>
 
-    <section class="project-section" id="findings">
-      <div class="container">
-        <div class="section-card">
-          <h2 class="section-title">Key Findings</h2>
-
-          <h3 class="section-h3">1) Regional Sales Concentration</h3>
-          <p>
-            Global sales are dominated by <strong>North America</strong> and <strong>Europe</strong>, which collectively account
-            for most revenue. <strong>Japan</strong> is smaller in total volume but structurally distinct, with different
-            genre and platform preferences relative to Western regions.
-          </p>
-
-          <h3 class="section-h3">2) Platform Lifecycle Effects</h3>
-          <p>
-            Platform performance follows predictable lifecycle dynamics: sales tend to peak during periods of broad adoption
-            and decline as platforms age. Strong genres do not fully offset late-lifecycle slowdowns.
-          </p>
-
-          <h3 class="section-h3">3) Genre Performance is Region-Dependent</h3>
-          <p>
-            While mass-market genres tend to lead globally, regional segmentation reveals meaningful deviations:
-            Japan’s distribution differs from Western markets, indicating that genre strategy should be adapted per region
-            rather than optimized only for global totals.
-          </p>
-
-          <h3 class="section-h3">4) Publisher Market Power</h3>
-          <p>
-            Sales are highly concentrated among a small set of publishers. Leadership is sustained through repeated
-            high-performing releases, while the long tail contributes marginally on an individual basis.
-          </p>
-
-          <h3 class="section-h3">5) Long-Term Trend Requires Context</h3>
-          <p>
-            Total sales show a visible historical peak followed by decline. This pattern is consistent with market
-            transitions and industry transformation rather than indicating a single-region demand shock.
-          </p>
-
-          <div class="overview-divider" aria-hidden="true"></div>
-
-          <h3 class="section-h3">Implications</h3>
-          <ul class="bullets">
-            <li><strong>Prioritize by region:</strong> global aggregates hide regional preference structure.</li>
-            <li><strong>Time platform bets:</strong> lifecycle stage is a dominant factor in sales outcomes.</li>
-            <li><strong>Localize genre strategy:</strong> genre leadership differs across markets.</li>
-            <li><strong>Account for concentration:</strong> publisher success is skewed and persistent.</li>
-            <li><strong>Interpret trends carefully:</strong> shifts often reflect structural transformation, not demand collapse.</li>
-          </ul>
-        </div>
+    <section class="row" id="tools">
+      <div class="left"><h2>Tools</h2><p class="key">Excel for the analysis, Tableau for the charts.</p></div>
+      <div class="b">
+<dl><div><dt>Excel</dt><dd>Cleaning, pivot tables, calculated metrics, ranking, segmentation</dd></div><div><dt>Tableau</dt><dd>Charts of the results</dd></div><div><dt>Methods</dt><dd>Market segments, concentration, platform life cycles</dd></div><div><dt>Made for</dt><dd>Portfolio planning, choosing markets, timing platforms</dd></div></dl>
       </div>
     </section>
 
-    <section class="project-section" id="tools">
-      <div class="container">
-        <div class="section-card">
-          <h2 class="section-title">Tools</h2>
-
-          <div class="tools-grid">
-            <div class="tool">
-              <h3 class="tool-title">Excel</h3>
-              <p>Cleaning, pivot tables, calculated metrics, ranking, segmentation</p>
-            </div>
-
-            <div class="tool">
-              <h3 class="tool-title">Analysis Techniques</h3>
-              <p>Market segmentation, concentration checks, lifecycle trend interpretation</p>
-            </div>
-
-            <div class="tool">
-              <h3 class="tool-title">Outputs</h3>
-              <p>Structured pivot views + summarized insights documented on-page</p>
-            </div>
-
-            <div class="tool">
-              <h3 class="tool-title">Quality Checks</h3>
-              <p>Consistency validation across regional totals and global values</p>
-            </div>
-
-            <div class="tool">
-              <h3 class="tool-title">Stakeholder Lens</h3>
-              <p>Portfolio planning, market prioritization, platform timing strategy</p>
-            </div>
-
-            <div class="tool">
-              <h3 class="tool-title">Delivery</h3>
-              <p>Recruiter-readable narrative with explicit findings and implications</p>
-            </div>
-          </div>
-        </div>
+    <section class="row" id="takeaways">
+      <div class="left"><h2>Takeaways</h2><p class="key">Raw sales records become decisions about where to invest.</p></div>
+      <div class="b">
+<p>Splitting sales by region, platform, genre and publisher shows where a budget would work hardest.</p>
       </div>
     </section>
+  </div>
 
-    <section class="project-section" id="takeaways">
-      <div class="container">
-        <div class="section-card">
-          <h2 class="section-title">Takeaways</h2>
-          <p>
-            This project demonstrates Excel-driven analytics that converts raw sales records into structured market insights.
-            By separating performance across region, platform, genre, and publisher—and interpreting changes over time—the
-            analysis produces decision-ready signals without relying on code or external tools.
-          </p>
-        </div>
-      </div>
-    </section>
+  <div class="container next">
+    <p>Next project</p>
+    <a href="pleasant-weather-prediction.html">Pleasant Weather Prediction →</a>
+  </div>
 
-    <footer class="project-footer">
-      <div class="container">
-        <a class="mini-link" href="#top">Back to top</a>
-      </div>
-    </footer>
-  </main>
+  <section id="call">
+    <canvas id="callStars" aria-hidden="true"></canvas>
+    <div class="container">
+      <h2>Call me</h2>
+      <p>Hiring for a data role, or curious how this project was made? Send me a few times that work and I'll call you.</p>
+      <a class="btn btn-primary" href="mailto:jfliorko@gmail.com?subject=Let%27s%20talk" data-contact="call">Set up a call</a>
+      <a class="call-email" href="mailto:jfliorko@gmail.com" data-contact="email-project">jfliorko@gmail.com</a>
+    </div>
+  </section>
 
-  <script src="../assets/js/analytics.js"></script>
-  <script src="../assets/js/main.js"></script>
+</main>
 
-  <script>
-    const tabs = Array.from(document.querySelectorAll(".project-tabs .tab"));
-    const sections = tabs
-      .map((t) => document.querySelector(t.getAttribute("href")))
-      .filter(Boolean);
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Julia Fliorko</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 
-    const setActive = (id) => {
-      tabs.forEach((t) =>
-        t.classList.toggle("is-active", t.getAttribute("href") === "#" + id),
-      );
-    };
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: "-40% 0px -55% 0px", threshold: 0.01 },
-    );
-
-    sections.forEach((s) => obs.observe(s));
-  </script>
+<script src="../data/projects.js"></script>
+<script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/slides.js"></script>
+<script src="../assets/js/project.js"></script>
 </body>
-
 </html>

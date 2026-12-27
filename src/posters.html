@@ -1,0 +1,148 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Project posters</title>
+<!-- Source of assets/images/posters/*.webp. Each poster is 900 x 1200.
+     Numbers come from the project pages, reports and Excel files. -->
+<style>
+  @font-face { font-family: Hanken; src: url("hanken-grotesk.woff2"); font-weight: 300 900; }
+  body { margin: 0; display: flex; flex-wrap: wrap; gap: 24px; background: #333; }
+  svg { width: 900px; height: 1200px; background: #f4ede7; font-family: Hanken, sans-serif; fill: #20231f; letter-spacing: -0.02em; }
+  .t { font-size: 104px; font-weight: 300; letter-spacing: -0.05em; }
+  .h { font-size: 34px; font-weight: 400; }
+  .s { font-size: 22px; font-weight: 400; letter-spacing: -0.01em; }
+  .n { font-size: 130px; font-weight: 800; letter-spacing: -0.06em; }
+  .b { font-weight: 800; }
+  .r { stroke: #20231f; stroke-width: 2; }
+  .m { mix-blend-mode: multiply; }
+</style>
+<body>
+<script>
+const text = (x, y, cls, s, extra = "") => `<text x="${x}" y="${y}" class="${cls}" ${extra}>${s}</text>`;
+const rule = (x1, x2, y) => `<line class="r" x1="${x1}" x2="${x2}" y1="${y}" y2="${y}"/>`;
+const lines = (x, y, cls, arr, gap) => arr.map((s, i) => text(x, y + i * gap, cls, s)).join("");
+const B = (s) => `<tspan class="b">${s}</tspan>`;
+// Soft concentric rings, denser toward the middle
+const rings = (cx, cy, r, color, n = 9) => `<g class="m">${Array.from({ length: n }, (_, i) =>
+  `<circle cx="${cx}" cy="${cy}" r="${r * (1 - i / n)}" fill="${color}" opacity="${0.24 + i * 0.05}"/>`).join("")}</g>`;
+const grid = (n, cols, f) => Array.from({ length: n }, (_, i) => f(i % cols, Math.floor(i / cols), i)).join("");
+const GREY = "#cbbfb9";
+
+// The topic of the project. Drawn with Noto Color Emoji.
+const emoji = (e, cx, cy, size) => `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" style="font: ${size}px 'Noto Color Emoji'; letter-spacing: 0">${e}</text>`;
+// Game sales has a pixel invader instead. Each character is a square: 1 is filled.
+const INVADER = ["00100000100", "00010001000", "00111111100", "01101110110", "11111111111", "10111111101", "10100000101", "00011011000"];
+const invader = (x, y, s, c) => `<g fill="${c}" shape-rendering="crispEdges">` + INVADER.map((row, j) => [...row].map((p, i) => p === "1" ? `<rect x="${x + i * s}" y="${y + j * s}" width="${s}" height="${s}"/>` : "").join("")).join("") + "</g>";
+
+const posters = {
+  "pleasant-weather-prediction": () => {
+    const O = "#ee6a57", T = "#49bda3";
+    const sun = (x, y, c) => `<circle cx="${x}" cy="${y}" r="10" fill="${c}"/>` + (c === GREY ? "" :
+      Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4; return `<line x1="${x + 14 * Math.cos(a)}" y1="${y + 14 * Math.sin(a)}" x2="${x + 18 * Math.cos(a)}" y2="${y + 18 * Math.sin(a)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; }).join(""));
+    return rings(690, 215, 330, O, 11) + rings(455, 400, 210, T, 9) + emoji("🌤️", 712, 190, 150)
+      + text(56, 128, "t", "pleasant") + text(56, 222, "t b", "weather")
+      + rule(56, 300, 268) + lines(56, 312, "h", ["will tomorrow", B("feel good?")], 40)
+      + rule(56, 844, 640)
+      + text(48, 768, "n", "94", `fill="${O}"`) + lines(56, 822, "h", ["of every 100 days", B("called correctly")], 40)
+      + `<g>${grid(100, 10, (c, r, i) => sun(408 + c * 48.4, 692 + r * 48.4, i < 94 ? O : GREY))}</g>`
+      + rule(56, 330, 922) + text(56, 956, "s b", "average accuracy,") + text(56, 984, "s", "15 weather stations")
+      + [["nearest neighbors", 90], ["decision tree", 95], ["neural network", 96]].map(([l, v], i) =>
+        text(56, 1034 + i * 38, "s", l) + text(330, 1034 + i * 38, "s b", v + "%", `text-anchor="end" fill="#1f7f6b"`)).join("")
+      + text(56, 1160, "s", "random forest, 1,172 test samples", `opacity=".6"`);
+  },
+
+  "us-housing-market-analysis": () => {
+    const P = "#2f9c85", U = "#dc4470";
+    const house = (x, base, w, c) => `<path fill="${c}" d="M${x} ${base}V${base - w * 0.62}L${x + w / 2} ${base - w * 1.08}L${x + w} ${base - w * 0.62}V${base}H${x + w * 0.62}V${base - w * 0.34}H${x + w * 0.38}V${base}Z"/>`;
+    const a = 0.4 * 2 * Math.PI, cx = 610, cy = 400, R = 250;
+    return `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${U}" opacity=".16"/>`
+      + [250, 205, 160, 115, 70].map((r) => `<path class="m" opacity=".55" fill="${U}" d="M${cx} ${cy}V${cy - r}A${r} ${r} 0 0 1 ${cx + r * Math.sin(a)} ${cy - r * Math.cos(a)}Z"/>`).join("")
+      + emoji("🏡", 784, 86, 98)
+      + text(56, 128, "t", "what makes") + text(56, 222, "t b", "a price", "")
+      + rule(56, 300, 268) + lines(56, 312, "h", ["2.2 million", B("U.S. listings")], 40)
+      + text(48, 505, "n", "40%", `fill="${U}"`) + lines(56, 556, "h", ["of price variation", "explained by", B("house size alone")], 40)
+      + rule(56, 844, 712) + text(56, 758, "h", `the market splits into ${B("three tiers")}`)
+      + house(76, 1050, 110, P) + house(286, 1050, 180, P) + house(566, 1050, 246, P)
+      + [[56, "budget", "under $300K"], [286, "mid-range", "$300K to $600K"], [566, "premium", "over $700K"]].map(([x, l, v]) => text(x, 1090, "s", l) + text(x, 1128, "h b", v, `fill="${P}"`)).join("");
+  },
+
+  "customer-churn-pipeline": () => {
+    const G = "#49b59c", Y = "#f4b067", v = [0.22, 0.12, 0.07, 0.05, 0.05, 0.09, 0.29, 0.89, 1.72, 2.45, 2.76, 2.74, 2.62, 2.66, 2.69, 2.66, 2.53, 2.09, 1.64, 1.26, 0.98, 0.8, 0.63, 0.4];
+    const cx = 560, cy = 470, r0 = 92, k = 78;
+    const wedge = (i, r, c, o) => { const a = (i - 0.44) / 24 * 2 * Math.PI, b = (i + 0.44) / 24 * 2 * Math.PI, p = (q, t) => `${cx + q * Math.sin(t)} ${cy - q * Math.cos(t)}`; return `<path fill="${c}" opacity="${o}" d="M${p(r0, a)}L${p(r, a)}A${r} ${r} 0 0 1 ${p(r, b)}L${p(r0, b)}A${r0} ${r0} 0 0 0 ${p(r0, a)}Z"/>`; };
+    const hour = (h, l) => { const a = h / 24 * 2 * Math.PI, q = 68; return text(cx + q * Math.sin(a), cy - q * Math.cos(a) + 7, "s b", l, 'text-anchor="middle"'); };
+    const dept = [["produce", 9.5, G], ["dairy, eggs", 5.4, G], ["snacks", 2.9, G]];
+    let x = 56;
+    return [1, 2, 3].map((n) => `<circle cx="${cx}" cy="${cy}" r="${r0 + n * k}" fill="none" stroke="#20231f" stroke-opacity=".16" stroke-width="1.5"/>`).join("")
+      + v.map((n, i) => wedge(i, r0 + n * k, n > 2.4 ? Y : G, 1)).join("")
+      + hour(0, "0h") + hour(6, "6h") + hour(12, "12h") + hour(18, "18h")
+      + emoji("🛒", 772, 98, 116)
+      + text(56, 128, "t", "when carts") + text(56, 222, "t b", "fill up")
+      + rule(56, 260, 268) + lines(56, 312, "h", ["Instacart", "orders by", B("hour of day")], 40)
+      + text(56, 640, "h", "peak at") + text(48, 748, "n", "10", 'fill="#b96a24"') + text(196, 748, "h b", "am")
+      + rule(56, 844, 838) + text(56, 884, "h", `${B("produce")} is the top department`)
+      + dept.map(([l, n, c], i) => { const r = Math.sqrt(n) * 30, out = `<circle cx="${x + r}" cy="${1010}" r="${r}" fill="${c}" opacity="${1 - i * 0.22}"/>` + text(x + r * 2 + 14, 1000, "s", l) + text(x + r * 2 + 14, 1036, "h b", n + "M"); x += r * 2 + [122, 142, 0][i]; return out; }).join("")
+      + text(56, 1160, "s", "product orders, millions", 'opacity=".6"');
+  },
+
+  "movie-rentals-sql-analysis": () => {
+    const R = "#e0455c", K = "#20231f";
+    const tape = (x, y, on) => `<g transform="translate(${x} ${y})"><rect width="56" height="36" rx="4" fill="${on ? R : GREY}"/><circle cx="17" cy="16" r="7" fill="#f4ede7"/><circle cx="39" cy="16" r="7" fill="#f4ede7"/><rect x="12" y="28" width="32" height="4" fill="#f4ede7"/></g>`;
+    const top = [["India", 60], ["China", 53], ["United States", 36], ["Japan", 31], ["Mexico", 30]];
+    return rings(735, 120, 185, R, 10) + emoji("🎬", 738, 122, 124)
+      + text(56, 128, "t", "the shelf") + text(56, 222, "t b", "is full")
+      + rule(56, 300, 268) + lines(56, 312, "h", ["only", ""], 40)
+      + text(48, 436, "n", "5%", `fill="${R}"`) + lines(56, 490, "h", ["of stock was", B("rented out"), "on average"], 40)
+      + `<g>${grid(100, 10, (c, r, i) => `<g transform="translate(${352 + c * 50} ${330 + r * 33}) scale(.76)">${tape(0, 0, i < 5)}</g>`)}</g>`
+      + rule(56, 844, 712)
+      + text(48, 838, "n", "27") + lines(56, 890, "h", ["rentals each from", B("599 customers")], 40)
+      + rule(440, 844, 756) + text(440, 792, "s b", "where they live")
+      + top.map(([l, n], i) => `<rect x="440" y="${822 + i * 58}" width="${n * 5.4}" height="40" fill="${i ? K : R}"/>` + text(452, 849 + i * 58, "s b", n, 'fill="#fff"') + text(452 + n * 5.4, 849 + i * 58, "s", l)).join("")
+      + text(56, 1160, "s", "PostgreSQL, 16,044 rentals", 'opacity=".6"');
+  },
+
+  "influenza-staffing-forecast": () => {
+    const V = "#86506f", O = "#ee6a57";
+    // CDC flu deaths by month, all years 2009 to 2017 added up
+    const months = [55802, 43769, 44511, 35516, 30369, 26871, 26017, 24782, 25188, 29784, 30883, 41927];
+    const person = (x, y, c) => `<g transform="translate(${x} ${y})" fill="${c}"><circle cx="8" cy="5" r="5"/><path d="M2 12h12a2 2 0 0 1 2 2v13h-3v13H3V27H0V14a2 2 0 0 1 2-2Z"/></g>`;
+    const share = [["January", 43], ["March", 21], ["December", 15], ["February", 10]];
+    return rings(700, 210, 260, O, 10) + emoji("🦠", 716, 190, 140)
+      + text(56, 128, "t", "january") + text(56, 222, "t b", "hits hardest")
+      + rule(56, 300, 268) + lines(56, 312, "h", ["U.S. flu deaths", B("by month"), "2009 to 2017"], 40)
+      + months.map((n, m) => { const h = n / 55802 * 236, x = 56 + m * 66.6; return `<rect class="m" x="${x}" y="${690 - h}" width="55" height="${h}" fill="${m ? V : O}" opacity="${m ? 0.35 + n / 80000 : 1}"/>` + text(x + 27.5, 720, "s", "JFMAMJJASOND"[m], 'text-anchor="middle"'); }).join("")
+      + text(83, 442, "s b", "56K", 'text-anchor="middle" fill="#b8402f"') + text(549, 573, "s b", "25K", 'text-anchor="middle"')
+      + rule(56, 420, 764)
+      + text(48, 888, "n", "51%", `fill="${V}"`) + lines(56, 938, "h", ["of deaths are people", B("aged 85 and over")], 40)
+      + grid(40, 20, (c, r, i) => person(56 + c * 18.6, 1012 + r * 50, i < 20 ? V : GREY))
+      + rule(480, 844, 764) + lines(480, 808, "h", ["but the peak", B("moves year to year")], 40)
+      + text(480, 890, "s", "share of yearly state peaks")
+      + share.map(([l, n], k) => `<rect x="480" y="${912 + k * 52}" width="${n * 5.8}" height="38" fill="${k ? V : O}" opacity="${k ? 0.75 : 1}"/>` + text(492, 938 + k * 52, "s b", n + "%", 'fill="#fff"') + text(492 + n * 5.8, 938 + k * 52, "s", l)).join("")
+      + text(56, 1160, "s", "Source: CDC. Groups with fewer than 10 deaths are not published.", 'opacity=".6"');
+  },
+
+  "game-sales-analysis": () => {
+    const L = "#86506f", C = "#3aa88f", M = "#e14a78";
+    // Share of global sales by release year, 1983 to 2016
+    const na = [46.2, 66.1, 62.5, 33.7, 38.9, 50.6, 61.5, 51.5, 39.6, 44.5, 32.9, 35.6, 28.2, 43.6, 47.1, 50.0, 50.2, 46.9, 52.5, 54.7, 54.1, 53.1, 52.7, 50.5, 51.1, 51.8, 50.8, 50.7, 46.7, 42.6, 42.0, 39.2, 38.9, 31.9];
+    const eu = [4.8, 4.2, 8.8, 7.7, 6.5, 14.0, 11.5, 15.4, 12.3, 15.4, 10.1, 18.8, 16.9, 23.7, 24.0, 26.1, 24.9, 26.2, 28.6, 27.7, 29.0, 25.6, 26.5, 24.8, 26.3, 27.2, 28.7, 29.4, 32.5, 32.7, 34.2, 37.3, 36.9, 37.7];
+    const jp = [48.2, 28.3, 27.0, 53.4, 53.5, 33.4, 25.0, 30.1, 45.9, 38.0, 55.1, 42.9, 51.9, 28.8, 24.3, 19.5, 20.8, 21.2, 12.0, 10.6, 9.6, 9.9, 11.8, 14.2, 9.9, 8.9, 9.3, 9.9, 10.3, 14.2, 12.9, 11.7, 12.8, 19.3];
+    const X = (i) => 56 + i * 788 / 33, Y = (v) => 740 - v * 5.6;
+    const line = (a, c) => `<path fill="none" stroke="${c}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" d="M${a.map((v, i) => `${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("L")}"/>`;
+    const area = (a, c) => `<path class="m" fill="${c}" opacity=".16" d="M56 740L${a.map((v, i) => `${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("L")}L844 740Z"/>`;
+    // Circle areas match the share of all sales
+    const disc = (cx, v, c, l) => { const r = Math.sqrt(v) * 13.4; return rings(cx, 1010, r, c, 6) + text(cx, 1008, "h b", v + "%", 'text-anchor="middle" fill="#fff"') + text(cx, 1034, "s", l, 'text-anchor="middle" fill="#fff"'); };
+    return invader(690, 62, 14, C)
+      + text(56, 128, "t", "europe") + text(56, 222, "t b", "takes the lead")
+      + rule(56, 300, 268) + lines(56, 312, "h", ["share of global", B("game sales")], 40)
+      + area(na, L) + area(eu, C) + area(jp, M) + line(jp, M) + line(na, L) + line(eu, C) + rule(56, 844, 740)
+      + `<circle cx="844" cy="${Y(37.7)}" r="13" fill="${C}"/><circle cx="844" cy="${Y(31.9)}" r="13" fill="${L}"/>`
+      + text(660, 398, "h b", "North America", `text-anchor="middle" fill="${L}"`) + text(330, 700, "h b", "Europe", `fill="#1f7f6b"`) + text(330, 420, "h b", "Japan", `fill="#c23563"`)
+      + ["1983", "1994", "2005", "2016"].map((y, i) => text(56 + i * 788 / 3, 770, "s", y, `text-anchor="${i ? (i === 3 ? "end" : "middle") : "start"}"`)).join("")
+      + rule(56, 330, 820) + text(48, 940, "n", "38%", 'fill="#1f7f6b"') + lines(56, 990, "h", ["Europe in 2016,", "ahead of", B("North America, 32%"), B("for the first time")], 40)
+      + rule(400, 844, 820) + text(400, 862, "h", `all years, ${B("1983 to 2016")}`)
+      + disc(488, 49, L, "N. America") + disc(655, 28, C, "Europe") + disc(785, 15, M, "Japan")
+      + text(56, 1160, "s", "Source: VGChartz, analyzed in Excel", 'opacity=".6"');
+  },
+};
+document.body.innerHTML = Object.entries(posters).map(([id, f]) => `<svg id="${id}" viewBox="0 0 900 1200">${f()}</svg>`).join("");
+</script>
