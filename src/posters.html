@@ -62,7 +62,7 @@ const posters = {
       + text(48, 505, "n", "20%", `fill="${U}"`) + lines(56, 556, "h", ["of price variation", "explained by", B("house size alone")], 40)
       + rule(56, 844, 712) + text(56, 758, "h", `the market splits into ${B("three tiers")}`)
       + house(76, 1050, 110, P) + house(286, 1050, 180, P) + house(566, 1050, 246, P)
-      + [[56, "budget", "under $300K"], [286, "mid-range", "$300K to $600K"], [566, "premium", "over $700K"]].map(([x, l, v]) => text(x, 1090, "s", l) + text(x, 1128, "h b", v, `fill="${P}"`)).join("");
+      + [[56, "budget average", "$237K"], [286, "mid-range average", "$462K"], [566, "premium average", "$803K"]].map(([x, l, v]) => text(x, 1090, "s", l) + text(x, 1128, "h b", v, `fill="${P}"`)).join("");
   },
 
   "customer-churn-pipeline": () => {
