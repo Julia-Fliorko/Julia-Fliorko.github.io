@@ -70,7 +70,7 @@
       <div class="left"><h2>Approach</h2><p class="key">Clean the data, find what moves with price, model it, then look closely at Texas.</p></div>
       <div class="b">
 <figure class="video" data-video="how" data-title="How I built it"></figure>
-<ol class="steps"><li><b>Clean</b><span>Checked types, missing values, duplicates and impossible values across all listings.</span></li><li><b>Explore</b><span>Measured correlations and compared patterns by region and state. Home size was consistently the most informative number.</span></li><li><b>Model</b><span>Linear regression of log price on house size, for the whole country and then for the South, Texas and Houston, and K-means clustering on standardized price and size, with three clusters chosen by the elbow method.</span></li><li><b>Look at Texas</b><span>Paired Texas housing numbers with BEA population trends to show how growth and prices moved together.</span></li></ol>
+<ol class="steps"><li><b>Clean</b><span>Checked types, missing values, duplicates and impossible values across all listings.</span></li><li><b>Explore</b><span>Measured correlations and compared patterns by region and state. Home size was consistently the most informative number.</span></li><li><b>Model</b><span>Linear regression of log price on house size, for the whole country and then for the South, Texas and Houston, and K-means clustering on price, size, bedrooms, bathrooms and lot size, with three clusters chosen by the elbow method.</span></li><li><b>Look at Texas</b><span>Paired Texas housing numbers with BEA population trends to show how growth and prices moved together.</span></li></ol>
       </div>
     </section>
 
@@ -87,14 +87,14 @@
         </div></figure>
         </article>
         <article class="finding">
-          <h3>The market splits into three price tiers</h3><p>A clustering model grouped homes by price and size. The groups separate by price far more than by size.</p>
+          <h3>The market splits into three price tiers</h3><p>A clustering model grouped homes by price, size, rooms and lot. The groups separate by price far more than by size.</p>
           <figure><figcaption>Homes by size and price, colored by tier</figcaption><img src="../assets/images/viz/clustering-tiers.webp" width="691" height="545" alt="Scatter plot of house size and price with three horizontal bands: a low, a middle and a high price tier." loading="lazy" /></figure>
         </article>
         <article class="finding">
           <h3>In Texas, more people went with higher prices</h3><p>Population has climbed for decades, and home prices rose over the long run too.</p>
           <figure><figcaption>Texas population</figcaption><img src="../assets/images/viz/texas-population.webp" width="846" height="468" alt="Line chart of Texas population rising from about 6 million to about 31 million." loading="lazy" /></figure>
         </article>
-        <ul><li><strong>Size is the strongest predictor,</strong> with a correlation of about 0.41 nationally.</li><li><strong>Regression shows how far size goes:</strong> R² is 0.20 nationwide, 0.38 in the South, 0.39 in Houston and 0.46 in Texas, on log price.</li><li><strong>Three tiers:</strong> budget under $300K, mid-range $300K to $600K, premium over $700K.</li><li><strong>In Texas,</strong> size and bathrooms matter even more than in the rest of the country.</li></ul>
+        <ul><li><strong>Size is the strongest predictor,</strong> with a correlation of about 0.41 nationally.</li><li><strong>Regression shows how far size goes:</strong> R² is 0.20 nationwide, 0.38 in the South, 0.39 in Houston and 0.46 in Texas, on log price.</li><li><strong>Three tiers:</strong> homes average about $237K in the budget tier, $462K in the mid-range and $803K in premium.</li><li><strong>In Texas,</strong> size and bathrooms matter even more than in the rest of the country.</li></ul>
       </div>
     </section>
 
