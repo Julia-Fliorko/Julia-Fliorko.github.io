@@ -435,7 +435,7 @@ function start() {
     frame = requestAnimationFrame(loop);
     const real = (now - before) / 1000;
     before = now;
-    const dt = Math.min(real, 0.05);
+    const dt = Math.max(0, Math.min(real, 0.05)); // the first frame can be stamped before "before"
     clock += dt;
     advance(dt, clock);
     draw(clock);
