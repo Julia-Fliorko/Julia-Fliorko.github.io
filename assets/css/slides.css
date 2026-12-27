@@ -1,13 +1,13 @@
 /* The slideshow made by assets/js/slides.js */
 .slides { container-type: inline-size; margin: 0; }
-.stage { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; background: #1b1b1d; overflow: hidden; cursor: pointer; }
+.stage { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; background: var(--stage); overflow: hidden; cursor: pointer; }
 .s { position: absolute; inset: 0; padding: 5.5cqw 6cqw; display: flex; flex-direction: column; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.25s; }
 .s.on { opacity: 1; visibility: visible; }
 .s h3 { font-family: var(--display); font-size: clamp(17px, 4cqw, 36px); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 3cqw; }
 .s-big h3 { font-size: clamp(21px, 5.6cqw, 48px); }
 .s p, .s ol { font-size: clamp(14px, 3cqw, 24px); line-height: 1.45; color: var(--ink-2); margin: 0; }
 .s ol { padding-left: 1.4em; display: grid; gap: 0.5em; }
-.s ol li::marker { color: var(--c); font-weight: 700; }
+.s ol li::marker { color: var(--c-text); font-weight: 700; }
 .s figure { margin: 0; min-height: 0; display: flex; flex-direction: column; }
 .s figcaption { font-size: clamp(12px, 2.4cqw, 17px); color: var(--muted); margin-bottom: 2cqw; }
 .s img { min-height: 0; max-height: 40cqw; width: auto; max-width: 100%; object-fit: contain; align-self: flex-start; background: #fff; border-radius: 6px; padding: 6px; }

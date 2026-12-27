@@ -29,7 +29,7 @@
 .b > :last-child { margin-bottom: 0; }
 .b h3 { font-family: var(--sans); font-size: 17px; line-height: 1.4; letter-spacing: 0; color: var(--ink); margin: 26px 0 12px; }
 .b ul { padding-left: 1.1em; display: grid; gap: 8px; }
-.b li::marker { color: var(--c); }
+.b li::marker { color: var(--c-text); }
 .b strong { color: var(--ink); font-weight: 600; }
 .b dl { display: grid; gap: 14px; }
 .b dl div { display: grid; grid-template-columns: 170px 1fr; gap: 20px; }
@@ -48,20 +48,20 @@
 .bar { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; font-size: 16px; line-height: 1.25; }
 .bar > span:first-child { color: var(--ink-2); }
 .track { display: flex; align-items: center; gap: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.track i { flex: none; height: 26px; width: calc((100% - 62px) * var(--n)); min-width: 2px; border-radius: 0 4px 4px 0; background: #55555b; }
-.bar.hot .track i { background: var(--c); }
+.track i { flex: none; height: 26px; width: calc((100% - 62px) * var(--n)); min-width: 2px; border-radius: 0 4px 4px 0; background: var(--quiet); }
+.bar.hot .track i { background: var(--c-fill); }
 
 .cols { display: flex; align-items: flex-end; gap: 3px; height: 230px; padding-top: 26px; }
 .cols > span { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 14px; color: var(--muted); }
-.cols i { height: calc((100% - 50px) * var(--n)); border-radius: 4px 4px 0 0; background: #55555b; margin-bottom: 6px; }
-.cols .hot i { background: var(--c); }
+.cols i { height: calc((100% - 50px) * var(--n)); border-radius: 4px 4px 0 0; background: var(--quiet); margin-bottom: 6px; }
+.cols .hot i { background: var(--c-fill); }
 .cols b { font-weight: 600; color: var(--ink); margin-bottom: 4px; white-space: nowrap; display: flex; justify-content: center; }
 .lines { width: 100%; height: auto; display: block; font: 500 15px var(--sans); }
 
 /* Approach: numbered steps */
 .b .steps { list-style: none; counter-reset: s; padding: 0; display: grid; gap: 14px; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 20px 142px minmax(0, 1fr); gap: 4px 4px; }
-.steps li::before { content: counter(s); color: var(--c); font-weight: 700; }
+.steps li::before { content: counter(s); color: var(--c-text); font-weight: 700; }
 .steps b { color: var(--ink); font-weight: 600; }
 .steps span { padding-left: 20px; }
 

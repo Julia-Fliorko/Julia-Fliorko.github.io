@@ -1,5 +1,5 @@
 /* =========================================================
-   styles.css — dark redesign
+   styles.css: dark theme by default, with a light one
    Shared by the homepage and every project page.
    ========================================================= */
 
@@ -31,7 +31,18 @@
   /* From the LinkedIn banner: neon pink against a dark city, with mint as the second color */
   --accent: #f77fa0;
   --accent-ink: #1b1014;
+  --accent-hover: #ff9cb7;
   --mint: #9fe3cf;
+
+  --veil: 11, 11, 12;           /* the page color, for see-through layers */
+  --page-top: #111112;
+  --page-end: #0a0a0b;
+  --shadow: rgba(0, 0, 0, 0.9);
+  --stage: #1b1b1d;             /* slideshow */
+  --quiet: #55555b;             /* chart bars that are not the point */
+  --quiet-line: #8a8a90;
+  --grid: #2a2a2d;
+  color-scheme: dark;
 
   --chrome: linear-gradient(180deg, #ffffff 6%, #dcdce0 32%, #a2a2a8 49%, #fafafa 56%, #c6c6cb 76%, #ffffff 96%);
 
@@ -46,6 +57,40 @@
   --mono: var(--sans);
 }
 
+:root[data-theme="light"] {
+  --bg: #fbf9f9;
+  --surface: #ffffff;
+  --surface-2: #f4eef0;
+  --line: #eadfe3;
+  --line-strong: #b99ea8;
+
+  --ink: #1b1014;
+  --ink-2: #4a3d42;
+  --muted: #75666c;
+
+  --accent-hover: #f5648d;
+  --mint: #17745d;
+
+  --veil: 251, 249, 249;
+  --page-top: #ffffff;
+  --page-end: #fbf9f9;
+  --shadow: rgba(74, 40, 52, 0.45);
+  --stage: #f4eef0;
+  --quiet: #cdbfc4;
+  --quiet-line: #9a878f;
+  --grid: #e6dadf;
+  color-scheme: light;
+
+  --chrome: linear-gradient(180deg, #1b1014 6%, #33252b 32%, #6a565e 49%, #1f1318 56%, #3d2e34 76%, #1b1014 96%);
+}
+
+/* A project's color: as a fill, and dark enough to read as text */
+body { --c-fill: var(--c); --c-text: var(--c); }
+[data-theme="light"] body {
+  --c-fill: color-mix(in oklab, var(--c) 88%, #7a1030);
+  --c-text: color-mix(in oklab, var(--c) 52%, #1b1014);
+}
+
 /* ---------- Base ---------- */
 *,
 *::before,
@@ -55,7 +100,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px)
 
 body {
   margin: 0;
-  background: linear-gradient(#111112, #0a0a0b 900px) var(--bg) no-repeat;
+  background: linear-gradient(var(--page-top), var(--page-end) 900px) var(--bg) no-repeat;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
@@ -95,7 +140,7 @@ strong { color: var(--ink); font-weight: 600; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(11, 11, 12, 0.82);
+  background: rgba(var(--veil), 0.82);
   -webkit-backdrop-filter: saturate(140%) blur(10px);
   backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid var(--line);
@@ -134,6 +179,26 @@ strong { color: var(--ink); font-weight: 600; }
 }
 .nav-cta:hover { border-color: var(--accent); }
 
+/* The icon shows what a click gives you: a sun in dark, a moon in light */
+.theme-switch {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 -14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.theme-switch:hover { color: var(--ink); background: var(--surface-2); }
+.theme-switch svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-switch .moon,
+[data-theme="light"] .theme-switch .sun { display: none; }
+[data-theme="light"] .theme-switch .moon { display: block; }
+
 /* ---------- Buttons & chips (shared with project pages) ---------- */
 .btn {
   font-family: inherit;
@@ -159,7 +224,7 @@ strong { color: var(--ink); font-weight: 600; }
   font-weight: 600;
   color: var(--accent-ink);
 }
-.btn-primary:hover { background: #ff9cb7; border-color: #ff9cb7; }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
 .btn-ghost { background: transparent; }
 
@@ -206,6 +271,7 @@ strong { color: var(--ink); font-weight: 600; }
 }
 .hero-stage.is-ready canvas { opacity: 1; }
 .hero-stage.no-webgl { background: url("../images/hero-still.webp") center / cover no-repeat; }
+[data-theme="light"] .hero-stage.no-webgl { background-image: url("../images/hero-still-light.webp"); }
 /* Keeps the headline readable where the surface runs under it */
 .hero-stage::after {
   content: "";
@@ -213,7 +279,7 @@ strong { color: var(--ink); font-weight: 600; }
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(11, 11, 12, 0.96) 14%, rgba(11, 11, 12, 0.8) 36%, rgba(11, 11, 12, 0) 54%);
+    linear-gradient(90deg, rgba(var(--veil), 0.96) 14%, rgba(var(--veil), 0.8) 36%, rgba(var(--veil), 0) 54%);
 }
 
 .hero-readout {
@@ -225,7 +291,7 @@ strong { color: var(--ink); font-weight: 600; }
   white-space: pre;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
-  background: rgba(11, 11, 12, 0.72);
+  background: rgba(var(--veil), 0.72);
   padding: 3px 10px;
   border-radius: 999px;
   pointer-events: none;
@@ -238,7 +304,7 @@ strong { color: var(--ink); font-weight: 600; }
   background-clip: text;
   color: transparent;
 }
-.hero-copy h1 { max-width: 7.6em; padding-bottom: 0.08em; filter: drop-shadow(0 4px 18px rgba(11, 11, 12, 0.9)); }
+.hero-copy h1 { max-width: 7.6em; padding-bottom: 0.08em; filter: drop-shadow(0 4px 18px rgba(var(--veil), 0.9)); }
 .hero-copy a { pointer-events: auto; }
 
 .hero-lead {
@@ -250,7 +316,7 @@ strong { color: var(--ink); font-weight: 600; }
 }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero-actions .btn:not(.btn-primary) { background: rgba(11, 11, 12, 0.6); }
+.hero-actions .btn:not(.btn-primary) { background: rgba(var(--veil), 0.6); }
 
 .hero-foot {
   position: absolute;
@@ -342,7 +408,7 @@ strong { color: var(--ink); font-weight: 600; }
   transition: opacity 0.35s ease;
 }
 .project-card:hover .frame,
-.project-card:focus-visible .frame { box-shadow: 0 0 0 3px var(--accent), 0 24px 60px -20px rgba(0, 0, 0, 0.9); }
+.project-card:focus-visible .frame { box-shadow: 0 0 0 3px var(--accent), 0 24px 60px -20px var(--shadow); }
 .project-card:hover .frame::after,
 .slide .frame:hover::after { opacity: 1; }
 
@@ -492,6 +558,7 @@ strong { color: var(--ink); font-weight: 600; }
   body { font-size: 16px; }
   section { padding: 80px 0; }
   .nav-center { gap: 16px; }
+  .theme-switch { margin: 0 -8px; }
   .hide-sm { display: none; }
   .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
   .project-card h3 { font-size: 15px; margin-top: 14px; }
@@ -502,6 +569,10 @@ strong { color: var(--ink); font-weight: 600; }
   .contact-photo { max-width: 280px; }
   .skills-grid { grid-template-columns: 1fr; }
   .facts div { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media (max-width: 389px) {
+  .nav, .nav-center { gap: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

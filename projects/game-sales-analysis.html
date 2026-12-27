@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Game Sales Analysis | Julia Fliorko</title>
   <meta name="description" content="Europe has caught up with North America, Japan plays by its own rules, and ten publishers make 70% of all sales." />
-  <meta name="color-scheme" content="dark" />
   <link rel="icon" href="../favicon.ico" sizes="32x32" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/styles.css" />
   <link rel="stylesheet" href="../assets/css/project.css" />
   <link rel="stylesheet" href="../assets/css/slides.css" />
@@ -30,6 +30,10 @@
       <a href="../index.html#portfolio" class="nav-link">Work</a>
       <a href="../index.html#about" class="nav-link">About</a>
       <a href="../index.html#contact" class="nav-link hide-sm">Contact</a>
+      <button type="button" class="theme-switch" id="themeSwitch" aria-label="Switch to light theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg>
+      </button>
       <a href="mailto:jfliorko@gmail.com" class="nav-cta" data-contact="email-nav">Email me</a>
     </div>
   </nav>
@@ -78,9 +82,9 @@
       <div class="b">
         <article class="finding">
           <h3>Europe has overtaken North America</h3><p>North America led for two decades. In 2016 Europe took the bigger share for the first time.</p>
-          <figure><figcaption>Share of global game sales by region</figcaption><svg class="lines" viewBox="0 0 590 284" role="img" aria-label="Line chart, 1995 to 2016. North America falls from over 50% to 32%. Europe rises from 17% to 38% and passes it in 2016."><path d="M40 250H470" stroke="#2a2a2d"/><text x="0" y="255" fill="#9b9b9e">0%</text><path d="M40 175H470" stroke="#2a2a2d"/><text x="0" y="180" fill="#9b9b9e">20%</text><path d="M40 100H470" stroke="#2a2a2d"/><text x="0" y="105" fill="#9b9b9e">40%</text><path d="M40 25H470" stroke="#2a2a2d"/><text x="0" y="30" fill="#9b9b9e">60%</text><text x="40" y="276" text-anchor="middle" fill="#9b9b9e">1995</text><text x="183" y="276" text-anchor="middle" fill="#9b9b9e">2002</text><text x="327" y="276" text-anchor="middle" fill="#9b9b9e">2009</text><text x="470" y="276" text-anchor="middle" fill="#9b9b9e">2016</text>
-          <polyline points="40,144 60,86 81,73 101,62 122,62 142,74 163,53 183,45 204,47 224,51 245,52 265,61 286,58 306,56 327,60 347,60 368,75 388,90 409,92 429,103 450,104 470,130" fill="none" stroke="#8a8a90" stroke-width="3" stroke-linejoin="round"/><polyline points="40,187 60,161 81,160 101,152 122,157 142,152 163,143 183,146 204,141 224,154 245,151 265,157 286,151 306,148 327,142 347,140 368,128 388,127 409,122 429,110 450,112 470,109" fill="none" stroke="var(--c)" stroke-width="3" stroke-linejoin="round"/>
-          <text x="480" y="106" fill="#f5f5f3">Europe 38%</text><text x="480" y="142" fill="#f5f5f3">N. America 32%</text></svg></figure>
+          <figure><figcaption>Share of global game sales by region</figcaption><svg class="lines" viewBox="0 0 590 284" role="img" aria-label="Line chart, 1995 to 2016. North America falls from over 50% to 32%. Europe rises from 17% to 38% and passes it in 2016."><path d="M40 250H470" stroke="var(--grid)"/><text x="0" y="255" fill="var(--muted)">0%</text><path d="M40 175H470" stroke="var(--grid)"/><text x="0" y="180" fill="var(--muted)">20%</text><path d="M40 100H470" stroke="var(--grid)"/><text x="0" y="105" fill="var(--muted)">40%</text><path d="M40 25H470" stroke="var(--grid)"/><text x="0" y="30" fill="var(--muted)">60%</text><text x="40" y="276" text-anchor="middle" fill="var(--muted)">1995</text><text x="183" y="276" text-anchor="middle" fill="var(--muted)">2002</text><text x="327" y="276" text-anchor="middle" fill="var(--muted)">2009</text><text x="470" y="276" text-anchor="middle" fill="var(--muted)">2016</text>
+          <polyline points="40,144 60,86 81,73 101,62 122,62 142,74 163,53 183,45 204,47 224,51 245,52 265,61 286,58 306,56 327,60 347,60 368,75 388,90 409,92 429,103 450,104 470,130" fill="none" stroke="var(--quiet-line)" stroke-width="3" stroke-linejoin="round"/><polyline points="40,187 60,161 81,160 101,152 122,157 142,152 163,143 183,146 204,141 224,154 245,151 265,157 286,151 306,148 327,142 347,140 368,128 388,127 409,122 429,110 450,112 470,109" fill="none" stroke="var(--c-fill)" stroke-width="3" stroke-linejoin="round"/>
+          <text x="480" y="106" fill="var(--ink)">Europe 38%</text><text x="480" y="142" fill="var(--ink)">N. America 32%</text></svg></figure>
         </article>
         <article class="finding">
           <h3>Japan wants role-playing games</h3><p>They make up 27% of sales there, but only 8% in North America and Europe. A single global plan would miss this.</p>

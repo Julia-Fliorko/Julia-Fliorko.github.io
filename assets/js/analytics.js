@@ -71,8 +71,8 @@
   /* ---------- Clicks ---------- */
   document.addEventListener("click", (e) => {
     const el = e.target.closest("a, button");
-    // Filters, posters and the gallery send their own, more specific events
-    if (!el || el.closest(".filters, .project-card, .slide, .gallery-nav")) return;
+    // Filters, posters, the gallery and the theme switch send their own, more specific events
+    if (!el || el.closest(".filters, .project-card, .slide, .gallery-nav, .theme-switch")) return;
     if (el.dataset.contact) window.trackEvent("contact_click", { content_id: el.dataset.contact, page });
     else window.trackEvent("site_click", { content_id: (el.textContent || el.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 80), page });
   });
