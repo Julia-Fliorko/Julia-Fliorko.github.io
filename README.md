@@ -20,6 +20,7 @@ Any mix of skills works too, for example `?skills=python,sql`. Add `&view=galler
 - `assets/images/posters/`: the poster on each card. They are drawn in `src/posters.html`.
 - `assets/js/charts.js`: the small glowing charts in the hero.
 - `assets/js/analytics.js`: visitor statistics.
+- `assets/pdf/Julia_Fliorko_Resume.pdf`: the resume behind the Resume buttons. Replace the file to update it.
 - `src/hero.js`: the 3D hero, and `src/stars.js`: the chrome stars in About. After changing either, rebuild `assets/js/hero.js`:
 
 ```
@@ -44,7 +45,7 @@ Location, device, source and visit times are collected by Analytics itself. The 
 | --- | --- | --- |
 | `project_open` | a project is opened | which project |
 | `poster_view` | a poster is reached in the gallery | which project |
-| `contact_click` | email, LinkedIn, GitHub or Tableau is clicked | which one |
+| `contact_click` | email, resume, LinkedIn, GitHub or Tableau is clicked | which one |
 | `filter_click` | a skill chip is clicked | which skill |
 | `view_change` | cards or gallery is chosen | which view |
 | `site_click` | any other link or button is clicked | its label |
